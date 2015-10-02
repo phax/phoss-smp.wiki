@@ -16,19 +16,23 @@ This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy 
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter (@philiphelger).
 
 #Screenshots
-Public start page of the SMP
+Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-public.png)
 
-Overview of all service groups in the management area
+
+Overview of all service groups in the management area:
 ![SMP manage service groups](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-servicegroup-list.png)
 
-Create a new SMP service group
+
+Create a new SMP service group:
 ![SMP create service groups](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-servicegroup-create.png)
 
-Show all endpoints of all service groups
+
+Show all endpoints of all service groups:
 ![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-list.png)
 
-Create a new endpoint
+
+Create a new endpoint:
 ![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-create.png)
 
 
