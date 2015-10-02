@@ -48,3 +48,6 @@ When the SQL backend is used, the following properties are also available:
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
+#Database configuration
+This project was tested with MySQL 5.x as a backend and it works without problems.
+The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
