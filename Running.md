@@ -12,3 +12,8 @@ put it into the `catalina.sh` in Linux:
 ```
 JAVA_OPTS="$JAVA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true"
 ```
+
+#Running the SMP
+After starting up the SMP and navigating to the respective address in your browser (e.g. localhost:8080/smp) you will see an overview of all service groups managed on this server.
+
+To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
