@@ -2,6 +2,10 @@ This page explains the configuration options for the SMP server.
 It ships with two configuration files: `webapp.properties` and `smp-server.properties`.
 Both files reside in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
 
+#Database configuration
+This project was tested with MySQL 5.x as a backend and it works without problems.
+The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
+
 #webapp.properties
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
@@ -48,6 +52,89 @@ When the SQL backend is used, the following properties are also available:
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
-#Database configuration
-This project was tested with MySQL 5.x as a backend and it works without problems.
-The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
+# Example files
+Example of a development `smp-server.properties` file with XML backend (for easy testing):
+```
+## Keystore data
+smp.keystore.path         = keystore/keystore.jks
+smp.keystore.password     = peppol
+smp.keystore.key.alias    = smp keypair
+smp.keystore.key.password = peppol
+
+# Force all paths to be "/" instead of the context path 
+smp.forceroot = true
+
+## Write to SML? true or false
+sml.active=false
+```
+
+Example of a production-like `smp-server.properties` with XML backend (for close to production setup):
+
+```
+## Keystore data
+smp.keystore.path         = keystore/keystore.jks
+smp.keystore.password     = peppol
+smp.keystore.key.alias    = smp keypair
+smp.keystore.key.password = peppol
+
+# Force all paths to be "/" instead of the context path 
+smp.forceroot = true
+
+## Write to SML? true or false
+sml.active=true
+# SMP ID
+sml.smpid=TEST-SMP-ID1
+# SML URL (incl. the service name)
+sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
+```
+
+Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
+```
+## Keystore data
+smp.keystore.path         = keystore/keystore.jks
+smp.keystore.password     = peppol
+smp.keystore.key.alias    = smp keypair
+smp.keystore.key.password = peppol
+
+# Force all paths to be "/" instead of the context path 
+smp.forceroot = true
+
+## Write to SML? true or false
+sml.active=false
+
+## JDBC configuration for DB
+jdbc.driver = com.mysql.jdbc.Driver
+jdbc.url = jdbc:mysql://localhost:3306/smp
+jdbc.user = smp
+jdbc.password = smp
+target-database = MySQL
+jdbc.read-connections.max = 10
+```
+
+Example of a production-like `smp-server.properties` file using a local MySQL database called `smp` with the SML connector (for close to production setup):
+
+```
+## Keystore data
+smp.keystore.path         = keystore/keystore.jks
+smp.keystore.password     = peppol
+smp.keystore.key.alias    = smp keypair
+smp.keystore.key.password = peppol
+
+# Force all paths to be "/" instead of the context path 
+smp.forceroot = true
+
+## Write to SML? true or false
+sml.active=true
+# SMP ID
+sml.smpid=TEST-SMP-ID1
+# SML URL (incl. the service name)
+sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
+
+## JDBC configuration for DB
+jdbc.driver = com.mysql.jdbc.Driver
+jdbc.url = jdbc:mysql://localhost:3306/smp
+jdbc.user = smp
+jdbc.password = smp
+target-database = MySQL
+jdbc.read-connections.max = 10
+```
