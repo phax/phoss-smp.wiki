@@ -26,7 +26,7 @@ The last released version and old versions are available on the [releases](https
 ## Binary releases
 Binary releases of the SMP server can be found on Maven Central.
 See http://repo1.maven.org/maven2/com/helger/peppol-smp-server/ and choose the version you are looking for.
-The WAR file contains all relevant dependencies (JAR files) but requires Configuration!
+The WAR file contains all relevant dependencies (JAR files) but requires [Configuration]!
 
 #CIPA compatibility
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.

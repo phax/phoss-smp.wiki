@@ -1,2 +1,50 @@
 This page explains the configuration options for the SMP server.
- 
+It ships with two configuration files: `webapp.properties` and `smp-server.properties`.
+Both files reside in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
+
+#webapp.properties
+This properties file defines just settings relevant for the web application but not the SMP itself.
+Modifications to this file have no relevant impact on the SMP functionality.
+
+Within the same folder a file `webapp-production.properties` is contained which provides suggested settings for a production environment. Only the data path should be adopted.
+
+It contains the following properties:
+  * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
+  * **`global.production`**: overall production mode. If this flag is set to `false` certain functionality not applicable in development environment (like mass mail sending) is disabled. This flag should be set to `true` in production mode.
+  * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf`) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production.
+  * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
+  * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
+
+#smp-server.properties
+The service is configured using a single configuration file `src/main/resources/smp-server.properties`. The following list describes all the possible configuration items:
+
+  * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`.
+    **Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
+  * **`smp.keystore.password`**: The password used to access the key store.
+  * **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
+  * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
+  * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
+    This is a flag which may either have the value `true` or `false`.
+    This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
+  * **`sml.active`**: This field indicates, whether connection to the SML is active or not.
+    This is a flag which may either have the value `true` or `false`.
+    For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant adds, updates or deletes of participants is communicated to the SML which will create the respective DNS entries.
+  * **`sml.smpid`**: The SMP ID to use when using the SML interface.
+    **Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
+    **Note:** is only required if the entry `sml.active` is set to `true`.
+  * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://sml.peppolcentral.org/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://smk.peppolcentral.org/manageparticipantidentifier`.
+    **Note:** is only required if the entry `sml.active` is set to `true`.
+
+When the SQL backend is used, the following properties are also available:
+
+  * **`jdbc.driver`**: The JDBC driver class to be used by JPA. For MySQL use `com.mysql.jdbc.Driver`.
+  * **`jdbc.url`**: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`
+    **Note:** the URL depends on the JDBC driver used!
+  * **`jdbc.user`**: The database user to be used when connecting to the database.
+  * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
+  * **`target-database`**: The JPA target database type to be used. For MySQL this value should be MySQL
+    **Note:** Please see the documentation of EclipseLink for other target database systems!
+  * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases. 
+
+When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
+
