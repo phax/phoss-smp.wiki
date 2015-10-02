@@ -22,6 +22,7 @@ It contains the following properties:
 #smp-server.properties
 The service is configured using a single configuration file `src/main/resources/smp-server.properties`. The following list describes all the possible configuration items:
 
+  * **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
   * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`.
     **Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
   * **`smp.keystore.password`**: The password used to access the key store.
@@ -55,6 +56,9 @@ When the XML backend is used no further configuration properties are available. 
 # Example files
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
 ```
+# The backend to be used
+smp.backend = xml
+
 ## Keystore data
 smp.keystore.path         = keystore/keystore.jks
 smp.keystore.password     = peppol
@@ -71,6 +75,9 @@ sml.active=false
 Example of a production-like `smp-server.properties` with XML backend (for close to production setup):
 
 ```
+# The backend to be used
+smp.backend = xml
+
 ## Keystore data
 smp.keystore.path         = keystore/keystore.jks
 smp.keystore.password     = peppol
@@ -90,6 +97,9 @@ sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantident
 
 Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
 ```
+# The backend to be used
+smp.backend = sql
+
 ## Keystore data
 smp.keystore.path         = keystore/keystore.jks
 smp.keystore.password     = peppol
@@ -114,6 +124,9 @@ jdbc.read-connections.max = 10
 Example of a production-like `smp-server.properties` file using a local MySQL database called `smp` with the SML connector (for close to production setup):
 
 ```
+# The backend to be used
+smp.backend = sql
+
 ## Keystore data
 smp.keystore.path         = keystore/keystore.jks
 smp.keystore.password     = peppol
