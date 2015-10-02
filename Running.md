@@ -1,3 +1,6 @@
+#General requirements
+According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https is not allowed.
+
 #Setting up Apache Tomcat
 Tomcat must be set up with the following java system property:
 `org.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH = true`
