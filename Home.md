@@ -12,6 +12,8 @@ This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy 
   * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
   * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs.
   * It uses Jersey 2.x instead of the old Jersey 1.x
+  
+If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter (@philiphelger).
 
 #Download
 This project is available both as Java sources as well as in binary form on Maven central.
@@ -21,7 +23,8 @@ Please note: the management GUI was first present in version 4.0.0 of the SMP se
 ## Source releases
 The sources of this project are completely hosted on GitHub.
 The HEAD revision is directly visible at [peppol-smp-server](https://github.com/phax/peppol-smp-server) - just clone it and progress.
-The last released version and old versions are available on the [releases](https://github.com/phax/peppol-smp-server/releases) page.  
+The last released version and old versions are available on the [releases](https://github.com/phax/peppol-smp-server/releases) page.
+See [[Building]] for details on the source building process.  
 
 ## Binary releases
 Binary releases of the SMP server can be found on Maven Central.
@@ -33,3 +36,6 @@ The SQL backend is fully compatible with the one used by CIPA, so you can use th
 
 Internally the structure of the DB metamodel was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key.
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
+
+#History
+Before version 4 of this project two different web applications existed: `peppol-smp-server` which had the SQL backend and `peppol-smp-server-lightweight` which used the XML backend and provided a small management GUI. I decided to merge these two versions to have the advantage of the GUI for both backends.
