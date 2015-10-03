@@ -16,5 +16,16 @@ JAVA_OPTS="$JAVA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=
 #Running the SMP
 After starting up the SMP and navigating to the respective address in your browser (e.g. `localhost:8080/smp`) you will see an overview of all service groups managed on this server.
 
+#Production configuration
+You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `smp.webapp.properties.path` and `smp.server.properties.path` when you start your application server. See [[Configuration]] for the content of the configuration files.
+
+Example system parameters: 
+```
+-Dsmp.webapp.properties.path=/var/smpserver/webapp.properties
+-Dsmp.server.properties.path=/var/smpserver/smp-server.properties
+``` 
+
+Please note that in case of external properties files *all* data paths in the configuration files must also be specified *absolute*.
+
 # Default login
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!

@@ -1,6 +1,7 @@
 This page explains the configuration options for the SMP server.
 It ships with two configuration files: `webapp.properties` and `smp-server.properties`.
-Both files reside in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
+Both files reside by default in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
+Both files use ISO-8859-1 as their default encoding.
 
 #Database configuration
 This project was tested with MySQL 5.x as a backend and it works without problems.
@@ -15,6 +16,8 @@ Modifications to this file have no relevant impact on the SMP functionality.
 
 Within the same folder a file `webapp-production.properties` is contained which provides suggested settings for a production environment. Only the data path should be adopted.
 
+Alternatively the absolute path of this configuration file can be specified by the system property `smp.webapp.properties.path`.
+
 It contains the following properties:
   * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
   * **`global.production`**: overall production mode. If this flag is set to `false` certain functionality not applicable in development environment (like mass mail sending) is disabled. This flag should be set to `true` in production mode.
@@ -23,8 +26,8 @@ It contains the following properties:
   * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
 
 #smp-server.properties
-The service is configured using a single configuration file `src/main/resources/smp-server.properties`.
-Alternatively the path of the SMP configuration file can be specified by the system property `smpserver.properties.path` 
+The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
+Alternatively the absolute path of the SMP configuration file can be specified by the system property `smp.server.properties.path`.
 
 The following list describes all the possible configuration items:
 
