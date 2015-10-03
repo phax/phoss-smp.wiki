@@ -19,7 +19,7 @@ After starting up the SMP and navigating to the respective address in your brows
 #Production configuration
 You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `smp.webapp.properties.path` and `smp.server.properties.path` when you start your application server. See [[Configuration]] for the content of the configuration files.
 
-Example system parameters: 
+Example system parameters where both files are in directory `/var/smpserver/`: 
 ```
 -Dsmp.webapp.properties.path=/var/smpserver/webapp.properties
 -Dsmp.server.properties.path=/var/smpserver/smp-server.properties
