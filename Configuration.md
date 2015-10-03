@@ -20,7 +20,10 @@ It contains the following properties:
   * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
 
 #smp-server.properties
-The service is configured using a single configuration file `src/main/resources/smp-server.properties`. The following list describes all the possible configuration items:
+The service is configured using a single configuration file `src/main/resources/smp-server.properties`.
+Alternatively the path of the SMP configuration file can be specified by the system property `smpserver.properties.path` 
+
+The following list describes all the possible configuration items:
 
   * **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
   * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`.

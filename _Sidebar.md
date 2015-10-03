@@ -3,6 +3,7 @@
 * Source related
   * [[Source]]
   * [[Building]]
+  * [[Extensions]]
 * Binary related
   * [[Download]]
   * [[Configuration]]
