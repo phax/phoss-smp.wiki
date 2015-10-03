@@ -14,6 +14,7 @@ JAVA_OPTS="$JAVA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=
 ```
 
 #Running the SMP
-After starting up the SMP and navigating to the respective address in your browser (e.g. localhost:8080/smp) you will see an overview of all service groups managed on this server.
+After starting up the SMP and navigating to the respective address in your browser (e.g. `localhost:8080/smp`) you will see an overview of all service groups managed on this server.
 
+# Default login
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!

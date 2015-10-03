@@ -8,5 +8,6 @@
   * [[Download]]
   * [[Configuration]]
   * [[Running]]
+  * [[Peppol initialization]]
 * [[Future plans]]
 * [[License]]
