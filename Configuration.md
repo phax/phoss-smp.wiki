@@ -6,6 +6,9 @@ Both files reside in the `peppol-smp-server-webapp` in the `src/main/resources` 
 This project was tested with MySQL 5.x as a backend and it works without problems.
 The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
 
+The file found there also creates the default DB user `peppol_user` with the password `Test1234`.
+It is strongly recommended to change the password of this user asap.
+
 #webapp.properties
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
@@ -56,7 +59,7 @@ When the SQL backend is used, the following properties are also available:
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
-# Example files
+# Example files XML backend
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
 ```
 # The backend to be used
@@ -97,6 +100,8 @@ sml.smpid=TEST-SMP-ID1
 # SML URL (incl. the service name)
 sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
 ```
+
+# Example files SQL backend
 
 Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
 ```
