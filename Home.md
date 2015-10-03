@@ -10,11 +10,11 @@ Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/s
 
 This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
   * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
-  * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs.
-  * It uses Jersey 2.x instead of the old Jersey 1.x
+  * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
+  * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
   * Having real support for SMP redirects - via REST and via the GUI
   
-If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter (@philiphelger).
+If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
 #Screenshots
 Public start page of the SMP:

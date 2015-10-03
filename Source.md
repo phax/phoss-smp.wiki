@@ -18,3 +18,6 @@ Before you launch the application for the first time, you might want to configur
 # Running locally
 The `peppol-smp-server-webapp` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
 You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration. Instead run the class `com.helger.peppol.smpserver.standalone.RunInJettySMPSERVER` which spawns an embedded Jetty and launches the application. By default the SMP listens on `http://localhost:80`. In case port 80 is already used on your machine, simple edit the line `aConnector.setPort (80);` in the `RunInJettySMPSERVER` class. To stop the running Jetty gracefully you may execute `JettyStopSMPSERVER` from within Eclipse. Alternatively you may simply kill the running application and restart it.
+
+# User interface
+The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 3](http://getbootstrap.com/) as the default user interface. Bootstrap was designed mobile first so the SMP GUI also works on tablets and even smartphones.
