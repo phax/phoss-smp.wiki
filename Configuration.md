@@ -10,6 +10,8 @@ The DDL to create the initial database can be found in the folder https://github
 The file found there also creates the default DB user `peppol_user` with the password `Test1234`.
 It is strongly recommended to change the password of this user asap.
 
+The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters.
+
 #webapp.properties
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
