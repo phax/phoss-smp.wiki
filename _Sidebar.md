@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Features]]
+  * [[REST API]]
 * Source related
   * [[Source]]
   * [[Building]]
