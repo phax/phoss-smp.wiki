@@ -3,6 +3,10 @@ It ships with two configuration files: `webapp.properties` and `smp-server.prope
 Both files reside by default in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
 Both files use ISO-8859-1 as their default encoding.
 
+**Note**: since the default Java properties file handling is used to read the configuration 
+file recall that trailing whitespaces of a property name and leading white spaces of a 
+property value are automatically skipped. Trailing whitespaces of a property value are not skipped!
+
 #Database configuration
 This project was tested with MySQL 5.x as a backend and it works without problems.
 The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
