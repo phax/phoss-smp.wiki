@@ -27,5 +27,11 @@ Example system parameters where both files are in directory `/var/smpserver/`:
 
 Please note that in case of external properties files *all* data paths in the configuration files must also be specified *absolute*.
 
+#Running behind an httpd
+It is possible to run the SMP on an Tomcat (or the like) that is proxied via an httpd (e.g. per `mod_jk` or `mod_proxy`) to the public.
+In this case and the SMP runs on Tomcat in a context different than ROOT, it is important to 
+  * set the `smp.forceroot` configuration property to `true` (see [[Configuration]] for details) and 
+  * to change the path of the SMP session cookie (usually JSESSIONID) from the original path to the destination path as well
+
 # Default login
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
