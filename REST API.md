@@ -1,7 +1,7 @@
 #Public REST API
 
 The service is implemented as a REST interface using the [Jersey framework](http://jersey.java.net/).
-See the SMP specification for details on the intention of the REST URL paths.
+See the [PEPPO SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
 The implementation contains four main REST classes, one for each path for which one can make queries:
   * `/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.ServiceGroupInterface` class.
@@ -16,8 +16,8 @@ The `complete` interface is also not part of the specification and is used for g
 the service group as well as all the service metadata for that group in a single call.
 Further the `PUT` and `DELETE` operations have also been implemented for 
 `ServiceGroupInterface` and `ServiceMetadataInterface`.
-These four interfaces make use of the `com.helger.peppol.smpserver.data.IDataManagerSPI`
-interface to access the SMP data.
+These four interfaces make use of the managers contained in class `com.helger.peppol.smpserver.domain.SMPMetaManager`
+to access the SMP data.
 
 #Modifying REST API
 Some REST APIs are used to modify data within the SMP.
