@@ -1,4 +1,5 @@
 * [[Home]]
+* [[News and noteworthy]]
 * [[Features]]
   * [[REST API]]
 * Source related

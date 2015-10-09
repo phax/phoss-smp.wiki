@@ -1,5 +1,7 @@
-All projects of the `peppol-smp-server` require at least Java 1.6. The dependent libraries require e.g. Java 1.6 or Java 1.7.
+All projects of the `peppol-smp-server` require at least Java 1.6. The dependent libraries require Java 1.6 or Java 1.7.
 I'm running the SMP server myself with Java 1.8 so you are on the safe side :)
+
+**Note**: Jersey 1.x has problems with Java 1.8 - you should use Jersey 2.x or Apache HTTP components instead.
 
 To work with the source code Eclipse is the preferred way to do so. Together with the sources, Eclipse 4.5 project files are provided.
 It is suggested to use the J2EE Version of Eclipse as it ships with the Maven integration (m2e) which is recommended to be used.
