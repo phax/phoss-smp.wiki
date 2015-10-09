@@ -22,8 +22,10 @@ to access the SMP data.
 #Modifying REST API
 Some REST APIs are used to modify data within the SMP.
 Those APIs are not standardized by the PEPPOL SMP specifications and therefore are described here.
-All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for 
-creating/updating or for deleting elements.
+
+Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property. See [[Configuration]] for details.
+
+All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
 As the SMP itself running without transport security these modifying methods require an HTTP BasicAuth header.
 
 **Note**: to send an HTTP Basic Auth header you must provide an HTTP header called 
@@ -33,21 +35,21 @@ As the SMP itself running without transport security these modifying methods req
 ```
 Please see section on security considerations how to handle BasicAuth proper and secure.
 
-
   * `ServiceGroupInterface`
     * `PUT /{ServiceGroupId}`
-      Expected body: A `ServiceGroupType` object as specified by the SMP XSD.
-      Description: create a new service group.
+      *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
+      *Description*: create a new service group.
     * `DELETE /{ServiceGroupId}`
-      Expected body: none
-      Description: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
+      *Expected body*: none
+      *Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
   * `ServiceMetadataInterface`
     * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
-      Expected body: A `ServiceMetadataType` object as specified by the SMP XSD.
-      Description: Define the AP endpoint URL etc. for a certain participant and a certain document type.
+      *Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
+      *Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
+      *Note*: This will overwrite all existing processes and endpoints for this participant and document type!
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
-      Expected body: none.
-      Description: Delete all participant information for the specified document type
+      *Expected body*: none.
+      *Description*: Delete all participant information for the specified document type
 
 #Security considerations
 As the SMP is publicly available on HTTP port 80 and does not require a client certificate 
