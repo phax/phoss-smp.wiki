@@ -12,6 +12,8 @@ This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy 
   * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
   * Having real support for SMP redirects - via REST and via the GUI
   
+Note: this Wiki only refers to the SMP Server version 4.0.0 and later. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
+  
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
 #Screenshots
