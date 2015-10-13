@@ -10,7 +10,12 @@ This can be done by adding:
 as a JVM argument (Tomcat Properties -> Java -> Java Options) or
 put it into the `catalina.sh` in Linux: 
 ```
-JAVA_OPTS="$JAVA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true"
+CATALINA_OPTS="$CATALINA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true"
+```
+
+or `catalina.bat` on Windows:
+```
+set CATALINA_OPTS=%CATALINA_OPTS% -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
 ```
 
 #Running the SMP
