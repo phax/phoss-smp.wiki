@@ -1,5 +1,7 @@
 Welcome to the `peppol-smp-server` wiki!
 
+**For compatibility with CIPA SMK 3.0.0 please update to SMP Server release 4.0.2** 
+
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
