@@ -39,6 +39,10 @@ Create a new endpoint:
 ![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-create.png)
 
 
+Show tasks and problems:
+![SMP tasks and problems](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-tasks-problems.png)
+
+
 #CIPA compatibility
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
 
