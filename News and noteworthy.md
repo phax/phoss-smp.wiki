@@ -1,6 +1,6 @@
 #Releases
 
-v4.0.3 - work in progress
+v4.0.3 - 2015-11-09
   * Fixed a severe bug - the SML deletion of service groups did not work with the SQL backend - the XML backend is not affected!
   * A new page "Tasks and problems" showing potential mis-configuration and action items for all service groups was added
 

@@ -1,5 +1,5 @@
 Ideas for future enhancements (in no specific order) are:
-  * Add a page with "action items" where all expired endpoints, expired certificates etc. are listed, so that it's easier to maintain consistency across the data.
+  * Add a page with "action items" where all expired endpoints, expired certificates etc. are listed, so that it's easier to maintain consistency across the data (available since version 4.0.3).
   * Provide simpler ways to select document type IDs and process IDs
   * Add direct support for the PEPPOL Yellow Pages
     * Add direct support for editing the business information
