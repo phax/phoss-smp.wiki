@@ -1,8 +1,13 @@
 #Releases
 
+v4.1.0 - 2015-xx-yy
+  * Changed the application title to "ph-peppol-smp-server"
+  * Fixed some internal URL encodings in links
+  
 v4.0.3 - 2015-11-09
   * Fixed a severe bug - the SML deletion of service groups did not work with the SQL backend - the XML backend is not affected!
-  * A new page "Tasks and problems" showing potential mis-configuration and action items for all service groups was added
+  * A new page "Tasks and problems" showing potential misconfiguration and action items for all service groups was added
+  * Added new version number property ('webapp.version' in file webapp.properties)
 
 v4.0.2 - 2015-11-05
   * Added the configuration option `smp.rest.writableapi.disabled` to disable the non-standard writable REST API programmatically. See [[Configuration]] for details.
