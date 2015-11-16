@@ -30,7 +30,7 @@ It contains the following properties:
   * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf` - relative to the web application directory) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production.
   * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
   * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
-  * **`webapp.version`** (since 4.0.3): the version number indicating the SMP server software versiuon number
+  * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software versiuon number
 
 #smp-server.properties
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
@@ -170,3 +170,12 @@ jdbc.password = smp
 target-database = MySQL
 jdbc.read-connections.max = 10
 ```
+
+#version.properties
+Finally since v4.1.0 there is a configuration file `version.properties` which is not meant to be changed. It contains only the version number of the SMP server that is currently running. It contains only the following property:
+
+  * **`webapp.version`**: the version number indicating the SMP server software version number
+
+In version 4.0.3 this property was in the `webapp.properties` file but because this file can be external and might not be updated automtaically I choose to create a new configuration file that is directly included in the build and cannot be externalized.
+
+Hint: the real version number is automatically inserted by Maven during the build process.
