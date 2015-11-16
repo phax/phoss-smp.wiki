@@ -176,6 +176,6 @@ Finally since v4.1.0 there is a configuration file `version.properties` which is
 
   * **`webapp.version`**: the version number indicating the SMP server software version number
 
-In version 4.0.3 this property was in the `webapp.properties` file but because this file can be external and might not be updated automtaically I choose to create a new configuration file that is directly included in the build and cannot be externalized.
+In version 4.0.3 this property was in the `webapp.properties` file but because this file can be external and might not be updated automatically I choose to create a new configuration file that is directly included in the build and cannot be externalized.
 
 Hint: the real version number is automatically inserted by Maven during the build process.
