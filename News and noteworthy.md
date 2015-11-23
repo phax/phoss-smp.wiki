@@ -8,6 +8,7 @@ v4.1.0 - 2015-xx-yy
   * Deletion of redirects via the REST API works
   * Separated the version number into a separate properties file (version.properties)
   * Fixed an EclipseLink caching issue that "find"s after delete still delivered a result (SQL backend only)
+  * Added new smp-server property `smp.publicurl` to specify the public (outside) URL of the SMP server in an easy way
   
 v4.0.3 - 2015-11-09
   * Fixed a severe bug - the SML deletion of service groups did not work with the SQL backend - the XML backend is not affected!
