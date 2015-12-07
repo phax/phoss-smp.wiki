@@ -1,6 +1,6 @@
 #Releases
 
-v4.1.0 - 2015-xx-yy
+v4.1.0 - 2015-12-07
   * Changed the application title to "ph-peppol-smp-server"
   * Fixed some internal URL encodings in links (on the UI)
   * Endpoint reference URLs are now optional - creating empty Address elements
