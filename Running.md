@@ -53,5 +53,8 @@ Assuming you want to proxy the SMP from a local Tomcat (with active AJP connecto
    ProxyPassReverseCookiePath /smp/ /
 ```
 
+Issues on this topic:
+  * https://github.com/phax/peppol-smp-server/issues/5
+
 # Default login
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
