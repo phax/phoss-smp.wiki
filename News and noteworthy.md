@@ -1,5 +1,8 @@
 #Releases
 
+v4.1.1 - 201x-yy-zz - work in progress
+  * Added a new "minimum SQL" SMP implementation without a GUI - as simple as possible
+
 v4.1.0 - 2015-12-07
   * Changed the application title to "ph-peppol-smp-server"
   * Fixed some internal URL encodings in links (on the UI)
