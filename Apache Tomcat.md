@@ -1,5 +1,5 @@
 #Configuring Apache Tomcat
-Tomcat must be set up with the following java system property:
+Apache Tomcat must be set up with the following java system property:
 `org.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH = true`
 
 This can be done by adding:
