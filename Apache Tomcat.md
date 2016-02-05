@@ -1,0 +1,16 @@
+#Configuring Apache Tomcat
+Tomcat must be set up with the following java system property:
+`org.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH = true`
+
+This can be done by adding:
+`-Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH="true"`
+as a JVM argument (Tomcat Properties -> Java -> Java Options) or
+put it into the `catalina.sh` in Linux: 
+```
+CATALINA_OPTS="$CATALINA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true"
+```
+
+or `catalina.bat` on Windows:
+```
+set CATALINA_OPTS=%CATALINA_OPTS% -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
+```

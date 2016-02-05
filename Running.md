@@ -1,25 +1,15 @@
 #General requirements
 According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https is not allowed.
 
-#Setting up Apache Tomcat
-Tomcat must be set up with the following java system property:
-`org.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH = true`
-
-This can be done by adding:
-`-Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH="true"`
-as a JVM argument (Tomcat Properties -> Java -> Java Options) or
-put it into the `catalina.sh` in Linux: 
-```
-CATALINA_OPTS="$CATALINA_OPTS -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true"
-```
-
-or `catalina.bat` on Windows:
-```
-set CATALINA_OPTS=%CATALINA_OPTS% -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
-```
+Please see the special requirements for different application servers before deploying:
+  * [[Apache Tomcat]]
+  * [[WildFly]]
 
 #Running the SMP
 After starting up the SMP and navigating to the respective address in your browser (e.g. `localhost:8080/smp`) you will see an overview of all service groups managed on this server.
+
+## Default login
+To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
 
 #Production configuration
 You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `smp.webapp.properties.path` and `smp.server.properties.path` when you start your application server. See [[Configuration]] for the content of the configuration files.
@@ -55,6 +45,3 @@ Assuming you want to proxy the SMP from a local Tomcat (with active AJP connecto
 
 Issues on this topic:
   * https://github.com/phax/peppol-smp-server/issues/5
-
-# Default login
-To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!

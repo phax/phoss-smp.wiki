@@ -10,6 +10,8 @@
   * [[Download]]
   * [[Configuration]]
   * [[Running]]
+    * [[Apache Tomcat]]
+    * [[WildFly]]
   * [[Peppol initialization]]
 * [[Future plans]]
 * [[License]]
