@@ -3,7 +3,7 @@
 v5.0.0 - 2016-xx-yy
   * JDK8 will be the minimum runtime requirement
 
-v4.1.1 - 2016-xx-yy - work in progress
+v4.1.1 - 2016-02-23
   * Added a new "minimum SQL" SMP implementation without a GUI - as simple as possible: *peppol-smp-server-webapp-sqlmin*
   * All service group (participant) identifiers are now treated case insensitive.
   * Fixed the handling of the SML migration keys as SMK 3 limits them to 24 characters
