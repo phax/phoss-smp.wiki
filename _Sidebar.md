@@ -9,6 +9,7 @@
 * Binary related
   * [[Download]]
   * [[Configuration]]
+    * [[PEPPOL Directory Integration]]
   * [[Running]]
     * [[Apache Tomcat]]
     * [[WildFly]]
