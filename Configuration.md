@@ -57,7 +57,8 @@ The following list describes all the possible configuration items:
     **Note:** is only required if the entry `sml.active` is set to `true`.
   * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://sml.peppolcentral.org/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://smk.peppolcentral.org/manageparticipantidentifier`.
     **Note:** is only required if the entry `sml.active` is set to `true`.
-  * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features  
+  * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
+  * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `http://pyp.helger.com`.
 
 When the SQL backend is used, the following properties are also available:
 
