@@ -1,7 +1,5 @@
 Welcome to the `peppol-smp-server` wiki!
 
-**For compatibility with CIPA SMK 3.0.0 please update to SMP Server release 4.0.2 or newer**
-
 **Latest release: 4.1.1 (2016-02-23)**
 
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure.
