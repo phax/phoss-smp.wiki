@@ -1,6 +1,8 @@
 #PEPPOL Directory Integration
 This page describes what to do to enable PEPPOL Directory Integration in the PEPPOL SMP Server.
 
+To see more of the PEPPOL Directory software look at [peppol-directory GitHub project](https://github.com/phax/peppol-directory).
+
 ##smp-server.properties
 Add the following properties to `smp-server.properties`:
   * **`smp.peppol.directory.integration.enabled=true`**: enable the integration
