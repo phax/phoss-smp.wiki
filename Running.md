@@ -1,5 +1,5 @@
 #General requirements
-According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https for the specified GET requests is not allowed.
+According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https for the GET requests (defined by the SMP specification) is not allowed.
 
 Please see the special requirements for different application servers before deploying:
   * [[Apache Tomcat]]

@@ -20,8 +20,8 @@ These four interfaces make use of the managers contained in class `com.helger.pe
 to access the SMP data.
 
 #Modifying REST API
-Some REST APIs are used to modify data within the SMP.
-Those APIs are not standardized by the PEPPOL SMP specifications and therefore are described here.
+Some REST APIs are available to modify data within the SMP.
+Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details.
 
