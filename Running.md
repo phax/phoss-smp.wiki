@@ -1,12 +1,12 @@
 #General requirements
-According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https is not allowed.
+According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https for the specified GET requests is not allowed.
 
 Please see the special requirements for different application servers before deploying:
   * [[Apache Tomcat]]
   * [[WildFly]]
 
 #Running the SMP
-After starting up the SMP and navigating to the respective address in your browser (e.g. `localhost:8080/smp`) you will see an overview of all service groups managed on this server.
+After starting up the SMP and navigating to the respective address in your browser (e.g. `http://localhost:8080/smp` or `http://localhost:80` or `http://smp.example.org` - whatever address and port you are using) you will see an overview of all service groups managed on this server.
 
 ## Default login
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
