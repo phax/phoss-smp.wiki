@@ -8,15 +8,18 @@ The following prerequisites must be fulfilled to create the certificate:
   * You received the PEPPOL certificates 
 
 Steps to perform:
-  1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than AP and SMP. You may also download them from here: [truststore_pilot.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) or  [truststore_prod.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem). Than copy the matching file into the directory where the certificate resides.
+  1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_pilot.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) or  [truststore_prod.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem). Than copy the matching file into the directory where the certificate resides.
+  
   2. Perform steps as described in the PDF (CSR + digital ID retrieval)
-  3. Extract the certificate from the digital ID and store it as "xxx.cer" file.
-  4. Combine CER and KEY file into a PKCS12 keystore, using the password `peppol`. Using the full truststore helps to create a full featured truststore at once.
-    * SMP Pilot: `c:openssl pkcs12 -export -in smp.pilot.cer -inkey smp.pilot.key -out smp.pilot.p12 -name smp.pilot -passout pass:peppol -certfile truststore_pilot.pem`
-    * SMP Production: `c:openssl pkcs12 -export -in smp.prod.cer -inkey smp.prod.key -out smp.prod.p12 -name smp.prod -passout pass:peppol -certfile truststore_prod.pem` 
+  
+  3. Extract the certificate from the digital ID and store it as "xxx.cer" file (where xxx is either `smp.pilot` or `smp.prod` in the following examples).
+  
+  4. Combine CER and KEY file into a PKCS12 keystore, using the password `passwd`. Using the full truststore helps to create a full featured truststore at once.
+    * SMP Pilot: `openssl pkcs12 -export -in smp.pilot.cer -inkey smp.pilot.key -out smp.pilot.p12 -name smp.pilot -passout pass:passwd -certfile truststore_pilot.pem`
+    * SMP Production: `openssl pkcs12 -export -in smp.prod.cer -inkey smp.prod.key -out smp.prod.p12 -name smp.prod -passout pass:passwd -certfile truststore_prod.pem`
 
   5. Convert the PKCS12 keystores to JKS keystores using the Java `keytool`:
-    * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.pilot.p12 -srcstoretype PKCS12 -srcstorepass peppol -alias smp.pilot -destkeystore smp.pilot.jks -deststorepass peppol -destkeypass peppol`
-    * SMP Production: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.prod.p12 -srcstoretype PKCS12 -srcstorepass peppol -alias smp.prod -destkeystore smp.prod.jks -deststorepass peppol -destkeypass peppol`
+    * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.pilot.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.pilot -destkeystore smp.pilot.jks -deststorepass passwd -destkeypass passwd`
+    * SMP Production: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.prod.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.prod -destkeystore smp.prod.jks -deststorepass passwd -destkeypass passwd`
 
   6. Done! No place the keystore in correct place as outlined in [[Configuration]]
