@@ -9,6 +9,7 @@
 * Binary related
   * [[Download]]
   * [[Configuration]]
+     * [[Certificate setup]]
     * [[PEPPOL Directory Integration]]
   * [[Running]]
     * [[Apache Tomcat]]
