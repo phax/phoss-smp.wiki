@@ -1,5 +1,3 @@
-#Certificate setup
-
 This page explains how to create a valid Java keystore (JKS) for usage with OpenPEPPOL SMP. This is surely not the only way, but one that worked for me.
 
 The following prerequisites must be fulfilled to create the certificate:
