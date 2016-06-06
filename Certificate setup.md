@@ -7,7 +7,7 @@ The following prerequisites must be fulfilled to create the certificate:
   * Install JDK 8 latest (for `keytool`)
   * You received the PEPPOL certificates 
 
-Steps to perform:
+Steps to perform (tested on Windows 7):
   1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_pilot.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) or  [truststore_prod.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem). Than copy the matching file into the directory where the certificate resides.
   
   2. Perform steps as described in the PDF (CSR + digital ID retrieval)
@@ -23,3 +23,5 @@ Steps to perform:
     * SMP Production: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.prod.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.prod -destkeystore smp.prod.jks -deststorepass passwd -destkeypass passwd`
 
   6. Done! No place the keystore in correct place as outlined in [[Configuration]]
+
+For certificate viewing and analysis I recommend using **[Portecle](http://portecle.sourceforge.net/)**.
