@@ -2,6 +2,10 @@
 
 v5.0.0 - 2016-xx-yy
   * JDK8 will be the minimum runtime requirement
+  * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see issue #22)
+  * A truststore can now be customized
+  * Keystore and truststore can be reloaded at runtime
+  * Identifier types are now customizable
 
 v4.1.2 - 2016-03-05
   * Added experimental support for PEPPOL Directory Business Cards (property `smp.peppol.directory.integration.enabled`) - see [[PEPPOL Directory Integration]]
