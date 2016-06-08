@@ -3,12 +3,13 @@
 v5.0.0 - 2016-xx-yy
   * JDK8 will be the minimum runtime requirement
   * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see issue #22)
-  * A truststore can now be customized
+  * A truststore for https connection with the SML can now be customized
   * Keystore and truststore can be reloaded at runtime
   * Identifier types are now customizable
+  * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
 
 v4.1.2 - 2016-03-05
-  * Added experimental support for PEPPOL Directory Business Cards (property `smp.peppol.directory.integration.enabled`) - see [[PEPPOL Directory Integration]]
+  * Added experimental support for PEPPOL Directory Business Cards (properties `smp.peppol.directory.integration.enabled` and `smp.peppol.directory.hostname`) - see [[PEPPOL Directory Integration]]
   
 v4.1.1 - 2016-02-23
   * Added a new "minimum SQL" SMP implementation without a GUI - as simple as possible: *peppol-smp-server-webapp-sqlmin*
