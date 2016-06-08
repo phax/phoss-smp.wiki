@@ -44,10 +44,15 @@ The following list describes all the possible configuration items:
   * **`smp.keystore.password`**: The password used to access the key store.
   * **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
   * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
+  * **`smp.truststore.path`** (since 5.0.0): The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
+  * **`smp.truststore.password`** (since 5.0.0): The password used to access the truststore. This property is optional.
   * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
     This is a flag which may either have the value `true` or `false`.
     This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
   * **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
+  * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
+    * `simple` - all identifier schemes and values are accepted
+    * `peppol` - the special stricter PEPPOL rules for identifiers are applied
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
   * **`sml.active`**: This field indicates, whether connection to the SML is active or not.
     This is a flag which may either have the value `true` or `false`.
@@ -59,9 +64,6 @@ The following list describes all the possible configuration items:
     **Note:** is only required if the entry `sml.active` is set to `true`.
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
   * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `http://pyp.helger.com` as this is the public test version (not final).
-  * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
-    * `simple` - all identifier schemes and values are accepted
-    * `peppol` - the special stricter PEPPOL rules for identifiers are applied
 
 When the SQL backend is used, the following properties are also available:
 
