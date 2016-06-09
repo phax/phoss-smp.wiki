@@ -43,5 +43,4 @@ Assuming you want to proxy the SMP from a local Tomcat (with active AJP connecto
    ProxyPassReverseCookiePath /smp/ /
 ```
 
-Issues on this topic:
-  * https://github.com/phax/peppol-smp-server/issues/5
+**Important**: This must be the very first `VirtualHost` element in your configuration to handle arbitrary names. See the last comment of https://github.com/phax/peppol-smp-server/issues/5 on this.
