@@ -1,11 +1,11 @@
 #Releases
 
 v5.0.0 - 2016-xx-yy
-  * JDK8 will be the minimum runtime requirement
+  * JDK8 will be the minimum runtime requirement, the configuration is totally backwards compatible
   * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see issue #22)
   * A truststore for https connection with the SML can now be customized
   * Keystore and truststore can be reloaded at runtime
-  * Identifier types are now customizable
+  * Identifier types are now customizable (see issue #20)
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
 
 v4.1.2 - 2016-03-05
