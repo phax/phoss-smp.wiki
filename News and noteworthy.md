@@ -7,6 +7,7 @@ v5.0.0 - 2016-xx-yy
   * Keystore and truststore can be reloaded at runtime
   * Identifier types are now customizable (see issue #20)
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
+  * Improved the integration of the PEPPOL Directory configuration into the system
 
 v4.1.2 - 2016-03-05
   * Added experimental support for PEPPOL Directory Business Cards (properties `smp.peppol.directory.integration.enabled` and `smp.peppol.directory.hostname`) - see [[PEPPOL Directory Integration]]
