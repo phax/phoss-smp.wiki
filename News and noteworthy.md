@@ -13,7 +13,8 @@ v5.0.0 - 2016-xx-yy
   * Certain settings can now be changed at runtime:
     * Enable or disable the writable REST APIs
     * Enable or disable the PEPPOL Directory integration and specify the hostname
-    * Enable or disable the connection to the SML and the specify the management endpoint 
+    * Enable or disable the connection to the SML and the specify the management endpoint
+  * The "Transport profiles" page was moved into the "Administration" sub menu
 
 v4.1.2 - 2016-03-05
   * Added experimental support for PEPPOL Directory Business Cards (properties `smp.peppol.directory.integration.enabled` and `smp.peppol.directory.hostname`) - see [[PEPPOL Directory Integration]]
