@@ -10,6 +10,10 @@ v5.0.0 - 2016-xx-yy
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
   * Improved the integration of the PEPPOL Directory configuration into the system
   * New pages for bulk changing URLs and certificates are present (see issue #4)
+  * Certain settings can now be changed at runtime:
+    * Enable or disable the writable REST APIs
+    * Enable or disable the PEPPOL Directory integration and specify the hostname
+    * Enable or disable the connection to the SML and the specify the management endpoint 
 
 v4.1.2 - 2016-03-05
   * Added experimental support for PEPPOL Directory Business Cards (properties `smp.peppol.directory.integration.enabled` and `smp.peppol.directory.hostname`) - see [[PEPPOL Directory Integration]]
