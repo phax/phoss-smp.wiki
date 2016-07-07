@@ -9,7 +9,7 @@ v5.0.0 - 2016-xx-yy
   * Identifier types are now customizable (see issue #20)
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
   * Improved the integration of the PEPPOL Directory configuration into the system
-  * New pages for bulk changing URLs and certificates are present (see issue #4)
+  * New pages for bulk changing URLs and certificates are present (see issues #4 and #27)
   * Certain settings can now be changed at runtime:
     * Enable or disable the writable REST APIs
     * Enable or disable the PEPPOL Directory integration and specify the hostname
