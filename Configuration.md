@@ -53,6 +53,10 @@ The following list describes all the possible configuration items:
   * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter PEPPOL rules for identifiers are applied
+    * `bdxr`   - the BDXR SMP identifier rules are applied
+  * **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
+    * `peppol` - the returned XML data corresponds to the PEPPOL SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
+    * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
   * **`sml.active`**: This field indicates, whether connection to the SML is active or not.
     This is a flag which may either have the value `true` or `false`.
