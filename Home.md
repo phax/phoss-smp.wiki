@@ -1,6 +1,6 @@
 Welcome to the `peppol-smp-server` wiki!
 
-**Latest release: 4.1.2 (2016-03-05)**
+**Latest release: 4.1.2 (2016-03-05) and 5.0.0 Beta 1 (2016-08-06)**
 
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
