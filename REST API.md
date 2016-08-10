@@ -23,7 +23,7 @@ to access the SMP data.
 Some REST APIs are available to modify data within the SMP.
 Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
 
-Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details.
+Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
 All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
 As the SMP itself running without transport security these modifying methods require an HTTP BasicAuth header.
