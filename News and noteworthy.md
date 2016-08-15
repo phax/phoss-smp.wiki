@@ -1,7 +1,10 @@
 #Releases
 
+v5.0.0 - 2016-xx-yy
+  * PEPPOL Directory automatic update was added (#25)
+
 v5.0.0 Beta 1 - 2016-08-06
-  * JDK8 will be the minimum runtime requirement, the configuration is totally backwards compatible
+  * JDK8 is be the minimum runtime requirement, the configuration is totally backwards compatible
   * The REST-API of the SMP can now supply either the PEPPOL XML format (in namespace http://busdox.org/serviceMetadata/publishing/1.0/) or the BDXR SMP XML format (in namespace http://docs.oasis-open.org/bdxr/ns/SMP/2016/05) (see issue #29)
   * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see issue #22)
   * It's possible to customize the SMLs to use inside the tool (see issue #23)
