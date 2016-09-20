@@ -2,6 +2,7 @@
 
 v5.0.0 - 2016-xx-yy
   * PEPPOL Directory automatic update was added (#25)
+  * When running in BDXR mode, the Signature and Digest algorithm was fixed to SHA256
 
 v5.0.0 Beta 1 - 2016-08-06
   * JDK8 is be the minimum runtime requirement, the configuration is totally backwards compatible
