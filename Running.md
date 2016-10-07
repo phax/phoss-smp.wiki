@@ -45,7 +45,7 @@ Assuming you want to proxy the SMP from a local Tomcat (with active AJP connecto
 
 **Important**: This must be the very first `VirtualHost` element in your configuration to handle arbitrary names. See the last comment of https://github.com/phax/peppol-smp-server/issues/5 on this.
 
-#Running behind and nginx
+#Running behind an nginx
 It is possible to run the SMP on an Tomcat (or the like) that is proxied via an nginx to the public.
 In this case and the SMP runs on Tomcat in a context different than ROOT, it is important to 
   * set the `smp.forceroot` configuration property to `true` (see [[Configuration]] for details) and 
