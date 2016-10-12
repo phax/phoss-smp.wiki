@@ -4,6 +4,7 @@ To upgrade from version 4.x of the SMP to version 5.x of the SMP, please conside
 
   * Version 5 of the SMP server requires Java 8 both for development as well as for runtime. 
   * When using the `sql` backend, another table must be added to the database. For MySQL, use the following DDL:
+  
  ```sql
 DROP TABLE IF EXISTS `smp_bce`;
 CREATE TABLE `smp_bce` (
@@ -21,6 +22,7 @@ CREATE TABLE `smp_bce` (
   KEY `FK_pid` (`pid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='SMP Business Card Entitiy';
 ```
+
   * There are a couple of new [[Configuration]] items in version 5 which may require customization. See [[Configuration]] for all the details.
     * **`smp.truststore.path`**: The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
     * **`smp.truststore.password`**: The password used to access the truststore.
