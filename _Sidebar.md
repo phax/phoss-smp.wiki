@@ -1,6 +1,6 @@
 * [[Home]]
 * [[News and noteworthy]]
-  * [[Upgrade Guide V5]](Upgrade to version 5)
+  * [[Upgrade Guide V5]]
 * [[Features]]
   * [[REST API]]
 * Source related

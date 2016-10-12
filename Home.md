@@ -7,15 +7,10 @@ An SMP is part of the PEPPOL registry infrastructure and can handle the registry
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
 Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for all the details.
+Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0 CS03](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cs03/bdx-smp-v1.0-cs03.zip) specification - the differentiation happens in the [[Configuration]] file.
 
-This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
-  * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
-  * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
-  * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
-  * Having real support for SMP redirects - via REST and via the GUI
-  
 Note: this Wiki only refers to the SMP Server version 4.x and later. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
-  
+
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
 #Screenshots
@@ -50,4 +45,10 @@ Internally the structure of the DB meta model was slightly adopted. E.g. the "en
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
 
 #History
+This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
+  * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
+  * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
+  * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
+  * Having real support for SMP redirects - via REST and via the GUI
+  
 Before version 4 of this project two different web applications existed: `peppol-smp-server` which had the SQL backend and `peppol-smp-server-lightweight` which used the XML backend and provided a small management GUI. I decided to merge these two versions to have the advantage of the GUI for both backends.
