@@ -1,6 +1,6 @@
 #Releases
 
-v5.0.0 - 2016-xx-yy
+v5.0.0 Release Candidate 1 - 2016-10-13
   * A special [[Upgrade Guide V5]] was created
   * PEPPOL Directory automatic update was added (#25)
   * When running in BDXR mode, the Signature and Digest algorithm was fixed to SHA256
