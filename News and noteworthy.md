@@ -1,5 +1,10 @@
 #Releases
 
+v5.0.0 - 2016-xx-yy
+  * Fixed extension UI handling for BDXR service groups (#30)
+  * Delete Business Card when Service Group gets deleted (#31)
+  * Using specific namespace prefixes for SMP REST responses
+
 v5.0.0 Release Candidate 1 - 2016-10-13
   * A special [[Upgrade Guide V5]] was created
   * PEPPOL Directory automatic update was added (#25)
