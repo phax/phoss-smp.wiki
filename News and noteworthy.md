@@ -1,27 +1,27 @@
 #Releases
 
 v5.0.0 - 2016-xx-yy
-  * Fixed extension UI handling for BDXR service groups (#30)
-  * Delete Business Card when Service Group gets deleted (#31)
+  * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/peppol-smp-server/issues/30))
+  * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/peppol-smp-server/issues/31))
   * Using specific namespace prefixes for SMP REST responses
 
 v5.0.0 Release Candidate 1 - 2016-10-13
   * A special [[Upgrade Guide V5]] was created
-  * PEPPOL Directory automatic update was added (#25)
+  * PEPPOL Directory automatic update was added (see [issue #25](https://github.com/phax/peppol-smp-server/issues/25))
   * When running in BDXR mode, the Signature and Digest algorithm was fixed to SHA256
-  * The SQL implementation for the business cards is in place (#28)
+  * The SQL implementation for the business cards is in place (see [issue #28](https://github.com/phax/peppol-smp-server/issues/28))
 
 v5.0.0 Beta 1 - 2016-08-06
   * JDK8 is be the minimum runtime requirement, the configuration is totally backwards compatible
-  * The REST-API of the SMP can now supply either the PEPPOL XML format (in namespace http://busdox.org/serviceMetadata/publishing/1.0/) or the BDXR SMP XML format (in namespace http://docs.oasis-open.org/bdxr/ns/SMP/2016/05) (see issue #29)
-  * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see issue #22)
-  * It's possible to customize the SMLs to use inside the tool (see issue #23)
+  * The REST-API of the SMP can now supply either the PEPPOL XML format (in namespace http://busdox.org/serviceMetadata/publishing/1.0/) or the BDXR SMP XML format (in namespace http://docs.oasis-open.org/bdxr/ns/SMP/2016/05) (see [issue #29](https://github.com/phax/peppol-smp-server/issues/29))
+  * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see [issue #22](https://github.com/phax/peppol-smp-server/issues/22))
+  * It's possible to customize the SMLs to use inside the tool (see [issue #23](https://github.com/phax/peppol-smp-server/issues/23))
   * A truststore for https connection with the SML can now be configured
   * Keystore and truststore can be reloaded at runtime
-  * Identifier types are now customizable (see issue #20)
+  * Identifier types are now customizable (see [issue #20](https://github.com/phax/peppol-smp-server/issues/20))
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
   * Improved the integration of the PEPPOL Directory configuration into the system
-  * New pages for bulk changing URLs and certificates are present (see issues #4 and #27)
+  * New pages for bulk changing URLs and certificates are present (see issues [#4](https://github.com/phax/peppol-smp-server/issues/4) and [#27](https://github.com/phax/peppol-smp-server/issues/27))
   * Certain settings can now be changed at runtime:
     * Enable or disable the writable REST APIs
     * Enable or disable the PEPPOL Directory integration and specify the hostname
