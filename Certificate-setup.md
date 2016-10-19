@@ -20,6 +20,6 @@ Steps to perform (tested on Windows 7):
     * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.pilot.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.pilot -destkeystore smp.pilot.jks -deststorepass passwd -destkeypass passwd`
     * SMP Production: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.prod.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.prod -destkeystore smp.prod.jks -deststorepass passwd -destkeypass passwd`
 
-  6. Done! No place the keystore in correct place as outlined in [[Configuration]]
+  6. Done! Now place the keystore in correct place as outlined in [[Configuration]]
 
 For certificate viewing and analysis I recommend using **[Portecle](http://portecle.sourceforge.net/)**.
