@@ -3,7 +3,9 @@
 v5.0.0 - 2016-xx-yy
   * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/peppol-smp-server/issues/30))
   * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/peppol-smp-server/issues/31))
-  * Using specific namespace prefixes for SMP REST responses
+  * Using specific namespace prefixes for SMP REST responses ('smp' in PEPPOL mode and `bdxr` in BDXR mode)
+  * The endpoint list can now also be view as a tree structure (see [issue #36](https://github.com/phax/peppol-smp-server/issues/36))
+  * Identifier case sensitivity (or insensitivity) is now based upon the used identifier schemes (to comply with the generic BDXR SMP CS03 specification). In BDXR mode all identifier types are case insensitive where in PEPPOL mode only the participant identifiers are case insensitive (when using the `iso6523-actorid-upis` scheme).
 
 v5.0.0 Release Candidate 1 - 2016-10-13
   * A special [[Upgrade Guide V5]] was created
