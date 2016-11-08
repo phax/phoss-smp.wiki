@@ -1,7 +1,11 @@
 This page explains the configuration options for the SMP server.
-It ships with two configuration files: `webapp.properties` and `smp-server.properties`.
-Both files reside by default in the `peppol-smp-server-webapp` in the `src/main/resources` folder.
-Both files use ISO-8859-1 as their default encoding.
+It ships with the following configuration files:
+  * `webapp.properties` for user interface properties
+  * `smp-server.properties` for SMP functionality properties
+  * `pd-client.properties` for PEPPOL Directory client configuration
+  
+All files reside by default in the `src/main/resources` folder of the `peppol-smp-server-webapp` project.
+All .properties files use ISO-8859-1 as their default encoding.
 
 **Note**: since the default Java properties file handling is used to read the configuration 
 file recall that trailing whitespaces of a property name and leading white spaces of a 
@@ -14,7 +18,7 @@ The DDL to create the initial database can be found in the folder https://github
 The file found there also creates the default DB user `peppol_user` with the password `Test1234`.
 It is strongly recommended to change the password of this user asap.
 
-The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters.
+The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
 #webapp.properties
 This properties file defines just settings relevant for the web application but not the SMP itself.
@@ -22,7 +26,7 @@ Modifications to this file have no relevant impact on the SMP functionality.
 
 Within the same folder a file `webapp-production.properties` is contained which provides suggested settings for a production environment. Only the data path should be adopted.
 
-Alternatively the absolute path of this configuration file can be specified by the system property `smp.webapp.properties.path`.
+Alternatively the absolute path of this configuration file can be specified by the system property `peppol.smp.webapp.properties.path` or `smp.webapp.properties.path`.
 
 It contains the following properties:
   * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
@@ -34,7 +38,7 @@ It contains the following properties:
 
 #smp-server.properties
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
-Alternatively the absolute path of the SMP configuration file can be specified by the system property `smp.server.properties.path`.
+Alternatively the absolute path of the SMP configuration file can be specified by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path`.
 
 The following list describes all the possible configuration items:
 
@@ -182,3 +186,20 @@ jdbc.password = smp
 target-database = MySQL
 jdbc.read-connections.max = 10
 ```
+
+#pd-client.properties
+The PEPPOL Directory (PD) client, that can optionally be used inside the SMP also requires a configuration file.
+Alternatively the absolute path of the PD client configuration file can be specified by the system property `peppol.pd.client.properties.path` or `pd.client.properties.path`.
+
+The following list describes the relevant configuration items:
+
+  * **`keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
+    **Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
+    **Note:** This value corresponds to the value of **`smp.keystore.path`** in `smp-server.properties`
+  * **`keystore.password`**: The password used to access the key store.
+    **Note:** This value corresponds to the value of **`smp.keystore.password`** in `smp-server.properties`
+  * **`keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
+    **Note:** This value corresponds to the value of **`smp.keystore.key.alias`** in `smp-server.properties`
+  * **`keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `keystore.password`).
+    **Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
+  

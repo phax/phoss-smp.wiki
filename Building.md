@@ -2,7 +2,7 @@ This is a pure Java project that does not require any external (non-Java) depend
 
 ##Prerequisites
 To build it you need the following prerequisites:
-   * Java 1.7 or higher - 32 or 64 bit does not matter
+   * Java 1.8 or higher - 32 or 64 bit does not matter
    * [Apache Maven](http://maven.apache.org) 3.x for building - the later the better
    
 This project is developed on Windows and successfully running on Linux environments, so building on Linux should also work, even though it was not tested.
