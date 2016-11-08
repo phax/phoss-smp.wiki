@@ -8,9 +8,11 @@ The implementation contains four main REST classes, one for each path for which 
   * `/{ServiceGroupId}/services/{DocumentTypeId}`
     is implemented in the `com.helger.peppol.smpserver.rest.ServiceMetadataInterface` class. The signature is added directly inside the respective methods.
   * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class.
-  **Note**: this interface extends the official specification.
+  <br>**Note**: this interface extends the official specification.
+  <br>**Note**: this interface is only available in PEPPOL SMP mode
   *  `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
-  **Note**: this interface extends the official specification.
+  <br>**Note**: this interface extends the official specification.
+  <br>**Note**: this interface is only available in PEPPOL SMP mode
 
 The `list` interface is not part of the SMP specification and is used for getting a 
 list of registered service groups for a given user. 
@@ -24,6 +26,7 @@ to access the SMP data.
 #Modifying REST API
 Some REST APIs are available to modify data within the SMP.
 Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
+Those APIs are available for both PEPPOL and OASIS BDXR specifications. 
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
