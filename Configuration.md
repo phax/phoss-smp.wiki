@@ -44,7 +44,7 @@ The following list describes all the possible configuration items:
 
   * **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
   * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
-    **Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
+    <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
   * **`smp.keystore.password`**: The password used to access the key store.
   * **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
   * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
@@ -66,10 +66,10 @@ The following list describes all the possible configuration items:
     This is a flag which may either have the value `true` or `false`.
     For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant adds, updates or deletes of participants is communicated to the SML which will create the respective DNS entries.
   * **`sml.smpid`**: The SMP ID to use when using the SML interface.
-    **Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
-    **Note:** is only required if the entry `sml.active` is set to `true`.
+    <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.
   * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://sml.peppolcentral.org/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://smk.peppolcentral.org/manageparticipantidentifier`.
-    **Note:** is only required if the entry `sml.active` is set to `true`.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
   * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `http://pyp.helger.com` as this is the public test version (not final).
 
@@ -77,11 +77,11 @@ When the SQL backend is used, the following properties are also available:
 
   * **`jdbc.driver`**: The JDBC driver class to be used by JPA. For MySQL use `com.mysql.jdbc.Driver`.
   * **`jdbc.url`**: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`
-    **Note:** the URL depends on the JDBC driver used!
+    <br>**Note:** the URL depends on the JDBC driver used!
   * **`jdbc.user`**: The database user to be used when connecting to the database.
   * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
   * **`target-database`**: The JPA target database type to be used. For MySQL this value should be MySQL
-    **Note:** Please see the documentation of EclipseLink for other target database systems!
+    <br>**Note:** Please see the documentation of EclipseLink for other target database systems!
   * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases. 
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
@@ -194,12 +194,12 @@ Alternatively the absolute path of the PD client configuration file can be speci
 The following list describes the relevant configuration items:
 
   * **`keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
-    **Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
-    **Note:** This value corresponds to the value of **`smp.keystore.path`** in `smp-server.properties`
+    <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
+    <br>**Note:** This value corresponds to the value of **`smp.keystore.path`** in `smp-server.properties`
   * **`keystore.password`**: The password used to access the key store.
-    **Note:** This value corresponds to the value of **`smp.keystore.password`** in `smp-server.properties`
+    <br>**Note:** This value corresponds to the value of **`smp.keystore.password`** in `smp-server.properties`
   * **`keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
-    **Note:** This value corresponds to the value of **`smp.keystore.key.alias`** in `smp-server.properties`
+    <br>**Note:** This value corresponds to the value of **`smp.keystore.key.alias`** in `smp-server.properties`
   * **`keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `keystore.password`).
-    **Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
+    <br>**Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
   

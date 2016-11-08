@@ -12,12 +12,12 @@ After starting up the SMP and navigating to the respective address in your brows
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
 
 #Production configuration
-You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `smp.webapp.properties.path` and `smp.server.properties.path` when you start your application server. See [[Configuration]] for the content of the configuration files.
+You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `peppol.smp.webapp.properties.path` (or `smp.webapp.properties.path`) and `peppol.smp.server.properties.path` (or `smp.server.properties.path`) when you start your application server. See [[Configuration]] for the content of the configuration files.
 
 Example system parameters where both files are in directory `/var/smpserver/`: 
 ```
--Dsmp.webapp.properties.path=/var/smpserver/webapp.properties
--Dsmp.server.properties.path=/var/smpserver/smp-server.properties
+-Dpeppol.smp.webapp.properties.path=/var/smpserver/webapp.properties
+-Dpeppol.smp.server.properties.path=/var/smpserver/smp-server.properties
 ``` 
 
 Please note that in case of external properties files *all* data paths in the configuration files must also be specified *absolute*.
