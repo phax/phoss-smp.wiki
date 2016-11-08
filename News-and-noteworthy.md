@@ -6,7 +6,7 @@ v5.0.0 Release Candidate 2 - 2016-11-07
   * Using specific namespace prefixes for SMP REST responses ('smp' in PEPPOL mode and `bdxr` in BDXR mode)
   * The endpoint list can now also be view as a tree structure (see [issue #36](https://github.com/phax/peppol-smp-server/issues/36))
   * Identifier case sensitivity (or insensitivity) is now based upon the used identifier schemes (to comply with the generic BDXR SMP CS03 specification). In BDXR mode all identifier types are case insensitive where in PEPPOL mode only the participant identifiers are case insensitive (when using the `iso6523-actorid-upis` scheme).
-  * Service groups, endpoints and Business Cards can now be exported and imported to simplify the migration with all data to a different SMP.
+  * Service groups, endpoints and Business Cards can now be exported and imported to simplify the migration with all data to a different SMP (see [issue #37](https://github.com/phax/peppol-smp-server/issues/37))
   * Added the possibility to delete empty processes and empty document types from the list of endpoints.
 
 v5.0.0 Release Candidate 1 - 2016-10-13
