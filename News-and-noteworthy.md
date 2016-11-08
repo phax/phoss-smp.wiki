@@ -1,6 +1,6 @@
 #Releases
 
-v5.0.0 - 2016-xx-yy
+v5.0.0 Release Candidate 2 - 2016-11-07
   * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/peppol-smp-server/issues/30))
   * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/peppol-smp-server/issues/31))
   * Using specific namespace prefixes for SMP REST responses ('smp' in PEPPOL mode and `bdxr` in BDXR mode)
