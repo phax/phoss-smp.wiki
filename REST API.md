@@ -1,14 +1,16 @@
 #Public REST API
 
 The service is implemented as a REST interface using the [Jersey framework](http://jersey.java.net/).
-See the [PEPPO SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
+See the [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
 The implementation contains four main REST classes, one for each path for which one can make queries:
   * `/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.ServiceGroupInterface` class.
   * `/{ServiceGroupId}/services/{DocumentTypeId}`
     is implemented in the `com.helger.peppol.smpserver.rest.ServiceMetadataInterface` class. The signature is added directly inside the respective methods.
-  * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class. **Note**: this interface extends the official specification.
-  *  `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class. **Note**: this interface extends the official specification.
+  * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class.
+  **Note**: this interface extends the official specification.
+  *  `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
+  **Note**: this interface extends the official specification.
 
 The `list` interface is not part of the SMP specification and is used for getting a 
 list of registered service groups for a given user. 
