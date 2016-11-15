@@ -1,5 +1,9 @@
 #Releases
 
+v5.0.0 - 2016-11-xx
+  * Naming the solution "phoss SMP" plus branding
+  * The first SMP solution to be officially CEF conformance tested
+
 v5.0.0 Release Candidate 2 - 2016-11-07
   * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/peppol-smp-server/issues/30))
   * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/peppol-smp-server/issues/31))

@@ -1,15 +1,17 @@
-Welcome to the `peppol-smp-server` wiki!
+![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/logo-gradient.png)
+
+Welcome to the `phoss SMP` wiki!
 
 **Latest release: 5.0.0 RC2 (2016-11-07)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
-This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure.
+This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
 Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for all the details.
 Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0 CS03](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cs03/bdx-smp-v1.0-cs03.zip) specification - the differentiation happens in the [[Configuration]] file.
 
-Note: this Wiki only refers to the SMP Server version 4.x and 5.x. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
+Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
