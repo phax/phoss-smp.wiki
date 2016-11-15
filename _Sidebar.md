@@ -1,3 +1,5 @@
+![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/logo-gradient-223-50.png)
+
 * [[Home]]
 * [[News and noteworthy]]
   * [[Upgrade Guide V5]]
