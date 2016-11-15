@@ -1,8 +1,8 @@
-![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/logo-gradient.png)
+![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/logo-gradient-446-100.png)
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.0.0 RC2 (2016-11-07)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
+**Latest release: 5.0.0 (2016-11-15)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
