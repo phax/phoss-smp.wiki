@@ -28,16 +28,37 @@ Create a new SMP service group:
 ![SMP create service groups](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-servicegroup-create.png)
 
 
-Show all endpoints of all service groups:
-![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-list.png)
+Show all endpoints of all service groups in a list:
+![SMP endpoint list](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-list.png)
+
+
+or show all endpoints of all service groups in a tree structure:
+![SMP endpoint tree](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-tree.png)
 
 
 Create a new endpoint:
 ![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-create.png)
 
 
+or copy and existing endpoint:
+![SMP copy endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-copy.png)
+
+
 Show tasks and problems:
 ![SMP tasks and problems](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-tasks-problems.png)
+
+
+Modify certain settings at runtime:
+![SMP settings](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-settings.png)
+
+
+Manage PEPPOL Directory Business Cards: 
+![PEPPOL Directory Business Card list](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-list.png)
+
+
+Edit PEPPOL Directory Business Cards online: 
+![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-edit.png)
+
 
 
 #CIPA compatibility
