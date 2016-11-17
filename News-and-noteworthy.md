@@ -2,7 +2,7 @@
 
 v5.0.0 - 2016-11-15
   * Naming the solution "phoss SMP" plus branding
-  * The first SMP solution to be officially CEF conformance tested - [read the test protocol](https://github.com/phax/peppol-smp-server/raw/master/docs/CEF%20Conformance%20Testing/ph-peppol-smp-server%20e-SENS%20SMP%20Test%20Assertions.pdf)
+  * The first SMP solution to be officially CEF conformance tested - [read the test protocol](https://github.com/phax/peppol-smp-server/raw/master/docs/CEF%20Conformance%20Testing/ph-peppol-smp-server%20e-SENS%20SMP%20Test%20Assertions.pdf) - read more on https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/phoss+SMP+first+implementation+to+pass+CEF+eDelivery+OASIS+SMP+Conformance+Tests
   * Added the new logo into the application
 
 v5.0.0 Release Candidate 2 - 2016-11-07
