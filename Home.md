@@ -59,7 +59,33 @@ Manage PEPPOL Directory Business Cards:
 Edit PEPPOL Directory Business Cards online: 
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-edit.png)
 
+#Usage
+Here are some SMPs using phoss SMP (in random order):
 
+  * http://5.152.242.19 (test)
+  * http://156.54.168.125 (production)
+  * http://217.27.72.71 (production)
+  * http://213.92.46.143 (production)
+  * http://213.92.46.144 (test)
+  * http://217.27.72.71 (test)
+  * http://b2b.fabersystem.it (production & test)
+  * http://noblesmp.governikus.de (test)
+  * http://peppol.bluzor.com (test)
+  * http://peppol.derwid.net (production)
+  * http://peppol-pilot.derwid.net (test)
+  * http://smp.ecosio.com (production)
+  * http://smp.peppol.at (production)
+  * http://smp.hbsolutions.de (production)
+  * http://smp.helger.com (test)
+  * http://smp.officient.com (production)
+  * http://smp1.espap.pt (test)
+  * http://smp-peppol-prod-sia-eu.satanet.it (production)
+  * http://smp-peppol-test-sia-eu.satanet.it (test)
+  * http://test-infra.peppol.at (test)
+  * http://test-smp.ecosio.com (test)
+  * http://test-smp.hbsolutions.de (test)
+  * http://test-smp.peppol.gr (test)
+  * http://xbenvoices.setcce.si (test)
 
 #CIPA compatibility
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
