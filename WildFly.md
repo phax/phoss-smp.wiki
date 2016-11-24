@@ -1,9 +1,10 @@
-#Building for WildFly 9.x
-Starting from version 4.1.1 the configuration should be suitable "as-is" for Wildfly (but I didn't test it).
+#Building for WildFly 9/10
+JBoss WildFly is the JBoss application server based on OSGI. phoss SMP is in general compatible with WildFly.
 
-JBoss WildFly is a relatively new application server and requires some special compile time configuration because of it's OSGI basis. So you need to compile your own version for WildFly!
+##Known issues
+### Wildfly 10 with XML backend - StackOverflowError 
+For version phoss SMP version 5 and Wildfly 10 there is a problem when using the XML backend.
+When the `persistence.xml` file is present in the war it fails to deploy (with a `java.lang.StackOverflowError`).
+To resolve this issue, delete the file `WEB-INF/lib/peppol-smp-server-sql-*.jar' from the deployment and re-deploy.
 
-All you need to do is to compile the whole project using the [Apache Maven profile](http://maven.apache.org/guides/introduction/introduction-to-profiles.html) `wildfly` like this:
-```
-mvn clean install -P wildfly
-```
+Thanks to Thomas Nakken for pointing that out.
