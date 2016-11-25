@@ -1,5 +1,10 @@
 #Releases
 
+v5.0.1 - 2016-xx-yy
+  * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path.
+  * An incompatibility with .NET using the inclusive canonicalization algorithm was fixed ("\r\n" vs. "\n")
+  * The canonicalization algorithm used in the signature was changed to "exclusive" as stated in the PEPPOL SMP specification. The OASIS BDXR version still requires the use of the "inclusive" version.
+
 v5.0.0 - 2016-11-15
   * Naming the solution "phoss SMP" plus branding
   * The first SMP solution to be officially CEF conformance tested - [read the test protocol](https://github.com/phax/peppol-smp-server/raw/master/docs/CEF%20Conformance%20Testing/ph-peppol-smp-server%20e-SENS%20SMP%20Test%20Assertions.pdf) - read more on https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/phoss+SMP+first+implementation+to+pass+CEF+eDelivery+OASIS+SMP+Conformance+Tests
