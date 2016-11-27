@@ -1,6 +1,6 @@
 #Releases
 
-v5.0.1 - 2016-xx-yy
+v5.0.1 - 2016-11-27
   * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path.
   * An incompatibility with .NET using the inclusive canonicalization algorithm was fixed ("\r\n" vs. "\n")
   * The canonicalization algorithm used in the signature was changed to "exclusive" as stated in the PEPPOL SMP specification. The OASIS BDXR version still requires the use of the "inclusive" version.

@@ -7,6 +7,5 @@ The last released version and old versions are available on the [GitHub releases
 See [[Building]] page for details on the source building process.  
 
 ## Binary releases
-Binary releases of the SMP server can be found on Maven Central.
-See http://repo2.maven.org/maven2/com/helger/peppol-smp-server-webapp/ and choose the version you are looking for.
+Binary releases of the SMP server are available on the [GitHub releases](https://github.com/phax/peppol-smp-server/releases) page.
 The WAR file contains all relevant dependencies (JAR files) but requires [[Configuration]]!
