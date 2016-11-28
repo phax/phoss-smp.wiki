@@ -1,5 +1,8 @@
 #Releases
 
+v5.0.2
+  * Fixed an NPE in "CHeck DNS state" when an empty participant identifier scheme is used
+
 v5.0.1 - 2016-11-27
   * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path.
   * An incompatibility with .NET using the inclusive canonicalization algorithm was fixed ("\r\n" vs. "\n")
