@@ -1,9 +1,10 @@
 #Releases
 
 v5.0.2
-  * Fixed an NPE in "CHeck DNS state" when an empty participant identifier scheme is used
+  * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
   * Added a new entry to the "Tasks/problems" page if the default password of the default Admin user was not changed
   * Improved and unified logging a bit
+  * Vagrant configuration has been updated to work with the new structure from 5.0.1 
 
 v5.0.1 - 2016-11-27
   * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path but the XML backend is used.
