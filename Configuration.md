@@ -34,7 +34,8 @@ It contains the following properties:
   * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf` - relative to the web application directory) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production.
   * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
   * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
-  * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software versiuon number
+  * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software version number
+  * **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
 
 #smp-server.properties
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
