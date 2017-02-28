@@ -6,7 +6,10 @@ Here's how the AusDigital standards are linked with the PEPPOL/OASIS Standards:
 
   * Central registry
     * AusDigital: Digital Capability Locator (DCL)
+    * OASIS: Business Document Metadata Service Location (BDX-Location)
     * PEPPOL: Service Metadata Locator (SML)
+    * Notes:
+      * The management interface of DCL and SML is different
   * Decentralized registry
     * AusDigital: Digital Capability Publisher (DCP)
     * OASIS: Service Metadata Publisher 1.0 (SMP)
@@ -35,5 +38,7 @@ To use phoss SMP as a DCP consider the following steps:
 
 ## External links
 
-  * Specification page: http://ausdigital.org/ausdigital-dcp/
-  * Specification PDF: https://github.com/ausdigital/ausdigital-dcp/blob/master/docs/1.0/Digital_Capability_Publisher_Implementation_Guide_v1.0.pdf
+  * DCL page: http://ausdigital.org/ausdigital-dcl/
+  * DCL implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcl/blob/master/docs/1.0/Digital_Capability_Locator_Implementation_Guide_v1.0.pdf
+  * DCP page: http://ausdigital.org/ausdigital-dcp/
+  * DCP implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcp/blob/master/docs/1.0/Digital_Capability_Publisher_Implementation_Guide_v1.0.pdf
