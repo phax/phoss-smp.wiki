@@ -1,5 +1,7 @@
 This page contains some considerations for using phoss SMP with the **AusDigital** *Digital Capability Publisher (DCP)* specification. This is very similar to the PEPPOL and OASIS BDXR SMP specification. The mandatory public REST API is identical to the OASIS BDXR SMP API, whereas the writable API is clearly based on the PEPPOL reference implementation.
 
+## Alignment AusDigital/OASIS/PEPPOL
+
 Here's how the AusDigital standards are linked with the PEPPOL/OASIS Standards:
 
   * Central registry
@@ -14,10 +16,12 @@ Here's how the AusDigital standards are linked with the PEPPOL/OASIS Standards:
       * OASIS SMP data format differs from PEPPOL SMP data format.
   * Business Identifiers
     * AusDigital: Council policy on the use of business identifiers
-    * [PEPPOL Policy for the use of identifier](https://joinup.ec.europa.eu/svn/peppol/TransportInfrastructure/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
+    * [PEPPOL Policy for the use of identifiers 3.0.0](https://joinup.ec.europa.eu/svn/peppol/TransportInfrastructure/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
   * Data Format
     * AusDigital: Council profile for OASIS UBL 2.1
     * PEPPOL: Profile of OASIS UBL 2.1
+    
+## Specific configuration
 
 To use phoss SMP as a DCP consider the following steps:
   * You need at least version 5.0.0 of phoss SMP running on Java 8
@@ -29,6 +33,7 @@ To use phoss SMP as a DCP consider the following steps:
     * What about the global truststore
     * Writable API is different
 
-Links:
+## External links
+
   * Specification page: http://ausdigital.org/ausdigital-dcp/
   * Specification PDF: https://github.com/ausdigital/ausdigital-dcp/blob/master/docs/1.0/Digital_Capability_Publisher_Implementation_Guide_v1.0.pdf
