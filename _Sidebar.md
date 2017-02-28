@@ -14,6 +14,7 @@
   * [[Configuration]]
      * [[Certificate setup]]
     * [[PEPPOL Directory Integration]]
+    * [[AusDigital DCP]]
   * [[Running]]
     * [[Apache Tomcat]]
     * [[WildFly]]
