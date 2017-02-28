@@ -10,7 +10,7 @@ Steps to perform (tested on Windows 7):
   
   2. Perform steps as described in the PDF (CSR + digital ID retrieval)
   
-  3. Extract the certificate from the digital ID and store it as "xxx.cer" file (where xxx is either `smp.pilot` or `smp.prod` in the following examples).
+  3. Extract the certificate from the digital ID (everything including `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`) and store it as "xxx.cer" file (where xxx is either `smp.pilot` or `smp.prod` in the following examples).
   
   4. Combine CER and KEY file into a PKCS12 keystore, using the password `passwd`. Using the full truststore helps to create a full featured truststore at once.
     * SMP Pilot: `openssl pkcs12 -export -in smp.pilot.cer -inkey smp.pilot.key -out smp.pilot.p12 -name smp.pilot -passout pass:passwd -certfile truststore_pilot.pem`
