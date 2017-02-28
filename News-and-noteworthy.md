@@ -51,6 +51,7 @@ v5.0.0 Beta 1 - 2016-08-06
   * The "Transport profiles" page was moved into the "Administration" sub menu
 
 v4.1.2 - 2016-03-05
+  * This is the last version supporting JDK 7
   * Added experimental support for PEPPOL Directory Business Cards (properties `smp.peppol.directory.integration.enabled` and `smp.peppol.directory.hostname`) - see [[PEPPOL Directory Integration]]
   
 v4.1.1 - 2016-02-23
