@@ -46,5 +46,7 @@ To use phoss SMP as a DCP consider the following steps:
   * DCL implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcl/blob/master/docs/1.0/Digital_Capability_Locator_Implementation_Guide_v1.0.pdf
   * DCP page: http://ausdigital.org/ausdigital-dcp/
   * DCP implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcp/blob/master/docs/1.0/Digital_Capability_Publisher_Implementation_Guide_v1.0.pdf
-  * AP page: http://digitalbusinesscouncil.com.au/access-point/
-  * AP implementation guide (PDF): http://digitalbusinesscouncil.com.au/assets/Access_Point_Implementation_Guide_v1.0.pdf
+  * Access Point page: http://digitalbusinesscouncil.com.au/access-point/
+  * Access Point implementation guide (PDF): http://digitalbusinesscouncil.com.au/assets/Access_Point_Implementation_Guide_v1.0.pdf
+  * Identity provider page: http://ausdigital.org/specs/ausdigital-idp/
+  * Identity provider spec: http://ausdigital.org/specs/ausdigital-idp/1.0/
