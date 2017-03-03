@@ -38,7 +38,13 @@ To use phoss SMP as a DCP consider the following steps:
 
 ## External links
 
+  * Framework overview: http://digitalbusinesscouncil.com.au/interoperability-framework/
+  * Framework overview (PDF): http://digitalbusinesscouncil.com.au/assets/Interoperability_Framework_v1.0.pdf
+  * Policy on Business identifiers: http://digitalbusinesscouncil.com.au/business-identifiers/
+  * Policy on Business identifier (PDF): http://digitalbusinesscouncil.com.au/assets/Policy_for_using_Business_Identifiers_v1.0.pdf
   * DCL page: http://ausdigital.org/ausdigital-dcl/
   * DCL implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcl/blob/master/docs/1.0/Digital_Capability_Locator_Implementation_Guide_v1.0.pdf
   * DCP page: http://ausdigital.org/ausdigital-dcp/
   * DCP implementation guide (PDF): https://github.com/ausdigital/ausdigital-dcp/blob/master/docs/1.0/Digital_Capability_Publisher_Implementation_Guide_v1.0.pdf
+  * AP page: http://digitalbusinesscouncil.com.au/access-point/
+  * AP implementation guide (PDF): http://digitalbusinesscouncil.com.au/assets/Access_Point_Implementation_Guide_v1.0.pdf
