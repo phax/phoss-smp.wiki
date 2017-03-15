@@ -14,7 +14,10 @@ Steps to perform (tested on Windows 7):
   
   4. Combine CER (public part) and KEY (private part) into a single PKCS12 keystore, using the password `passwd` (this password is used in the examples below). This steps requires the truststore files from step 1 (see above)!
     * SMP Pilot: `openssl pkcs12 -export -in smp.pilot.cer -inkey smp.pilot.key -out smp.pilot.p12 -name smp.pilot -passout pass:passwd -certfile truststore_pilot.pem`
+    
     * SMP Production: `openssl pkcs12 -export -in smp.prod.cer -inkey smp.prod.key -out smp.prod.p12 -name smp.prod -passout pass:passwd -certfile truststore_prod.pem`
+    
+    * The outcome of this step are the files `smp.pilot.p12` and `smp.prod.p12`.
 
   5. Convert the PKCS12 keystores to JKS keystores using the Java `keytool` (again with the password  `passwd`):
     * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.pilot.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.pilot -destkeystore smp.pilot.jks -deststorepass passwd -destkeypass passwd`
