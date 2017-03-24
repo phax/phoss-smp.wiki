@@ -10,7 +10,7 @@ Steps to perform (tested on Windows 7):
   
   2. Perform steps as described in the PDF (CSR + digital ID retrieval)
   
-  3. Extract the certificate from the digital ID (everything including `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`) and store it as "xxx.cer" file (where xxx is either `smp.pilot` or `smp.prod` in the following examples).
+  3. Extract the certificate from the digital ID (everything including `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`) and store it as "xxx.cer" file (where xxx is either `smp.pilot` or `smp.prod` in the following examples). Afterwards please ensure that `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` are both in a separate line and that no content is in the same line! 
   
   4. Combine CER (public part) and KEY (private part) into a single PKCS12 keystore, using the password `passwd` (this password is used in the examples below). This steps requires the truststore files from step 1 (see above)!
       * SMP Pilot: `openssl pkcs12 -export -in smp.pilot.cer -inkey smp.pilot.key -out smp.pilot.p12 -name smp.pilot -passout pass:passwd -certfile truststore_pilot.pem`
@@ -19,7 +19,7 @@ Steps to perform (tested on Windows 7):
     
       * The outcome of this step are the files `smp.pilot.p12` and `smp.prod.p12`.
 
-  5. Convert the PKCS12 keystores to JKS keystores using the Java `keytool` (again with the password  `passwd`):
+  5. Convert the PKCS12 keystores to JKS keystores. I'm using the application `keytool` that is part of the Java JDK (not in JRE!) - again with the password  `passwd`:
       * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.pilot.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.pilot -destkeystore smp.pilot.jks -deststorepass passwd -destkeypass passwd`
       * SMP Production: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp.prod.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp.prod -destkeystore smp.prod.jks -deststorepass passwd -destkeypass passwd`
       * The outcome of this step are the files `smp.pilot.jks` and `smp.prod.jks`.
