@@ -45,25 +45,26 @@ Please see section on security considerations how to handle BasicAuth proper and
 
   * `ServiceGroupInterface`
     * `PUT /{ServiceGroupId}`
-      *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
-      *Description*: create a new service group.
+      <br>*Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
+      <br>*Description*: create a new service group.
     * `DELETE /{ServiceGroupId}`
-      *Expected body*: none
-      *Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
+      <br>*Expected body*: none
+      <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
   * `ServiceMetadataInterface`
     * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
-      *Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
-      *Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
-      *Note*: This will overwrite all existing processes and endpoints for this participant and document type!
+      <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
+      <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
+      <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
-      *Expected body*: none.
-      *Description*: Delete all participant information for the specified document type
+      <br>*Expected body*: none.
+      <br>*Description*: Delete all participant information for the specified document type
   * `BusinessCardInterface`
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
-      *Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
+      <br>*Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
+      <br>*Description*: Create or update the business card of the specified service group
     * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
-      *Expected body*: none.
-      *Description*: Delete the business card of the specified service group 
+      <br>*Expected body*: none.
+      <br>*Description*: Delete the business card of the specified service group 
       
 # Security considerations
 As the SMP is publicly available on HTTP port 80 and does not require a client certificate 

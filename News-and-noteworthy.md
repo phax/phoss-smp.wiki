@@ -1,4 +1,4 @@
-#Releases
+# Releases
 
 v5.0.2
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used

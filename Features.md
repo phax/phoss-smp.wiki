@@ -1,6 +1,7 @@
 The SMP server provides the following features
   * REST interface
     * as defined by the PEPPOL SMP or by the OASIS BDXR SMP specification
+    * Support for the PEPPOL Directory is present
     * Writable REST interface can be disabled
   * User UI (for the sql backend only)
     * Create, edit and delete users from the UI
@@ -18,6 +19,9 @@ The SMP server provides the following features
     * Check the DNS state of existing endpoints
   * Service redirect UI
     * Create, edit and delete redirects
+    * Make test read-only REST calls directly from the UI
+  * Business Card UI (PEPPOL Directory integration)
+    * Create, edit and delete business cards
     * Make test read-only REST calls directly from the UI
   * View the details of the used SMP certificate
   * Register the SMP at the SML (register, change, delete)
