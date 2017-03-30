@@ -27,3 +27,5 @@ Steps to perform (tested on Windows 7):
   6. Done! Now place the keystore in correct place as outlined in [[Configuration]]
 
 For certificate viewing and analysis I recommend using **[Portecle](http://portecle.sourceforge.net/)** - also OSS.
+
+*Note*: this procedure can be repeated for the AccessPoint certificates as well

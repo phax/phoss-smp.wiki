@@ -9,14 +9,20 @@ See [[Building]] for more details on building the sources.
   * `peppol-smp-server-library` contains all classes that are generic and not backend specific. The different backends must make use of these classes.
   * `peppol-smp-server-sql` is the (My)SQL backend of the SMP server. It depends on the server library.
   * `peppol-smp-server-xml` is the XML backend of the SMP server. It depends on the server library.
-  * `peppol-smp-server-webapp` is the main web application that includes both backends and you can choose from at runtime via [[Configuration]] properties
+  * `peppol-smp-server-webapp` 
+    * Since v5.0.1: the generic parts of the web application that are identical for all backends
+    * Up to and incl. v5.0.0: is the main web application that includes both backends and you can choose from at runtime via [[Configuration]] properties
+  * `peppol-smp-server-webapp-sql` (since v5.0.1) the main web application configured to use the (My)SQL backend
+  * `peppol-smp-server-webapp-xml` (since v5.0.1) the main web application configured to use the XML backend
 
 # Configuration
 Before you launch the application for the first time, you might want to configure it. Please read [[Configuration]] for all details. For development it is recommended to leave the file `webapp.properties` as it is. Only the `smp-server.properties` must be modified. For sanity reasons the SMP server first looks for a file called `private-smp-server.properties` before `smp-server.properties` is read so the "private-" file has precedence. I use this to have my production properties separated from my development properties.
 
 # Running locally
-The `peppol-smp-server-webapp` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
-You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration. Instead run the class `com.helger.peppol.smpserver.standalone.RunInJettySMPSERVER` which spawns an embedded Jetty and launches the application. By default the SMP listens on `http://localhost:90`. In case port 90 is already used on your machine, simple edit the line `setPort (90)` in the `RunInJettySMPSERVER` class. To stop the running Jetty gracefully you may execute `com.helger.peppol.smpserver.standalone.JettyStopSMPSERVER` from within Eclipse. Alternatively you may simply kill the running application and restart it.
+The `peppol-smp-server-webapp-xml` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
+You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration. Instead run the class `com.helger.peppol.smpserver.standalone.RunInJettySMPSERVER_XML` which spawns an embedded Jetty and launches the application. By default the SMP listens on `http://localhost:90`. In case port 90 is already used on your machine, simple edit the line `setPort (90)` in the `RunInJettySMPSERVER_XML` class. To stop the running Jetty gracefully you may execute `com.helger.peppol.smpserver.standalone.JettyStopSMPSERVER_XML` from within Eclipse. Alternatively you may simply kill the running application and restart it.
+
+*Note*: for the SQL backend the class names end with `_SQL` instead of `_XML`.
 
 # User interface
 The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 3](http://getbootstrap.com/) as the default user interface. Bootstrap was designed mobile first so the SMP GUI also works on tablets and even smartphones.
