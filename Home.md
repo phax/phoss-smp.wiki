@@ -15,7 +15,7 @@ Note: this Wiki only refers to the SMP Server version 5. Earlier versions are no
 
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
-#Screenshots
+# Screenshots
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-public.png)
 
@@ -59,7 +59,7 @@ Manage PEPPOL Directory Business Cards:
 Edit PEPPOL Directory Business Cards online: 
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-edit.png)
 
-#Usage
+# Usage
 Here are some SMPs using phoss SMP (in random order):
 
   * http://5.152.242.19 (test)
@@ -87,13 +87,13 @@ Here are some SMPs using phoss SMP (in random order):
   * http://test-smp.peppol.gr (test)
   * http://xbenvoices.setcce.si (test)
 
-#CIPA compatibility
+# CIPA compatibility
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
 
 Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
 
-#History
+# History
 This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
   * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
   * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.

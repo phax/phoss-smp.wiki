@@ -6,6 +6,7 @@ v5.0.2
   * Improved and unified logging a bit
   * Vagrant configuration has been updated to work with the new structure from 5.0.1
   * Made the public start page static to decrease server load. The previous layout can be restored by switching the property `webapp.startpage.dynamictable` to `true` in the `webapp.properties` file.
+  * Added support for a writable REST API to create/update/delete BusinessCards per API (see [issue #43](https://github.com/phax/peppol-smp-server/issues/43))
 
 v5.0.1 - 2016-11-27
   * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path but the XML backend is used.

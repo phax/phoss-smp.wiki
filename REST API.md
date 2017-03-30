@@ -59,9 +59,9 @@ Please see section on security considerations how to handle BasicAuth proper and
       *Expected body*: none.
       *Description*: Delete all participant information for the specified document type
   * `BusinessCardInterface`
-    * `PUT /businesscard/{ServiceGroupId}`
+    * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
       *Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
-    * `DELETE /businesscard/{ServiceGroupId}`
+    * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
       *Expected body*: none.
       *Description*: Delete the business card of the specified service group 
       

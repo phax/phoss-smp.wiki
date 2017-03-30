@@ -11,7 +11,7 @@ All .properties files use ISO-8859-1 as their default encoding.
 file recall that trailing whitespaces of a property name and leading white spaces of a 
 property value are automatically skipped. Trailing whitespaces of a property value are not skipped!
 
-#Database configuration
+# Database configuration
 This project was tested with MySQL 5.x as a backend and it works without problems.
 The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
 
@@ -20,7 +20,7 @@ It is strongly recommended to change the password of this user asap.
 
 The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
-#webapp.properties
+# webapp.properties
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
 
@@ -37,7 +37,7 @@ It contains the following properties:
   * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software version number
   * **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
 
-#smp-server.properties
+# smp-server.properties
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
 Alternatively the absolute path of the SMP configuration file can be specified by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path`.
 
@@ -188,9 +188,12 @@ target-database = MySQL
 jdbc.read-connections.max = 10
 ```
 
-#pd-client.properties
-The PEPPOL Directory (PD) client, that can optionally be used inside the SMP also requires a configuration file.
-Alternatively the absolute path of the PD client configuration file can be specified by the system property `peppol.pd.client.properties.path` or `pd.client.properties.path`.
+# pd-client.properties
+The PEPPOL Directory (PD) client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
+  1. Check for the value of the system property `peppol.pd.client.properties.path`
+  2. Check for the value of the system property `pd.client.properties.path`
+  3. The filename `private-pd-client.properties` in the root of the classpath
+  4. The filename `pd-client.properties` in the root of the classpath
 
 The following list describes the relevant configuration items:
 
