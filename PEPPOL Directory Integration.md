@@ -2,7 +2,10 @@ This page describes what to do to enable PEPPOL Directory Integration in the PEP
 
 To see more of the PEPPOL Directory software look at [peppol-directory GitHub project](https://github.com/phax/peppol-directory).
 
-##smp-server.properties
+## REST API
+The details on the PEPPOL Directory specific API are on the [REST API] page. 
+
+## smp-server.properties
 
 Note: since v5.0.0-rc1 the settings presented here can be modified directly in the GUI.
 
@@ -10,7 +13,7 @@ Add the following properties to `smp-server.properties`:
   * **`smp.peppol.directory.integration.enabled=true`**: enable the integration
   * **`smp.peppol.directory.hostname=http://pyp.helger.com`**: the host name of the PEPPOL Directory server. This is the default value if you don't set the property. The current default value is just temporary as this is the "demo" server.
   
-##pd-client.properties
+## pd-client.properties
 Add a new configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
   1. Check for the value of the system property `peppol.pd.client.properties.path`
   2. Check for the value of the system property `pd.client.properties.path`

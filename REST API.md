@@ -1,18 +1,21 @@
-#Public REST API
+# Public REST API
 
 The service is implemented as a REST interface using the [Jersey framework](http://jersey.java.net/).
 See the [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
-The implementation contains four main REST classes, one for each path for which one can make queries:
+The implementation contains a few main REST classes, one for each path for which one can make queries:
   * `/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.ServiceGroupInterface` class.
   * `/{ServiceGroupId}/services/{DocumentTypeId}`
     is implemented in the `com.helger.peppol.smpserver.rest.ServiceMetadataInterface` class. The signature is added directly inside the respective methods.
   * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is only available in PEPPOL SMP mode
-  *  `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
+  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is only available in PEPPOL SMP mode
+  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.BusinessCardInterface` class.
+  <br>**Note**: this interface extends the official specification.
+  <br>**Note**: this interface is required for interoperability with the PEPPOL Directory.
 
 The `list` interface is not part of the SMP specification and is used for getting a 
 list of registered service groups for a given user. 
@@ -23,7 +26,7 @@ Further the `PUT` and `DELETE` operations have also been implemented for
 These four interfaces make use of the managers contained in class `com.helger.peppol.smpserver.domain.SMPMetaManager`
 to access the SMP data.
 
-#Modifying REST API
+# Modifying REST API
 Some REST APIs are available to modify data within the SMP.
 Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
 Those APIs are available for both PEPPOL and OASIS BDXR specifications. 
@@ -55,8 +58,14 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
       *Expected body*: none.
       *Description*: Delete all participant information for the specified document type
-
-#Security considerations
+  * `BusinessCardInterface`
+    * `PUT /businesscard/{ServiceGroupId}`
+      *Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
+    * `DELETE /businesscard/{ServiceGroupId}`
+      *Expected body*: none.
+      *Description*: Delete the business card of the specified service group 
+      
+# Security considerations
 As the SMP is publicly available on HTTP port 80 and does not require a client certificate 
 or anything the like it especially the modifying actions (HTTP `PUT` and `DELETE`)
 must be handled with special care to avoid man in the middle attacks.
