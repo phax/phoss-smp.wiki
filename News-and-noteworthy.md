@@ -1,6 +1,6 @@
 # Releases
 
-v5.0.2
+v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
   * Added a new entry to the "Tasks/problems" page if the default password of the default Admin user was not changed
   * Improved and unified logging a bit
