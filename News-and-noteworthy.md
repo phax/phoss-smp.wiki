@@ -1,5 +1,9 @@
 # Releases
 
+v5.0.3 - in progress
+  * Initial support for SMP Docker images was added
+  * Fixed NPE in REST API if an invalid data format was used 
+
 v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
   * Added a new entry to the "Tasks/problems" page if the default password of the default Admin user was not changed
