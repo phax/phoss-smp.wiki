@@ -87,9 +87,9 @@ When the SQL backend is used, the following properties are also available:
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
-# Example files XML backend
+# Example files - XML backend
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
-```
+```ini
 # The backend to be used
 smp.backend = xml
 
@@ -108,7 +108,7 @@ sml.active=false
 
 Example of a production-like `smp-server.properties` with XML backend (for close to production setup):
 
-```
+```ini
 # The backend to be used
 smp.backend = xml
 
@@ -129,10 +129,10 @@ sml.smpid=TEST-SMP-ID1
 sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
 ```
 
-# Example files SQL backend
+# Example files - SQL backend
 
 Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
-```
+```ini
 # The backend to be used
 smp.backend = sql
 
@@ -159,7 +159,7 @@ jdbc.read-connections.max = 10
 
 Example of a production-like `smp-server.properties` file using a local MySQL database called `smp` with the SML connector (for close to production setup):
 
-```
+```ini
 # The backend to be used
 smp.backend = sql
 
