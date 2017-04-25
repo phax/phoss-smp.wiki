@@ -7,9 +7,30 @@
   * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cos01/bdx-smp-v1.0-cos01.pdf
   
 # Major differences
+This section lists the major differences between the OpenPEPPOL SMP specification and the OASIS BDXR specification.
+
+If you are missing anything - just drop me an email - thanks.
 
 ## Namespace URI
 
+The PEPPOPL SMP specification uses 2 different (self-defined) namespaces in their structures:
+* http://busdox.org/serviceMetadata/publishing/1.0/
+* http://busdox.org/transport/identifiers/1.0/
+
+The OASIS BDXR SMP specification
+
 ## Extensions
 
-## Datatype of `EndpointURI`
+The PEPPOL SMP specification allows for 0-1 extensions per ServiceGroup where each extension could only be an XML element.
+
+The OASIS BDXR SMP specification allows for 0-n extensions per ServiceGroup and offers a more sophisticated data model so that extensions can be typed. 
+
+## Data type of Endpoint URI
+
+In the original PEPPOL specification the element containing the endpoint URL is defines as follows:
+`{http://www.w3.org/2005/08/addressing}EndpointReference`
+
+This references a complex data type from the Web Services Addressing 1.0 specification and was technically difficult to handle.
+
+
+OASIS BDXR SMP specification changed this to a simple element called `ElementURI` with data type `xs:anyURI`.
