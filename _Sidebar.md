@@ -15,7 +15,7 @@
     * [[Certificate setup]]
     * [[PEPPOL Directory Integration]]
     * [[AusDigital DCP]]
-    * [[Difference between PEPPOL and OASIS BDR|Difference_PEPPOL_BDXR]]  
+    * [[Difference between PEPPOL and OASIS BDXR]]  
   * [[Peppol initialization]]
   * [[Running]]
     * [[Apache Tomcat]]
