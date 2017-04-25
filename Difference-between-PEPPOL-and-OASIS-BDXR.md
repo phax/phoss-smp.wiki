@@ -16,10 +16,12 @@ If you are missing anything - just drop me an email - thanks.
 The PEPPOPL SMP specification uses 2 different (self-defined) namespaces in their structures:
 * http://busdox.org/serviceMetadata/publishing/1.0/
 * http://busdox.org/transport/identifiers/1.0/
+
 Additionally WS Addressing and XMLDSig namespaces can be used.
 
 The OASIS BDXR SMP specification uses the following namespace in their structures:
 * http://docs.oasis-open.org/bdxr/ns/SMP/2016/05
+
 Additionally the XMLDSig namespace can be used.
 
 ## Extensions
