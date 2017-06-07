@@ -103,11 +103,11 @@ Since version 5 you can configure internal error handling so that the SMP server
   * **`smp.smtp.port`**: SMTP server port
   * **`smp.smtp.username`**: optional SMTP user name
   * **`smp.smtp.password`**: optional SMTP password
-  * **`smp.smtp.ssl`**: use SSL connection? Defaults to `false`
-  * **`smp.smtp.starttls`**: use STARTTLS connection? Defaults to `false`
-  * **`smp.smtp.connectiontimeoutms`**: connection timeout in milliseconds. Defaults to 10000 (10 seconds).
-  * **`smp.smtp.sockettimeoutms`**: read timeout in milliseconds. Defaults to 10000 (10 seconds).
-  * **`smp.smtp.debug`**: debug SMTP output? Defaults to `false`
+  * **`smp.smtp.ssl`**: use SMTP SSL connection? Defaults to `false`
+  * **`smp.smtp.starttls`**: use SMTP STARTTLS connection? Defaults to `false`
+  * **`smp.smtp.connectiontimeoutms`**: SMTP server connection timeout in milliseconds. Defaults to 10000 (10 seconds).
+  * **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to 10000 (10 seconds).
+  * **`smp.smtp.debug`**: Emit debug SMTP server output? Defaults to `false`
 
 # Example files - XML backend
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
