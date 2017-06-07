@@ -5,6 +5,9 @@ To see more of the PEPPOL Directory software look at [peppol-directory GitHub pr
 ## REST API
 The details on the PEPPOL Directory specific API are on the [[REST API]] page.
 
+## Database update
+The details of the expected database tables can be found on the [[Upgrade Guide V5]] page.
+
 ## Configuration
 ### smp-server.properties
 Note: since v5.0.0-rc1 the settings presented here can be modified directly in the GUI.
