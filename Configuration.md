@@ -69,6 +69,10 @@ The following list describes all the possible configuration items:
   * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
+  * **`sml.smp.ip`** (since 5.0.3): this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
+    <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
+  * **`sml.smp.hostname`** (since 5.0.3): this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
+    <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
   * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
@@ -86,6 +90,24 @@ When the SQL backend is used, the following properties are also available:
   * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases. 
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
+
+## Internal error configuration
+
+Since version 5 you can configure internal error handling so that the SMP server tries to send an email in case an internal error occurs. Therefore the following configuration properties are available:
+
+  * **`smp.errorhandler.sender.email`**: the sender email address of the internal error email (e.g. `smp@example.org`)
+  * **`smp.errorhandler.sender.name`**: the sender display name of the internal error email. Defaults to `SMP Internal Error Sender`.
+  * **`smp.errorhandler.receiver.email`**: the receiver email address of the internal error email (e.g. `support@example.org`)
+  * **`smp.errorhandler.receiver.name`**: the receiver display name of the internal error email (e.g. `Example Support`)
+  * **`smp.smtp.hostname`**: SMTP hostname to use. Either as domain name or as IP address.
+  * **`smp.smtp.port`**: SMTP server port
+  * **`smp.smtp.username`**: optional SMTP user name
+  * **`smp.smtp.password`**: optional SMTP password
+  * **`smp.smtp.ssl`**: use SSL connection? Defaults to `false`
+  * **`smp.smtp.starttls`**: use STARTTLS connection? Defaults to `false`
+  * **`smp.smtp.connectiontimeoutms`**: connection timeout in milliseconds. Defaults to 10000 (10 seconds).
+  * **`smp.smtp.sockettimeoutms`**: read timeout in milliseconds. Defaults to 10000 (10 seconds).
+  * **`smp.smtp.debug`**: debug SMTP output? Defaults to `false`
 
 # Example files - XML backend
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
