@@ -5,6 +5,7 @@ v5.0.3 - in progress
   * Fixed NPE in REST API if an invalid data format was used
   * Made SML registration IP and hostname configurable (see [issue #49](https://github.com/phax/peppol-smp-server/issues/49))
   * Existing service groups can now be subsequently registered to the SML (see [issue #51](https://github.com/phax/peppol-smp-server/issues/51))
+  * The "SML registration" pages now contains a note, if the SMP is already registered to the SML.
 
 v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
