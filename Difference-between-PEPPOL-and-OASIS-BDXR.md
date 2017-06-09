@@ -9,7 +9,10 @@
 # Major differences
 This section lists the major differences between the OpenPEPPOL SMP specification and the OASIS BDXR specification.
 
-If you are missing anything - just drop me an email - thanks.
+* Namespace URI
+* Extension handling
+* Data type of endpoint URI
+* Changed cardinalities
 
 ## Namespace URI
 
@@ -37,5 +40,16 @@ In the original **PEPPOL** SMP specification the element containing the endpoint
 
 This references a complex data type from the Web Services Addressing 1.0 specification and was technically difficult to handle.
 
-
 The **OASIS BDXR** SMP specification changed this to a simple element called `ElementURI` with data type `xs:anyURI`.
+
+## Cardinality changes
+
+The following cardinalities were changed:
+
+* `Endpoint/RequireBusinessLevelSignature`
+  * PEPPOL: mandatory, no default value
+  * OASIS: optional, default value `false`
+* `Endpoint/@transportProfile`
+  * PEPPOL: optional (I think by accident)
+  * OASIS: mandatory
+
