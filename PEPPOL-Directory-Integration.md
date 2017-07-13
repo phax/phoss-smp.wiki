@@ -14,7 +14,8 @@ Note: since v5.0.0-rc1 the settings presented here can be modified directly in t
 
 Add the following properties to `smp-server.properties`:
   * **`smp.peppol.directory.integration.enabled=true`**: enable the integration
-  * **`smp.peppol.directory.hostname=http://pyp.helger.com`**: the host name of the PEPPOL Directory server. This is the default value if you don't set the property. The current default value is just temporary as this is the "demo" server.
+  * **`smp.peppol.directory.hostname=https://directory.peppol.eu`**: the host name of the PEPPOL Directory server. This is the default value if you don't set the property. The current default value is just temporary as this is the "demo" server.
+    <br>*Note:* the default value before v5.0.3 was `http://pyp.helger.com`.
   
 See [[Configuration]] for further details.
   

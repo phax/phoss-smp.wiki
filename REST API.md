@@ -14,7 +14,7 @@ The implementation contains a few main REST classes, one for each path for which
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is only available in PEPPOL SMP mode
   * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.BusinessCardInterface` class.
-  <br>**Note**: this interface extends the official specification.
+  <br>**Note**: this interface extends the official SMP specification.
   <br>**Note**: this interface is required for interoperability with the PEPPOL Directory.
 
 The `list` interface is not part of the SMP specification and is used for getting a 

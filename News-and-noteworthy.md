@@ -6,6 +6,7 @@ v5.0.3 - in progress
   * Made SML registration IP and hostname configurable (see [issue #49](https://github.com/phax/peppol-smp-server/issues/49))
   * Existing service groups can now be subsequently registered to the SML (see [issue #51](https://github.com/phax/peppol-smp-server/issues/51))
   * The "SML registration" pages now contains a note, if the SMP is already registered to the SML.
+  * The default page of the PEPPOL Directory was changed to `https://directory.peppol.eu` - because of the very special https setup currently used, an update to the PD client library v0.5.0 is highly recommended 
 
 v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
