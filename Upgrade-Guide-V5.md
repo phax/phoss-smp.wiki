@@ -1,4 +1,16 @@
-# Upgrade to version 5
+# Upgrade from v5.0.2 to v5.0.3
+
+Nothing to do
+
+# Upgrade from v5.0.1 to v5.0.2
+
+Nothing to do
+
+# Upgrade from v5.0.0 to v5.0.1
+
+The name of the WAR file changed. `peppol-smp-server-webapp-X.Y.Z' was changed to either `peppol-smp-server-webapp-xml-X.Y.Z.war' or `peppol-smp-server-webapp-sql-X.Y.Z.war' (depending on the backend you want to use). This was because of some weird application server logic in combination with EcliseLink JAR.
+
+# Upgrade from v4.x to v5.x
 
 To upgrade from version 4.x of the SMP to version 5.x of the SMP, please consider the following aspects:
 

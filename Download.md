@@ -9,3 +9,7 @@ See [[Building]] page for details on the source building process.
 ## Binary releases
 Binary releases of the SMP server are available on the [GitHub releases](https://github.com/phax/peppol-smp-server/releases) page.
 The WAR file contains all relevant dependencies (JAR files) but requires [[Configuration]]!
+
+## Docker images
+Since v5.0.2 default Docker images are available.
+See Docker hub page https://hub.docker.com/r/phelger/smp/ for details.

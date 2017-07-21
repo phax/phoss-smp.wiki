@@ -2,14 +2,14 @@
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.0.2 (2017-04-04)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
+**Latest release: 5.0.3 (2017-07-21)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
 Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for all the details.
-Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0 CS03](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cs03/bdx-smp-v1.0-cs03.zip) specification - the differentiation happens in the [[Configuration]] file.
+Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0 COS01](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cos01/bdx-smp-v1.0-cos01_files/) specification - the differentiation happens in the [[Configuration]] file.
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
@@ -92,6 +92,8 @@ The SQL backend is fully compatible with the one used by CIPA, so you can use th
 
 Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
+
+Compatibility with CIPA SMP 3.x is unknown.
 
 # History
 This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
