@@ -8,7 +8,8 @@ v5.0.3 - 2017-07-21
   * The "SML registration" pages now contains a note, if the SMP is already registered to the SML.
   * The default page of the PEPPOL Directory was changed to `https://directory.peppol.eu` - because of the very special https setup currently used, an update to the PD client library v0.5.1 is highly recommended
   * An error prevented Business Cards from being imported correctly - Thanks Ger for pointing this out
-  * An exception when using the PEPPOL REST API in combination with an Endpoint without an URI was fixed 
+  * An exception when using the PEPPOL REST API in combination with an Endpoint without an URI was fixed
+  * The Docker image got `vim` by default (see [issue #45](https://github.com/phax/peppol-smp-server/issues/45)) 
 
 v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
