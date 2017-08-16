@@ -1,5 +1,8 @@
 # Releases
 
+v5.0.4 - work in progress
+  * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed 
+
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added
   * Fixed NPE in REST API if an invalid data format was used
