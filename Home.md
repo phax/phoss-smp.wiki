@@ -17,8 +17,8 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 
 # Kudos
 
-* Thanks to [@jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration
-* Thanks to [@dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
+* Thanks to [Jerry / @jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration
+* Thanks to [David / @dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
 
 # Screenshots
 Public start page of the SMP:
