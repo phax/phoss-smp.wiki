@@ -15,6 +15,11 @@ Note: this Wiki only refers to the SMP Server version 5. Earlier versions are no
 
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
 
+# Kudos
+
+* Thanks to [@jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration
+* Thanks to [@dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
+
 # Screenshots
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-public.png)
