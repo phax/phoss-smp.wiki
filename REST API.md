@@ -9,10 +9,12 @@ The implementation contains a few main REST classes, one for each path for which
     is implemented in the `com.helger.peppol.smpserver.rest.ServiceMetadataInterface` class. The signature is added directly inside the respective methods.
   * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class.
   <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is only available in PEPPOL SMP mode
+  <br>**Note**: this interface is available in PEPPOL SMP mode.
+  <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
   * `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
   <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is only available in PEPPOL SMP mode
+  <br>**Note**: this interface is available in PEPPOL SMP mode.
+  <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
   * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.BusinessCardInterface` class.
   <br>**Note**: this interface extends the official SMP specification.
   <br>**Note**: this interface is required for interoperability with the PEPPOL Directory.
