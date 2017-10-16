@@ -1,7 +1,8 @@
 # Releases
 
 v5.0.4 - work in progress
-  * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed 
+  * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed
+  * The `/complete/` and the `/list/` REST APIs are now available for the OASIS BDXR as well  
 
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added
