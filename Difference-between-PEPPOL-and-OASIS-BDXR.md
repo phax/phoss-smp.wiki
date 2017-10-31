@@ -3,11 +3,11 @@
 * OpenPEPPOL SMP specification
   * https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf
 
-* OASIS BDXR SMP specification
-  * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cos01/bdx-smp-v1.0-cos01.pdf
+* OASIS BDXR SMP 1.0 specification
+  * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/bdx-smp-v1.0-os.pdf
   
 # Major differences
-This section lists the major differences between the OpenPEPPOL SMP specification and the OASIS BDXR specification.
+This section lists the major differences between the OpenPEPPOL SMP specification and the OASIS BDXR 1.0 specification.
 
 * Namespace URI
 * Extension handling
