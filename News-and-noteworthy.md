@@ -7,6 +7,7 @@ v5.0.4 - work in progress
   * The automatic PEPPOL Directory update on import/REST API was fixed (see [issue #52](https://github.com/phax/peppol-smp-server/issues/52))
   * The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/peppol-smp-server/issues/58)). Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
   * Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/peppol-smp-server/issues/53)). Configure via property `sml.needed` in `smp-server.properties`.
+  * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/peppol-smp-server/issues/67). 
 
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added

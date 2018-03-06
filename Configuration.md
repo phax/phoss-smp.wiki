@@ -79,6 +79,10 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
   * **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
   * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
+  * **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
+  * **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
   * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu` as this is the public test version (not final).
