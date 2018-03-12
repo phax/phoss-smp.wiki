@@ -8,6 +8,8 @@ v5.0.4 - work in progress
   * The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/peppol-smp-server/issues/58)). Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
   * Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/peppol-smp-server/issues/53)). Configure via property `sml.needed` in `smp-server.properties`.
   * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/peppol-smp-server/issues/67). 
+  * The `Certificate information` page now has explicit support for the new OpenPEPPOL PKI v3
+  * By using the predefined truststore path `truststore/complete-truststore.jks` with password `peppol` support for OpenPEPPOL PKI v2 and v3 is provided
 
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added
