@@ -10,6 +10,7 @@ v5.0.4 - work in progress
   * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/peppol-smp-server/issues/67). 
   * The `Certificate information` page now has explicit support for the new OpenPEPPOL PKI v3
   * By using the predefined truststore path `truststore/complete-truststore.jks` with password `peppol` support for OpenPEPPOL PKI v2 and v3 is provided
+  * By updating to PEPPOL Directory 0.6.0 the extended PD Client configuration in file `pd-client.properties` can be used. See https://github.com/phax/peppol-directory/#pd-client for details.
 
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added
