@@ -1,6 +1,6 @@
 # Releases
 
-v5.0.4 - work in progress
+v5.0.4 - 2018-03-27
   * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed
   * The `/complete/` and the `/list/` REST APIs are now available for the OASIS BDXR as well
   * The sub-projects previously licensed under EUPL 1.1/MPL 1.1 are now licensed under MPL 2.0

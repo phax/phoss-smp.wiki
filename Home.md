@@ -2,7 +2,7 @@
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.0.3 (2017-07-21)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
+**Latest release: 5.0.4 (2018-03-27)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).

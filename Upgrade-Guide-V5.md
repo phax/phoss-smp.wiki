@@ -1,3 +1,7 @@
+# Upgrade from v5.0.3 to v5.0.4
+
+It must be ensured that the new truststore (truststore/complete-truststore.jks) containing OpenPEPPOL v2 and v3 certificates is used.
+
 # Upgrade from v5.0.2 to v5.0.3
 
 Nothing to do
