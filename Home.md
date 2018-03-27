@@ -4,6 +4,8 @@ Welcome to the `phoss SMP` wiki!
 
 **Latest release: 5.0.4 (2018-03-27)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
+Docker releases: https://hub.docker.com/r/phelger/smp/tags/
+
 This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
 An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
