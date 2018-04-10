@@ -1,5 +1,8 @@
 # Releases
 
+v5.0.5 - work in progress
+  * Fixed a stupid error that the deletion of a ServiceGroup is not properly propagated to the PEPPOL Directory
+
 v5.0.4 - 2018-03-27
   * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed
   * The `/complete/` and the `/list/` REST APIs are now available for the OASIS BDXR as well
