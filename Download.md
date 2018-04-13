@@ -13,4 +13,5 @@ The WAR file contains all relevant dependencies (JAR files) but requires [[Confi
 ## Docker images
 Since v5.0.2 default Docker images are available.
 See Docker hub page https://hub.docker.com/r/phelger/smp/ for details.
-Further information on the provided Docker images are available from [[Docker]],
+
+Further information on the provided Docker images are available at [[Docker]] page.
