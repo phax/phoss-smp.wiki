@@ -3,6 +3,8 @@
 v5.0.5 - work in progress
   * Fixed a stupid error that the deletion of a ServiceGroup is not properly propagated to the PEPPOL Directory
   * Updated to Jersey 2.27
+  * Updated the default truststore so that the SSL certificates of the DG DIGIT SML are contained, as there seems to be an issue with the latest Java 8 update.
+  * The "Create Business Card" page only shows Service Groups that don't have a Business Card yet
 
 v5.0.4 - 2018-03-27
   * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed
