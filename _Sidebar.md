@@ -20,5 +20,6 @@
   * [[Running]]
     * [[Apache Tomcat]]
     * [[WildFly]]
+  * [[Docker]]
 * [[Future plans]]
 * [[License]]
