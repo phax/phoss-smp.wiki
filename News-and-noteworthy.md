@@ -1,6 +1,6 @@
 # Releases
 
-v5.0.5 - work in progress
+v5.0.5 - 2018-04-16
   * Fixed a stupid error that the deletion of a ServiceGroup is not properly propagated to the PEPPOL Directory
   * Updated to Jersey 2.27
   * Updated the default truststore so that the SSL certificates of the DG DIGIT SML are contained, as there seems to be an issue with the latest Java 8 update.
