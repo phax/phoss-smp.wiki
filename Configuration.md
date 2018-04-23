@@ -97,7 +97,9 @@ When the SQL backend is used, the following properties are also available:
   * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
   * **`target-database`**: The JPA target database type to be used. For MySQL this value should be MySQL
     <br>**Note:** Please see the documentation of EclipseLink for other target database systems!
-  * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases. 
+  * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases.
+  * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
+  * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
 
 When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
@@ -187,6 +189,10 @@ jdbc.user = smp
 jdbc.password = smp
 target-database = MySQL
 jdbc.read-connections.max = 10
+
+## Warn if JDBC execution time is exceeded? (since 5.0.6)
+jdbc.execution-time-warning.enabled = true
+jdbc.execution-time-warning.ms = 5000
 ```
 
 Example of a production-like `smp-server.properties` file using a local MySQL database called `smp` with the SML connector (for close to production setup):
