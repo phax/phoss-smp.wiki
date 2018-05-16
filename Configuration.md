@@ -2,7 +2,7 @@ This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties
   * `smp-server.properties` for SMP functionality properties
-  * `pd-client.properties` for PEPPOL Directory client configuration
+  * `pd-client.properties` for PEPPOL Directory/TOOP Directory client configuration
   
 All files reside by default in the `src/main/resources` folder of the `peppol-smp-server-webapp` project.
 All .properties files use ISO-8859-1 as their default encoding.
@@ -227,7 +227,7 @@ jdbc.read-connections.max = 10
 ```
 
 # pd-client.properties
-The PEPPOL Directory (PD) client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
+The PEPPOL Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
   1. Check for the value of the system property `peppol.pd.client.properties.path`
   2. Check for the value of the system property `pd.client.properties.path`
   3. The filename `private-pd-client.properties` in the root of the classpath
