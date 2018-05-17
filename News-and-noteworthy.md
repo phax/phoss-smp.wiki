@@ -4,6 +4,7 @@ v5.0.6 - work in progress
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
   * The UI now has a possibility to explicitly unregister a Service Group from the SML without deleting it
   * Added the possibility to configure the execution time warning (SQL version only)
+  * The field "is deprecated?" of transport profiles can now be handled via the UI
 
 v5.0.5 - 2018-04-16
   * Fixed a stupid error that the deletion of a ServiceGroup is not properly propagated to the PEPPOL Directory
