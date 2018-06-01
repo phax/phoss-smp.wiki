@@ -1,4 +1,4 @@
-# Public REST API
+## Public REST API
 
 The service is implemented as a REST interface using the [Jersey framework](http://jersey.java.net/).
 See the [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
@@ -28,7 +28,7 @@ Further the `PUT` and `DELETE` operations have also been implemented for
 These four interfaces make use of the managers contained in class `com.helger.peppol.smpserver.domain.SMPMetaManager`
 to access the SMP data.
 
-# Modifying REST API
+## Modifying REST API
 Some REST APIs are available to modify data within the SMP.
 Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
 Those APIs are available for both PEPPOL and OASIS BDXR specifications. 
@@ -68,7 +68,7 @@ Please see section on security considerations how to handle BasicAuth proper and
       <br>*Expected body*: none.
       <br>*Description*: Delete the business card of the specified service group 
       
-# Security considerations
+## Security considerations
 As the SMP is publicly available on HTTP port 80 and does not require a client certificate 
 or anything the like it especially the modifying actions (HTTP `PUT` and `DELETE`)
 must be handled with special care to avoid man in the middle attacks.

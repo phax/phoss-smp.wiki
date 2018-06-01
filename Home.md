@@ -100,10 +100,10 @@ The SQL backend is fully compatible with the one used by CIPA, so you can use th
 Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
 
-Compatibility with CIPA SMP 3.x is unknown.
+Compatibility with CIPA SMP 3.x or higher is unknown.
 
 # History
-This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP:
+This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP (status as of 2015):
   * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
   * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
   * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x

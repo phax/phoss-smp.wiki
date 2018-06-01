@@ -5,6 +5,7 @@
   * [[Upgrade Guide V5]]
 * [[Features]]
   * [[REST API]]
+  * [[Status API]]
 * Source related
   * [[Source]]
   * [[Building]]

@@ -5,7 +5,7 @@ v5.0.6 - work in progress
   * The UI now has a possibility to explicitly unregister a Service Group from the SML without deleting it
   * Added the possibility to configure the execution time warning (SQL version only)
   * The field "is deprecated?" of transport profiles can now be handled via the UI
-  * A new status API was introduced to query configuration parameters (see [issue #73](https://github.com/phax/peppol-smp-server/issues/73)).
+  * A new [[Status API]] was introduced to query configuration parameters (see [issue #73](https://github.com/phax/peppol-smp-server/issues/73)).
   * Added a possibility to disable the status API via the [[Configuration]]
 
 v5.0.5 - 2018-04-16
