@@ -1,4 +1,4 @@
-The status API was introduced in v5.0.6 upon request #73.
+The status API was introduced in v5.0.6 upon [request #73](https://github.com/phax/peppol-smp-server/issues/73).
 It adds the relative URL `/smp-status/` to the SMP server to query certain configuration settings.
 It MUST be accessed with HTTP GET and the trailing slash is important.
 The response is a UTF-8 encoded JSON document with MIME type `application/json`.
