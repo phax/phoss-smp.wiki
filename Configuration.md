@@ -63,6 +63,7 @@ The following list describes all the possible configuration items:
   * **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the PEPPOL SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
+  * **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
   * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
@@ -70,6 +71,10 @@ The following list describes all the possible configuration items:
     <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
   * **`sml.smp.hostname`** (since 5.0.3): this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
     <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
+  * **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
+  * **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
 
 Since version v5.0.2 the following properties can be managed on the GUI and therefore the effective values used, may differ from the ones specified in the configuration file:
 
@@ -79,10 +84,6 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
   * **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
   * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
-  * **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
-  * **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
   * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu` as this is the public test version (not final).
