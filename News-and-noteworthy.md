@@ -1,6 +1,8 @@
 # Releases
 
-v5.0.6 - work in progress
+v5.0.7 - work in progress
+
+v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
   * The UI now has a possibility to explicitly unregister a Service Group from the SML without deleting it
   * Added the possibility to configure the execution time warning (SQL version only)
