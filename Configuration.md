@@ -83,8 +83,9 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
     This is a flag which may either have the value `true` or `false`.
     For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant adds, updates or deletes of participants is communicated to the SML which will create the respective DNS entries.
   * **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
-  * **`sml.url`**: The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
+  * **`sml.url`** (up to and including 5.0.6): The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
+    <br>**Note:** from v5.0.7 the way how to select SML configurations changed and this flag is obsoleted
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
   * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
   * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu` as this is the public test version (not final).
@@ -246,4 +247,4 @@ The following list describes the relevant configuration items:
     <br>**Note:** This value corresponds to the value of **`smp.keystore.key.alias`** in `smp-server.properties`
   * **`keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `keystore.password`).
     <br>**Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
-  
+ 
