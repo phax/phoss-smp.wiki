@@ -38,6 +38,7 @@ It contains the following properties:
   * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software version number
   * **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
   * **`webapp.startpage.participants.none`** (since 5.0.4): set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
+  * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "PEPPOL Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications. 
 
 # smp-server.properties
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.

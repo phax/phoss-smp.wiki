@@ -4,6 +4,7 @@ v5.0.7 - work in progress
   * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
   * Renamed the administration page "SML information" to "SML configuration"
   * Instead of maintaining the SML URL manually in the settings, you now need to chose one of the configured "SML configurations". This implies that the configuration property `sml.url` got useless.
+  * The name of the Directory can now be customized using `webapps.properties` configuration item `webapp.directory.name`. By default it is "PEPPOL Directory" but it may be "TOOP Directory" for TOOP as well. This is a pure user interface configuration item and has no functional implications.
 
 v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
