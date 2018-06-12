@@ -47,6 +47,7 @@ Alternatively the absolute path of the SMP configuration file can be specified b
 The following list describes all the possible configuration items:
 
   * **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
+  * **`smp.keystore.type`** (since 5.0.4): The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
   * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
     <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
   * **`smp.keystore.password`**: The password used to access the key store.
@@ -239,6 +240,8 @@ The PEPPOL Directory (PD)/TOOP Directory client, that can optionally be used ins
 
 The following list describes the relevant configuration items:
 
+  * **`keystore.type`**: The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
+    <br>**Note:** This value corresponds to the value of **`smp.keystore.type`** in `smp-server.properties`
   * **`keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
     <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
     <br>**Note:** This value corresponds to the value of **`smp.keystore.path`** in `smp-server.properties`
