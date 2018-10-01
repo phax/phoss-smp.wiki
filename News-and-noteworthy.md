@@ -7,7 +7,8 @@ v5.0.7 - work in progress
   * The name of the Directory can now be customized using `webapps.properties` configuration item `webapp.directory.name`. By default it is "PEPPOL Directory" but it may be "TOOP Directory" for TOOP as well. This is a pure user interface configuration item and has no functional implications.
   * It's now possible to edit the extension of an Endpoint on the UI (see [issue #74](https://github.com/phax/peppol-smp-server/issues/74)).
   * Improved the visualization of extensions when viewing the details of an object
-  * In case a BusinessCard exists without a ServiceGroup, this no longer causes an Exception 
+  * In case a BusinessCard exists without a `ServiceGroup`, this no longer causes an exception
+  * If PEPPOL PKI v3 is configured, a certificate chain of 3 elements is expected
 
 v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
