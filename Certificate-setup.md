@@ -6,7 +6,7 @@ The following prerequisites must be fulfilled to create the certificate:
   * You received the PEPPOL certificates 
 
 Steps to perform (tested on Windows 7):
-  1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_pilot.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) or  [truststore_prod.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem). Than copy the matching file into the directory where the certificate resides.
+  1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_pilot.pem (PKI V2)](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) or  [truststore_prod.pem (PKI V3)](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem). For PKI V3 use these linkes: [truststore_pilot_v3.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot_v3.pem) or  [truststore_prod_v3.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod_v3.pem) Than copy the matching file into the directory where the certificate resides.
   
   2. Perform steps as described in the PDF (CSR + digital ID retrieval)
   
