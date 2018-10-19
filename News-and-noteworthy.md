@@ -9,7 +9,8 @@ v5.0.7 - work in progress
   * Improved the visualization of extensions when viewing the details of an object
   * In case a BusinessCard exists without a `ServiceGroup`, this no longer causes an exception
   * If PEPPOL PKI v3 is configured, a certificate chain of 3 elements is expected
-  * The Endpoint tree view now also has a button to directly query the endpoint    
+  * The Endpoint tree view now also has a button to directly query the endpoint
+  * Updated to PEPPOL Directory API 0.6.2   
 
 v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
