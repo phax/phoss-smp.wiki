@@ -14,6 +14,7 @@ Here's example output from a development configuration:
 {
     "status.datetime": "2018-06-01T18:55:22.933Z",
     "version.smp": "5.0.6-SNAPSHOT",
+    "build.timestamp": "2018-10-20T16:48:31+0000",
     "version.java": "1.8.0_152",
     "global.debug": true,
     "global.production": false,
