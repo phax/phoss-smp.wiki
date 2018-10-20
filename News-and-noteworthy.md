@@ -12,6 +12,7 @@ v5.0.7 - 2018
   * The Endpoint tree view now also has a button to directly query the endpoint
   * Updated to PEPPOL Directory API 0.6.2
   * Error handling was improved if an error occurred when communicating with the SML.
+  * The Status API got a new item `build.timestamp`
 
 v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
