@@ -13,6 +13,7 @@ v5.0.7 - 2018
   * Updated to PEPPOL Directory API 0.6.2
   * Error handling was improved if an error occurred when communicating with the SML.
   * The Status API got a new item `build.timestamp`
+  * The SQL backend now uses MySQL Connector/Java 8.0.x. I had issues with the timestamp handling which forced me to add `useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC` to the JDBC connection URL. But the solution is still binary compatible with the previous MySQL 5.1 connector version.
 
 v5.0.6 - 2018-06-04
   * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
