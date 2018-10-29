@@ -1,6 +1,6 @@
 # Releases
 
-v5.0.7 - 2018-xx-yy
+v5.0.7 - 2018-10-29
   * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
   * Renamed the administration page "SML information" to "SML configuration"
   * Instead of maintaining the SML URL manually in the settings, you now need to chose one of the configured "SML configurations". This implies that the configuration property `sml.url` got useless.
