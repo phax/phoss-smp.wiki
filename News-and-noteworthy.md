@@ -1,5 +1,8 @@
 # Releases
 
+v5.0.8 - work in progress
+  * The simple login from the `/public` now uses HTTP method POST instead of GET (security)
+
 v5.0.7 - 2018-10-29
   * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
   * Renamed the administration page "SML information" to "SML configuration"
