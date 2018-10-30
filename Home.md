@@ -2,7 +2,7 @@
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.0.6 (2018-06-04)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
+**Latest release: 5.0.8 (2018-10-30)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
 Docker releases: https://hub.docker.com/r/phelger/smp/tags/
 
@@ -11,7 +11,7 @@ An SMP is part of the PEPPOL registry infrastructure and can handle the registry
 It is queried upon document exchange for the correct endpoint URL to deliver the document to.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
 Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for all the details.
-Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0 COS01](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/cos01/bdx-smp-v1.0-cos01_files/) specification - the differentiation happens in the [[Configuration]] file.
+Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/) specification - the differentiation happens in the [[Configuration]] file.
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 

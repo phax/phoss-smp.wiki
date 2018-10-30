@@ -1,7 +1,8 @@
 # Releases
 
-v5.0.8 - work in progress
-  * The simple login from the `/public` now uses HTTP method POST instead of GET (security)
+v5.0.8 - 2018-10-30
+  * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
+  * An issue with case sensitivity in the writing REST API to create service groups was fixed, if a case-insensitive identifier factory is in used (e.g. "peppol") (see [issue #57](https://github.com/phax/peppol-smp-server/issues/57)).
 
 v5.0.7 - 2018-10-29
   * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
