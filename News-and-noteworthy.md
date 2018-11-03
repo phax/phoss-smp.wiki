@@ -1,5 +1,10 @@
 # Releases
 
+v5.1.0 - work in progress
+  * Updated user interface to use Bootstrap 4
+  * Reworked the REST API error handling, so that errors are propagated more clearly (issues #72 and #80)
+  * Added new configuration file property `smp.rest.log.exceptions` with the default value of `false`
+
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
   * An issue with case sensitivity in the writing REST API to create service groups was fixed, if a case-insensitive identifier factory is in used (e.g. "peppol") (see [issue #57](https://github.com/phax/peppol-smp-server/issues/57)).
