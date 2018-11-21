@@ -28,6 +28,7 @@ Here's example output from a development configuration:
     "smp.sml.needed": true,
     "smp.sml.url": "https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier",
     "smp.pd.enabled": true,
+    "smp.pd.needed": true,
     "smp.pd.auto-update": true,
     "smp.pd.hostname": "https://directory.peppol.eu",
     "smp.certificate.configuration-valid": true,

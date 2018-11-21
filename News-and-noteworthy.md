@@ -1,9 +1,11 @@
 # Releases
 
 v5.1.0 - work in progress
-  * Updated user interface to use Bootstrap 4
+  * Updated user interface to use Bootstrap 4.1
   * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/peppol-smp-server/issues/72) and [issue #80](https://github.com/phax/peppol-smp-server/issues/80)).
   * Added new configuration file property `smp.rest.log.exceptions` with the default value of `false`
+  * Added new setting if Directory is required or not. Certain warnings are enabled/disabled depending on that status.  
+  * The Status API got a new item `smp.pd.needed` that contains the new setting if the Directory is needed or not.
 
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
