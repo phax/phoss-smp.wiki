@@ -7,6 +7,7 @@ v5.1.0 - work in progress
   * Added new setting if Directory is required or not. Certain warnings are enabled/disabled depending on that status.  
   * The Status API got a new item `smp.pd.needed` that contains the new setting if the Directory is needed or not.
   * The certificate update API was integrated in the SMP (see issue [issue #70](https://github.com/phax/peppol-smp-server/issues/70)).
+  * When using identifier type `simple` it is now possible to created process identifiers without a scheme (see issue [issue #87](https://github.com/phax/peppol-smp-server/issues/87)).
 
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
