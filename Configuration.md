@@ -90,9 +90,10 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
     <br>**Note:** from v5.0.7 the way how to select SML configurations changed and this flag is obsoleted
   * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
-  * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the experimental PEPPOL Directory Business Card Features
-  * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu` as this is the public test version (not final).
-    <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com` 
+  * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the PEPPOL Directory Business Card Features
+  * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu`.
+    <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
+  * **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the PEPPOL Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
 
 When the SQL backend is used, the following properties are also available:
 
