@@ -24,6 +24,7 @@ Here's example output from a development configuration:
     "smp.identifiertype": "simple",
     "smp.id": "TEST-SMP-ID1",
     "smp.writable-rest-api.enabled": true,
+    "smp.publicurl": "http://smp.example.org",
     "smp.sml.enabled": false,
     "smp.sml.needed": true,
     "smp.sml.url": "https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier",
