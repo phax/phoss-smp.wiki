@@ -12,9 +12,9 @@ Here's example output from a development configuration:
 
 ```json
 {
-    "status.datetime": "2018-06-01T18:55:22.933Z",
-    "version.smp": "5.0.6-SNAPSHOT",
-    "build.timestamp": "2018-10-20T16:48:31+0000",
+    "status.datetime": "2019-01-01T18:55:22.933Z",
+    "version.smp": "5.1.0-SNAPSHOT",
+    "build.timestamp": "2019-01-01T16:48:31+0000",
     "version.java": "1.8.0_152",
     "global.debug": true,
     "global.production": false,
@@ -25,6 +25,7 @@ Here's example output from a development configuration:
     "smp.id": "TEST-SMP-ID1",
     "smp.writable-rest-api.enabled": true,
     "smp.publicurl": "http://smp.example.org",
+    "smp.forceroot": true,
     "smp.sml.enabled": false,
     "smp.sml.needed": true,
     "smp.sml.url": "https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier",
