@@ -25,7 +25,7 @@ Steps to perform (tested on Windows 7):
   6. Combine CER (public part) and KEY (private part) into a single PKCS12 keystore using the full chain. This steps requires the truststore files from step 1 (see above)!
       * SMP Test: `openssl pkcs12 -export -in smp-test.cer -inkey smp-test.key -out smp-test-complete.p12 -name smp-test -passout pass:passwd -certfile truststore_test_v3.pem`
     
-      * SMP Production: `openssl pkcs12 -export -in smp-prod.cer -inkey smp-prod.key -out smp-prod.p12 -name smp-prod -passout pass:passwd -certfile truststore_prod_v3.pem`
+      * SMP Production: `openssl pkcs12 -export -in smp-prod.cer -inkey smp-prod.key -out smp-prod-complete.p12 -name smp-prod -passout pass:passwd -certfile truststore_prod_v3.pem`
     
       * The outcome of this step are the files `smp-test-complete.p12` and `smp-prod-complete.p12`.
 
