@@ -26,7 +26,7 @@ Modifications to this file have no relevant impact on the SMP functionality.
 
 Within the same folder a file `webapp-production.properties` is contained which provides suggested settings for a production environment. Only the data path should be adopted.
 
-Alternatively the absolute path of this configuration file can be specified by the system property `peppol.smp.webapp.properties.path` or `smp.webapp.properties.path`.
+Alternatively the absolute path of this configuration file can be specified by the environment variable `SMP_WEBAPP_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.webapp.properties.path` or `smp.webapp.properties.path` (in that order).
 
 It contains the following properties:
   * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
@@ -38,12 +38,14 @@ It contains the following properties:
   * **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software version number
   * **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
   * **`webapp.startpage.participants.none`** (since 5.0.4): set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
-  * **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the overview list. Default is `false`.   
+  * **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
   * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "PEPPOL Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
+  * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.   
 
 # smp-server.properties
+
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
-Alternatively the absolute path of the SMP configuration file can be specified by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path`.
+Alternatively the absolute path of the SMP configuration file can be specified by the environment variable `SMP_SERVER_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path` (in that order).
 
 The following list describes all the possible configuration items:
 
