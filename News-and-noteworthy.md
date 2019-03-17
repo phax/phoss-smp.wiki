@@ -11,6 +11,7 @@ v5.1.0 - work in progress
   * Added new task/problem checks for global debug and production mode.
   * The Status API got a new item `smp.publicurl` that contains the public URL from the configuration file
   * The Status API got a new item `smp.forceroot` that contains the setting from the configuration file
+  * If Directory automatic update is enabled, any ServiceInformation change triggers a Directory update if a Business Card is available for the respective Service Group (see issue [issue #94](https://github.com/phax/peppol-smp-server/issues/94)).
 
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
