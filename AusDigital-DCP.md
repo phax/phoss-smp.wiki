@@ -1,3 +1,5 @@
+## This information is mostly like outdated...
+
 This page contains some considerations for using phoss SMP with the **AusDigital** *Digital Capability Publisher (DCP)* specification. This is very similar to the PEPPOL and OASIS BDXR SMP specification. The mandatory public REST API is identical to the OASIS BDXR SMP API, whereas the writable API is clearly based on the PEPPOL reference implementation.
 
 ## Alignment AusDigital/OASIS/PEPPOL
