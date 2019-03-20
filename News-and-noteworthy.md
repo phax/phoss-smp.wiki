@@ -1,6 +1,6 @@
 # Releases
 
-v5.1.0 - work in progress
+v5.1.0 - 2019-03-20
   * Updated user interface to use Bootstrap 4.3.1
   * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/peppol-smp-server/issues/72) and [issue #80](https://github.com/phax/peppol-smp-server/issues/80)).
   * Added new configuration file property `smp.rest.log.exceptions` with the default value of `false`
