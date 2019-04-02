@@ -1,0 +1,23 @@
+This is an internal page mainly as a reminder to myself, what to do
+
+## Before the release
+* Update Wiki Page News and Noteworthy
+* Update Dockerfiles (version)
+* Update Vagrant file (version)
+
+## Main release
+
+* Build
+```
+mvn release:prepare
+mvn release:perform
+```
+* Goto oss.sonatype.org and publish the release binaries
+* Build and publish Docker image
+
+## After the release
+
+* Update the GitHub release page with the binaries
+* News on Twitter
+* News on LinkedIn
+* News on peppol.helger.com
