@@ -1,5 +1,8 @@
 # Releases
 
+v5.1.1 - work in progress
+  * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
+
 v5.1.0 - 2019-03-20
   * Updated user interface to use Bootstrap 4.3.1
   * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/peppol-smp-server/issues/72) and [issue #80](https://github.com/phax/peppol-smp-server/issues/80)).
