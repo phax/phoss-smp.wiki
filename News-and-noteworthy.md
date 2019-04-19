@@ -2,6 +2,7 @@
 
 v5.1.1 - work in progress
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
+  * The default read timeout for the SML connection was updated from 5 to 30 seconds 
 
 v5.1.0 - 2019-03-20
   * Updated user interface to use Bootstrap 4.3.1
