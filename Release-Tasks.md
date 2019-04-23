@@ -14,11 +14,11 @@ mvn release:prepare
 mvn release:perform
 ```
 * Goto oss.sonatype.org and publish the release binaries
+* Update the GitHub release page with the binaries (required for Docker)
 * Build and publish Docker image
 
 ## After the release
 
-* Update the GitHub release page with the binaries
 * News on Twitter
 * News on LinkedIn
 * News on peppol.helger.com
