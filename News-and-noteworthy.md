@@ -1,8 +1,9 @@
 # Releases
 
-v5.1.1 - work in progress
+v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
   * The default read timeout for the SML connection was updated from 5 to 30 seconds [issue #99](https://github.com/phax/peppol-smp-server/issues/99))
+  * The Docker images use the non-blocking random by default
 
 v5.1.0 - 2019-03-20
   * Updated user interface to use Bootstrap 4.3.1
