@@ -1,4 +1,5 @@
 # Running as Docker image
+
 The SMP can be run as a Docker image since v5.0.2.
 Preconfigured images with the SMP application are available from https://hub.docker.com/r/phelger/smp/
 

@@ -1,5 +1,8 @@
 # Releases
 
+v5.1.2 - work in progress
+  * The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts 
+
 v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
   * The default read timeout for the SML connection was updated from 5 to 30 seconds [issue #99](https://github.com/phax/peppol-smp-server/issues/99))
