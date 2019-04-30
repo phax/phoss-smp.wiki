@@ -53,6 +53,7 @@ This list is extracted from the official documentation:
 The following errors may occur independent from the API - this list was collected from user messages and is not complete.
 
 * HTTP 503: the used client certificate is expired
+* HTTP 503: the used client certificate is not the one stored in the SML
 
 ## Known glitches
 Sometimes the SML returns an HTTP 401 (Unauthorized) when deleting a ServiceGroup.
