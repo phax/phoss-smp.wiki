@@ -21,7 +21,8 @@ v5.1.0 - 2019-03-20
   * The Status API got a new item `smp.forceroot` that contains the setting from the configuration file
   * If Directory automatic update is enabled, any ServiceInformation change triggers a Directory update if a Business Card is available for the respective Service Group (see issue [issue #94](https://github.com/phax/peppol-smp-server/issues/94)).
   * The `X-Frame-Options` HTTP header is now by default set to `SAMEORIGIN` to avoid click-jacking attacks.
-  * The REST API implementation was reworked to be more secure and less prone to attacks. 
+  * The REST API implementation was reworked to be more secure and less prone to attacks.
+  * The Business Card page now always shows the possibility to manually update a ServiceGroup in the Directory
 
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
