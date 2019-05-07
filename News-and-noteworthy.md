@@ -1,7 +1,8 @@
 # Releases
 
 v5.1.2 - work in progress
-  * The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts 
+  * The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
+  * The Docker images now use Tomcat 9 with JRE 11 as the basis
 
 v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
