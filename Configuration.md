@@ -40,7 +40,8 @@ It contains the following properties:
   * **`webapp.startpage.participants.none`** (since 5.0.4): set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
   * **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
   * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "PEPPOL Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
-  * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.   
+  * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
+  * **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the /public part, `false` to not show it. The default value is `true`.   
 
 # smp-server.properties
 
