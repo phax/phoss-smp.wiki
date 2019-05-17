@@ -12,7 +12,8 @@ v5.2.0 - work in progress
         * `peppol-smp-server-webapp-sql` &rarr; `phoss-smp-webapp-sql`  
         * `peppol-smp-server-webapp-xml` &rarr; `phoss-smp-webapp-xml`
     * The Maven artifact IDs were changed according to the new submodule names  
-    * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver` was changed to `com.helger.phoss.smp`)       
+    * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver.*` was changed to `com.helger.phoss.smp.*`)
+    * System property names, configuration file names or configuration properties are **NOT changed**. If you don't develop against phoss SMP, nothing changed for you
 
 v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
