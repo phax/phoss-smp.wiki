@@ -17,6 +17,7 @@ v5.2.0 - work in progress
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
 * Slightly changed the wording in the small hint menu in the secure area (see [issue #100](https://github.com/phax/phoss-smp/issues/100))
 * Changed the order on the "SMP Settings" page, so that "SMK/SML" comes before "Directory" (because it is more important)
+* The "Tasks/problems" page now also checks, if the SMP is registered to the SML (see [issue #101](https://github.com/phax/phoss-smp/issues/101))
 
 v5.1.1 - 2019-04-23
 * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
