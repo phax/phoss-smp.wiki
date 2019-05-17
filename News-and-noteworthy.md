@@ -1,9 +1,18 @@
 # Releases
 
 v5.2.0 - work in progress
-  * The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
-  * The Docker images now use Tomcat 9 with JRE 11 as the basis
-  * The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
+* The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
+* The Docker images now use Tomcat 9 with JRE 11 as the basis
+* The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
+    * The internal submodule names were adopted:
+        * `peppol-smp-server-library` &rarr; `phoss-smp-backend`  
+        * `peppol-smp-server-sql` &rarr; `phoss-smp-backend-sql`  
+        * `peppol-smp-server-xml` &rarr; `phoss-smp-backend-xml`  
+        * `peppol-smp-server-webapp` &rarr; `phoss-smp-webapp`  
+        * `peppol-smp-server-webapp-sql` &rarr; `phoss-smp-webapp-sql`  
+        * `peppol-smp-server-webapp-xml` &rarr; `phoss-smp-webapp-xml`
+    * The Maven artifact IDs were changed according to the new submodule names  
+    * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver` was changed to `com.helger.phoss.smp`)       
 
 v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
