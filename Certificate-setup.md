@@ -22,12 +22,12 @@ Steps to perform (tested on Windows 7):
       * SMP Test: `openssl pkcs12 -in smp-test.p12 -passin pass:passwd -clcerts -nokeys -out smp-test.cer`  
       * SMP Production: `openssl pkcs12 -in smp-prod.p12 -passin pass:passwd -clcerts -nokeys -out smp-prod.cer`  
 
-  6. Combine CER (public part) and KEY (private part) into a single PKCS12 keystore using the full chain. This steps requires the truststore files from step 1 (see above)!
+  6. Combine CER (public part) and KEY (private part) into a single PKCS12 keystore using the full chain. This steps requires the truststore files from step 1 (see above). When asked for the key password, use the one from step 4 (`passwd` if you copy pasted the command).
       * SMP Test: `openssl pkcs12 -export -in smp-test.cer -inkey smp-test.key -out smp-test-complete.p12 -name smp-test -passout pass:passwd -certfile truststore_test_v3.pem`
     
       * SMP Production: `openssl pkcs12 -export -in smp-prod.cer -inkey smp-prod.key -out smp-prod-complete.p12 -name smp-prod -passout pass:passwd -certfile truststore_prod_v3.pem`
     
-      * The outcome of this step are the files `smp-test-complete.p12` and `smp-prod-complete.p12`.
+      * The outcome of this step are the files `smp-test-complete.p12` with alias `smp-test` and `smp-prod-complete.p12` with alias `smp-prod`.
 
   7. Convert the PKCS12 keystores to JKS keystores. I'm using the application `keytool` that is part of the Java JDK (not in JRE!) - again with the password  `passwd`:
       * SMP Pilot: `"%java_home%\bin\keytool" -importkeystore -srckeystore smp-test-complete.p12 -srcstoretype PKCS12 -srcstorepass passwd -alias smp-test -destkeystore smp-test.jks -deststorepass passwd -destkeypass passwd`
