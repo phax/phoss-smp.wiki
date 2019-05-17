@@ -14,8 +14,8 @@ v5.2.0 - work in progress
     * The Maven artifact IDs were changed according to the new submodule names  
     * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver.*` was changed to `com.helger.phoss.smp.*`)
     * System property names, configuration file names or configuration properties are **NOT changed**. If you don't develop against phoss SMP, nothing changed for you
-* A new configuration option `webapp.public.login.enabled` can be used to turn off the login possibility from /public URLs [issue #102](https://github.com/phax/phoss-smp/issues/102)
-* Slightly changed the wording in the small hint menu in the secure area [issue #100](https://github.com/phax/phoss-smp/issues/100)
+* A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
+* Slightly changed the wording in the small hint menu in the secure area (see [issue #100](https://github.com/phax/phoss-smp/issues/100))
 * Changed the order on the "SMP Settings" page, so that "SMK/SML" comes before "Directory" (because it is more important)
 
 v5.1.1 - 2019-04-23
