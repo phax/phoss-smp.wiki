@@ -1,8 +1,8 @@
-![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/logo-gradient-446-100.png)
+![Logo](https://github.com/phax/phoss-smp/blob/master/docs/logo/logo-gradient-446-100.png)
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.1.0 (2019-03-20)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
+**Latest release: 5.1.1 (2019-04-23)** - See [[Upgrade Guide V5]] to read more on how to migrate to version 5.
 
 Docker releases: https://hub.docker.com/r/phelger/smp/tags/
 
@@ -24,47 +24,47 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 
 # Screenshots
 Public start page of the SMP:
-![SMP public area example](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-public.png)
+![SMP public area example](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-public.png)
 
 
 Overview of all service groups in the management area:
-![SMP manage service groups](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-servicegroup-list.png)
+![SMP manage service groups](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-servicegroup-list.png)
 
 
 Create a new SMP service group:
-![SMP create service groups](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-servicegroup-create.png)
+![SMP create service groups](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-servicegroup-create.png)
 
 
 Show all endpoints of all service groups in a list:
-![SMP endpoint list](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-list.png)
+![SMP endpoint list](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-endpoint-list.png)
 
 
 or show all endpoints of all service groups in a tree structure:
-![SMP endpoint tree](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-tree.png)
+![SMP endpoint tree](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-endpoint-tree.png)
 
 
 Create a new endpoint:
-![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-create.png)
+![SMP create endpoint](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-endpoint-create.png)
 
 
 or copy and existing endpoint:
-![SMP copy endpoint](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-endpoint-copy.png)
+![SMP copy endpoint](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-endpoint-copy.png)
 
 
 Show tasks and problems:
-![SMP tasks and problems](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-tasks-problems.png)
+![SMP tasks and problems](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-tasks-problems.png)
 
 
 Modify certain settings at runtime:
-![SMP settings](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-settings.png)
+![SMP settings](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-settings.png)
 
 
 Manage PEPPOL Directory Business Cards: 
-![PEPPOL Directory Business Card list](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-list.png)
+![PEPPOL Directory Business Card list](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-list.png)
 
 
 Edit PEPPOL Directory Business Cards online: 
-![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/images/smp-secure-bc-edit.png)
+![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-edit.png)
 
 # Usage
 Here are some SMPs using phoss SMP (in random order):

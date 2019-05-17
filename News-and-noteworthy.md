@@ -1,40 +1,41 @@
 # Releases
 
-v5.1.2 - work in progress
+v5.2.0 - work in progress
   * The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
   * The Docker images now use Tomcat 9 with JRE 11 as the basis
+  * The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
 
 v5.1.1 - 2019-04-23
   * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
-  * The default read timeout for the SML connection was updated from 5 to 30 seconds [issue #99](https://github.com/phax/peppol-smp-server/issues/99))
+  * The default read timeout for the SML connection was updated from 5 to 30 seconds [issue #99](https://github.com/phax/phoss-smp/issues/99))
   * The Docker images use the non-blocking random by default
 
 v5.1.0 - 2019-03-20
   * Updated user interface to use Bootstrap 4.3.1
-  * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/peppol-smp-server/issues/72) and [issue #80](https://github.com/phax/peppol-smp-server/issues/80)).
+  * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/phoss-smp/issues/72) and [issue #80](https://github.com/phax/phoss-smp/issues/80)).
   * Added new configuration file property `smp.rest.log.exceptions` with the default value of `false`
   * Added new setting if Directory is required or not. Certain warnings are enabled/disabled depending on that status.  
   * The Status API got a new item `smp.pd.needed` that contains the new setting if the Directory is needed or not.
-  * The certificate update API was integrated in the SMP (see issue [issue #70](https://github.com/phax/peppol-smp-server/issues/70)).
-  * When using identifier type `simple` it is now possible to created process identifiers without a scheme (see issue [issue #87](https://github.com/phax/peppol-smp-server/issues/87)).
+  * The certificate update API was integrated in the SMP (see issue [issue #70](https://github.com/phax/phoss-smp/issues/70)).
+  * When using identifier type `simple` it is now possible to created process identifiers without a scheme (see issue [issue #87](https://github.com/phax/phoss-smp/issues/87)).
   * Added new task/problem checks for "global debug" and "global production" settings.
   * The Status API got a new item `smp.publicurl` that contains the public URL from the configuration file
   * The Status API got a new item `smp.forceroot` that contains the setting from the configuration file
-  * If Directory automatic update is enabled, any ServiceInformation change triggers a Directory update if a Business Card is available for the respective Service Group (see issue [issue #94](https://github.com/phax/peppol-smp-server/issues/94)).
+  * If Directory automatic update is enabled, any ServiceInformation change triggers a Directory update if a Business Card is available for the respective Service Group (see issue [issue #94](https://github.com/phax/phoss-smp/issues/94)).
   * The `X-Frame-Options` HTTP header is now by default set to `SAMEORIGIN` to avoid click-jacking attacks.
   * The REST API implementation was reworked to be more secure and less prone to attacks.
   * The Business Card page now always shows the possibility to manually update a ServiceGroup in the Directory
 
 v5.0.8 - 2018-10-30
   * The simple login from the `/public` now uses HTTP method POST instead of GET (security issue)
-  * An issue with case sensitivity in the writing REST API to create service groups was fixed, if a case-insensitive identifier factory is in used (e.g. "peppol") (see [issue #57](https://github.com/phax/peppol-smp-server/issues/57)).
+  * An issue with case sensitivity in the writing REST API to create service groups was fixed, if a case-insensitive identifier factory is in used (e.g. "peppol") (see [issue #57](https://github.com/phax/phoss-smp/issues/57)).
 
 v5.0.7 - 2018-10-29
   * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
   * Renamed the administration page "SML information" to "SML configuration"
   * Instead of maintaining the SML URL manually in the settings, you now need to chose one of the configured "SML configurations". This implies that the configuration property `sml.url` got useless.
   * The name of the Directory can now be customized using `webapps.properties` configuration item `webapp.directory.name`. By default it is "PEPPOL Directory" but it may be "TOOP Directory" for TOOP as well. This is a pure user interface configuration item and has no functional implications.
-  * It's now possible to edit the extension of an Endpoint on the UI (see [issue #74](https://github.com/phax/peppol-smp-server/issues/74)).
+  * It's now possible to edit the extension of an Endpoint on the UI (see [issue #74](https://github.com/phax/phoss-smp/issues/74)).
   * Improved the visualization of extensions when viewing the details of an object
   * In case a BusinessCard exists without a `ServiceGroup`, this no longer causes an exception
   * If PEPPOL PKI v3 is configured, a certificate chain of 3 elements is expected
@@ -46,11 +47,11 @@ v5.0.7 - 2018-10-29
   * Fixed an error with same internal ID when copying Business Cards on the UI
 
 v5.0.6 - 2018-06-04
-  * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/peppol-smp-server/issues/71))
+  * Fixed an error with rolling back SML transactions (see [issue #71](https://github.com/phax/phoss-smp/issues/71))
   * The UI now has a possibility to explicitly unregister a Service Group from the SML without deleting it
   * Added the possibility to configure the execution time warning (SQL version only)
   * The field "is deprecated?" of transport profiles can now be handled via the UI
-  * A new [[Status API]] was introduced to query configuration parameters (see [issue #73](https://github.com/phax/peppol-smp-server/issues/73)).
+  * A new [[Status API]] was introduced to query configuration parameters (see [issue #73](https://github.com/phax/phoss-smp/issues/73)).
   * Added a possibility to disable the status API via the [[Configuration]]
 
 v5.0.5 - 2018-04-16
@@ -63,10 +64,10 @@ v5.0.4 - 2018-03-27
   * A suspicious comment indicating that PEPPOL Directory is not supported by SQL backend was fixed
   * The `/complete/` and the `/list/` REST APIs are now available for the OASIS BDXR as well
   * The sub-projects previously licensed under EUPL 1.1/MPL 1.1 are now licensed under MPL 2.0
-  * The automatic PEPPOL Directory update on import/REST API was fixed (see [issue #52](https://github.com/phax/peppol-smp-server/issues/52))
-  * The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/peppol-smp-server/issues/58)). Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
-  * Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/peppol-smp-server/issues/53)). Configure via property `sml.needed` in `smp-server.properties`.
-  * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/peppol-smp-server/issues/67). 
+  * The automatic PEPPOL Directory update on import/REST API was fixed (see [issue #52](https://github.com/phax/phoss-smp/issues/52))
+  * The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/phoss-smp/issues/58)). Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
+  * Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/phoss-smp/issues/53)). Configure via property `sml.needed` in `smp-server.properties`.
+  * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/phoss-smp/issues/67). 
   * The `Certificate information` page now has explicit support for the new OpenPEPPOL PKI v3
   * By using the predefined truststore path `truststore/complete-truststore.jks` with password `peppol` support for OpenPEPPOL PKI v2 and v3 is provided
   * By updating to PEPPOL Directory 0.6.0 the extended PD Client configuration in file `pd-client.properties` can be used. See https://github.com/phax/peppol-directory/#pd-client for details.
@@ -74,13 +75,13 @@ v5.0.4 - 2018-03-27
 v5.0.3 - 2017-07-21
   * Initial support for SMP Docker images was added
   * Fixed NPE in REST API if an invalid data format was used
-  * Made SML registration IP and hostname configurable (see [issue #49](https://github.com/phax/peppol-smp-server/issues/49))
-  * Existing service groups can now be subsequently registered to the SML (see [issue #51](https://github.com/phax/peppol-smp-server/issues/51))
+  * Made SML registration IP and hostname configurable (see [issue #49](https://github.com/phax/phoss-smp/issues/49))
+  * Existing service groups can now be subsequently registered to the SML (see [issue #51](https://github.com/phax/phoss-smp/issues/51))
   * The "SML registration" pages now contains a note, if the SMP is already registered to the SML.
   * The default page of the PEPPOL Directory was changed to `https://directory.peppol.eu` - because of the very special https setup currently used, an update to the PD client library v0.5.1 is highly recommended
   * An error prevented Business Cards from being imported correctly - Thanks Ger for pointing this out
   * An exception when using the PEPPOL REST API in combination with an Endpoint without an URI was fixed
-  * The Docker image got `vim` by default (see [issue #45](https://github.com/phax/peppol-smp-server/issues/45)) 
+  * The Docker image got `vim` by default (see [issue #45](https://github.com/phax/phoss-smp/issues/45)) 
 
 v5.0.2 - 2017-04-04
   * Fixed an NPE in "Check DNS state" when an empty participant identifier scheme is used
@@ -88,7 +89,7 @@ v5.0.2 - 2017-04-04
   * Improved and unified logging a bit
   * Vagrant configuration has been updated to work with the new structure from 5.0.1
   * Made the public start page static to decrease server load. The previous layout can be restored by switching the property `webapp.startpage.dynamictable` to `true` in the `webapp.properties` file.
-  * Added support for a writable REST API to create/update/delete BusinessCards per API (see [issue #43](https://github.com/phax/peppol-smp-server/issues/43))
+  * Added support for a writable REST API to create/update/delete BusinessCards per API (see [issue #43](https://github.com/phax/phoss-smp/issues/43))
 
 v5.0.1 - 2016-11-27
   * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path but the XML backend is used.
@@ -97,36 +98,36 @@ v5.0.1 - 2016-11-27
 
 v5.0.0 - 2016-11-15
   * Naming the solution "phoss SMP" plus branding
-  * The first SMP solution to be officially CEF conformance tested - [read the test protocol](https://github.com/phax/peppol-smp-server/raw/master/docs/CEF%20Conformance%20Testing/ph-peppol-smp-server%20e-SENS%20SMP%20Test%20Assertions.pdf) - read more on https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/phoss+SMP+first+implementation+to+pass+CEF+eDelivery+OASIS+SMP+Conformance+Tests
+  * The first SMP solution to be officially CEF conformance tested - [read the test protocol](https://github.com/phax/phoss-smp/raw/master/docs/CEF%20Conformance%20Testing/ph-peppol-smp-server%20e-SENS%20SMP%20Test%20Assertions.pdf) - read more on https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/phoss+SMP+first+implementation+to+pass+CEF+eDelivery+OASIS+SMP+Conformance+Tests
   * Added the new logo into the application
 
 v5.0.0 Release Candidate 2 - 2016-11-07
-  * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/peppol-smp-server/issues/30))
-  * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/peppol-smp-server/issues/31))
+  * Fixed extension UI handling for BDXR service groups (see [issue #30](https://github.com/phax/phoss-smp/issues/30))
+  * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/phoss-smp/issues/31))
   * Using specific namespace prefixes for SMP REST responses ('smp' in PEPPOL mode and `bdxr` in BDXR mode)
-  * The endpoint list can now also be view as a tree structure (see [issue #36](https://github.com/phax/peppol-smp-server/issues/36))
+  * The endpoint list can now also be view as a tree structure (see [issue #36](https://github.com/phax/phoss-smp/issues/36))
   * Identifier case sensitivity (or insensitivity) is now based upon the used identifier schemes (to comply with the generic BDXR SMP CS03 specification). In BDXR mode all identifier types are case insensitive where in PEPPOL mode only the participant identifiers are case insensitive (when using the `iso6523-actorid-upis` scheme).
-  * Service groups, endpoints and Business Cards can now be exported and imported to simplify the migration with all data to a different SMP (see [issue #37](https://github.com/phax/peppol-smp-server/issues/37))
+  * Service groups, endpoints and Business Cards can now be exported and imported to simplify the migration with all data to a different SMP (see [issue #37](https://github.com/phax/phoss-smp/issues/37))
   * Added the possibility to delete empty processes and empty document types from the list of endpoints.
-  * A simple [Vagrant](https://www.vagrantup.com/) setup for SMP was provided by [@jerouris](https://github.com/jerouris) and can be found at https://github.com/phax/peppol-smp-server/tree/peppol-smp-server-parent-pom-5.0.0-rc2/vagrant
+  * A simple [Vagrant](https://www.vagrantup.com/) setup for SMP was provided by [@jerouris](https://github.com/jerouris) and can be found at https://github.com/phax/phoss-smp/tree/peppol-smp-server-parent-pom-5.0.0-rc2/vagrant
 
 v5.0.0 Release Candidate 1 - 2016-10-13
   * A special [[Upgrade Guide V5]] was created
-  * PEPPOL Directory automatic update was added (see [issue #25](https://github.com/phax/peppol-smp-server/issues/25))
+  * PEPPOL Directory automatic update was added (see [issue #25](https://github.com/phax/phoss-smp/issues/25))
   * When running in BDXR mode, the Signature and Digest algorithm was fixed to SHA256
-  * The SQL implementation for the business cards is in place (see [issue #28](https://github.com/phax/peppol-smp-server/issues/28))
+  * The SQL implementation for the business cards is in place (see [issue #28](https://github.com/phax/phoss-smp/issues/28))
 
 v5.0.0 Beta 1 - 2016-08-06
   * JDK8 is be the minimum runtime requirement, the configuration is totally backwards compatible
-  * The REST-API of the SMP can now supply either the PEPPOL XML format (in namespace http://busdox.org/serviceMetadata/publishing/1.0/) or the BDXR SMP XML format (in namespace http://docs.oasis-open.org/bdxr/ns/SMP/2016/05) (see [issue #29](https://github.com/phax/peppol-smp-server/issues/29))
-  * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see [issue #22](https://github.com/phax/peppol-smp-server/issues/22))
-  * It's possible to customize the SMLs to use inside the tool (see [issue #23](https://github.com/phax/peppol-smp-server/issues/23))
+  * The REST-API of the SMP can now supply either the PEPPOL XML format (in namespace http://busdox.org/serviceMetadata/publishing/1.0/) or the BDXR SMP XML format (in namespace http://docs.oasis-open.org/bdxr/ns/SMP/2016/05) (see [issue #29](https://github.com/phax/phoss-smp/issues/29))
+  * The "SMP - SML tools" page from http://peppol.helger.com has been integrated (see [issue #22](https://github.com/phax/phoss-smp/issues/22))
+  * It's possible to customize the SMLs to use inside the tool (see [issue #23](https://github.com/phax/phoss-smp/issues/23))
   * A truststore for https connection with the SML can now be configured
   * Keystore and truststore can be reloaded at runtime
-  * Identifier types are now customizable (see [issue #20](https://github.com/phax/peppol-smp-server/issues/20))
+  * Identifier types are now customizable (see [issue #20](https://github.com/phax/phoss-smp/issues/20))
   * The "minimum SQL" implementation introduced in 4.1.1 was removed again because the original requestor no longer uses it.
   * Improved the integration of the PEPPOL Directory configuration into the system
-  * New pages for bulk changing URLs and certificates are present (see issues [#4](https://github.com/phax/peppol-smp-server/issues/4) and [#27](https://github.com/phax/peppol-smp-server/issues/27))
+  * New pages for bulk changing URLs and certificates are present (see issues [#4](https://github.com/phax/phoss-smp/issues/4) and [#27](https://github.com/phax/phoss-smp/issues/27))
   * Certain settings can now be changed at runtime:
     * Enable or disable the writable REST APIs
     * Enable or disable the PEPPOL Directory integration and specify the hostname
