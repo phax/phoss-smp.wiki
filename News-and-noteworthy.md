@@ -1,8 +1,6 @@
 # Releases
 
 v5.2.0 - work in progress
-* The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
-* The Docker images now use Tomcat 9 with JRE 11 as the basis
 * The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
     * The internal submodule names were adopted:
         * `peppol-smp-server-library` &rarr; `phoss-smp-backend`  
@@ -14,13 +12,17 @@ v5.2.0 - work in progress
     * The Maven artifact IDs were changed according to the new submodule names  
     * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver.*` was changed to `com.helger.phoss.smp.*`)
     * System property names, configuration file names or configuration properties are **NOT changed**. If you don't develop against phoss SMP, nothing changed for you
-* A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
 * Slightly changed the wording in the small hint menu in the secure area (see [issue #100](https://github.com/phax/phoss-smp/issues/100))
 * Changed the order on the "SMP Settings" page, so that "SMK/SML" comes before "Directory" (because it is more important)
 * The "Tasks/problems" page now also checks, if the SMP is registered to the SML (see [issue #101](https://github.com/phax/phoss-smp/issues/101))
 * The page "Certificate information" now knows about the "TOOP Pilot" PKI
 * Added a new button on page "Transport Profiles" to ensure all default transport profiles are present
 * Added new backend MongoDB (see [issue #105](https://github.com/phax/phoss-smp/issues/105))
+
+v5.1.2 - 2019-05-28
+* A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
+* The Docker internal environment variable `VERSION` was renamed to `SMP_VERSION` to avoid conflicts
+* The Docker images now use Tomcat 9 with JRE 11 as the basis
 
 v5.1.1 - 2019-04-23
 * The random generator initialization that caused long initialization delays ways fixed (through ph-commons 9.3.2)
