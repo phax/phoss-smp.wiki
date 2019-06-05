@@ -6,14 +6,30 @@ It is suggested to use the J2EE Version of Eclipse as it ships with the Maven in
 See [[Building]] for more details on building the sources.
 
 # Project structure
-  * `peppol-smp-server-library` contains all classes that are generic and not backend specific. The different backends must make use of these classes.
-  * `peppol-smp-server-sql` is the (My)SQL backend of the SMP server. It depends on the server library.
-  * `peppol-smp-server-xml` is the XML backend of the SMP server. It depends on the server library.
-  * `peppol-smp-server-webapp` 
+
+In v5.2.0 a new project structure was introduced because the internal project name changed from "peppol-smp-server" to "phoss-smp":
+
+* `phoss-smp-backend` contains all classes that are generic and not backend specific. The different backends must make use of these classes.
+* `phoss-smp-backend-mongodb` is the experimental MongoDB backend of the SMP server. It depends on the backend library.
+* `phoss-smp-backend-sql` is the (My)SQL backend of the SMP server. It depends on the backend library.
+* `phoss-smp-backend-xml` is the XML backend of the SMP server. It depends on the backend library.
+* `phoss-smp-webapp` the generic parts of the web application that are identical for all backends
+* `phoss-smp-webapp-mongodb` the main web application configured to use the experimental MongoDB backend
+* `phoss-smp-webapp-sql` the main web application configured to use the (My)SQL backend
+* `phoss-smp-webapp-xml` the main web application configured to use the XML backend
+
+## Old structure
+
+Up to v5.1.2 the structure was as following. Version 5.2.0 introduced the new project name and the new submodules.
+
+* `peppol-smp-server-library` contains all classes that are generic and not backend specific. The different backends must make use of these classes.
+* `peppol-smp-server-sql` is the (My)SQL backend of the SMP server. It depends on the server library.
+* `peppol-smp-server-xml` is the XML backend of the SMP server. It depends on the server library.
+* `peppol-smp-server-webapp` 
     * Since v5.0.1: the generic parts of the web application that are identical for all backends
     * Up to and incl. v5.0.0: is the main web application that includes both backends and you can choose from at runtime via [[Configuration]] properties
-  * `peppol-smp-server-webapp-sql` (since v5.0.1) the main web application configured to use the (My)SQL backend
-  * `peppol-smp-server-webapp-xml` (since v5.0.1) the main web application configured to use the XML backend
+* `peppol-smp-server-webapp-sql` (since v5.0.1) the main web application configured to use the (My)SQL backend
+* `peppol-smp-server-webapp-xml` (since v5.0.1) the main web application configured to use the XML backend
 
 # Configuration
 Before you launch the application for the first time, you might want to configure it. Please read [[Configuration]] for all details. For development it is recommended to leave the file `webapp.properties` as it is. Only the `smp-server.properties` must be modified. For sanity reasons the SMP server first looks for a file called `private-smp-server.properties` before `smp-server.properties` is read so the "private-" file has precedence. I use this to have my production properties separated from my development properties.
