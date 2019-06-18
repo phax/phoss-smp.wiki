@@ -18,6 +18,8 @@ v5.2.0 - work in progress
 * The page "Certificate information" now knows about the "TOOP Pilot" PKI
 * Added a new button on page "Transport Profiles" to ensure all default transport profiles are present
 * Added new backend MongoDB (see [issue #105](https://github.com/phax/phoss-smp/issues/105))
+* Page "Endpoints" wont show up if no transport profiles are present
+* Fixed a missing call to persistence if only a process of an endpoint was deleted (only for XML backend)
 
 v5.1.2 - 2019-05-28
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
