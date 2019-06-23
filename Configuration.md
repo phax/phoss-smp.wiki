@@ -2,7 +2,7 @@ This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties
   * `smp-server.properties` for SMP functionality properties
-  * `pd-client.properties` for PEPPOL Directory/TOOP Directory client configuration
+  * `pd-client.properties` for (PEPPOL|TOOP) Directory client configuration
   
 All files reside by default in the `src/main/resources` folder of the `peppol-smp-server-webapp` project.
 All .properties files use ISO-8859-1 as their default encoding.
@@ -11,7 +11,7 @@ All .properties files use ISO-8859-1 as their default encoding.
 file recall that trailing whitespaces of a property name and leading white spaces of a 
 property value are automatically skipped. Trailing whitespaces of a property value are not skipped!
 
-# Database configuration
+# Database configuration (SQL)
 This project was tested with MySQL 5.x as a backend and it works without problems.
 The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
 
@@ -99,7 +99,9 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
     <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
   * **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the PEPPOL Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
 
-When the SQL backend is used, the following properties are also available:
+## SQL backend specific
+
+When the **SQL** backend is used, the following properties are also available:
 
   * **`jdbc.driver`**: The JDBC driver class to be used by JPA. For MySQL use `com.mysql.jdbc.Driver`.
   * **`jdbc.url`**: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`
@@ -112,7 +114,16 @@ When the SQL backend is used, the following properties are also available:
   * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
   * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
 
-When the XML backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
+## XML backend specific
+
+When the **XML** backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
+
+## MongoDB backend specific
+
+When the **MongoDB** backend is used (since v5.2.0), the following properties are also available:
+
+  * **`mongodb.connectionstring`**: The connection string to be used. The most simple one is e.g. `mongodb://localhost`.
+  * **`mongodb.dbname`**: The database name to be used. The recommended value is `phoss-smp`.
 
 ## Internal error configuration
 
@@ -238,6 +249,7 @@ jdbc.read-connections.max = 10
 ```
 
 # pd-client.properties
+
 The PEPPOL Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
   1. Check for the value of the system property `peppol.pd.client.properties.path`
   2. Check for the value of the system property `pd.client.properties.path`
