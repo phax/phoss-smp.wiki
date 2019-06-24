@@ -20,6 +20,7 @@ v5.2.0 - work in progress
 * Added new backend MongoDB (see [issue #105](https://github.com/phax/phoss-smp/issues/105))
 * Page "Endpoints" wont show up if no transport profiles are present
 * Fixed a missing call to persistence if only a process of an endpoint was deleted (only for XML backend)
+* For the **SQL** backend an update of the database structure is necessary. Please see the DDL instructions in https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/update-5.2.0-mysql.sql 
 
 v5.1.2 - 2019-05-28
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
