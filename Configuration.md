@@ -114,6 +114,8 @@ The following settings are only needed, when running the SMP behind a proxy serv
 
 **Note**: make sure to set both `http.` and `https.` properties - this is related to the target server to connect and not the hosting of the SMP.
 
+**Note**: If PEPPOL Directory is used, ensure that your `pd-client.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
+
 ## SQL backend specific
 
 When the **SQL** backend is used, the following properties are also available:
@@ -285,3 +287,4 @@ The following list describes the relevant configuration items:
   * **`keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `keystore.password`).
     <br>**Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
  
+See https://github.com/phax/phoss-directory/#pd-client for further details on the HTTP proxy configuration etc.
