@@ -25,6 +25,7 @@ v5.2.0 - work in progress
 * The service group import no longer creates (invisible) Business Cards if the respective service group cannot be created
 * The confusing default values in page "SML registration" were moved to the field help texts and other improvements (see [issue #104](https://github.com/phax/phoss-smp/issues/104))
 * An error in "Check DNS state" of service groups was fixed, that lead to erroneous resolutions to "127.0.0.1"
+* Added a summary of the HTTP proxy configuration to the status API
 
 v5.1.2 - 2019-05-28
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))

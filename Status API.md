@@ -36,6 +36,9 @@ Here's example output from a development configuration:
     "smp.certificate.configuration-valid": true,
     "smp.certificate.issuer": "CN=PEPPOL SERVICE METADATA PUBLISHER TEST CA,OU=FOR TEST PURPOSES ONLY,O=NATIONAL IT AND TELECOM AGENCY,C=DK",
     "smp.certificate.subject": "CN=SMP_2000000309,O=Bundesrechenzentrum GmbH,C=AT",
-    "smp.certificate.expired": false
+    "smp.certificate.expired": false,
+    "proxy.http.configured": false,
+    "proxy.https.configured": false,
+    "proxy.username.configured": false
 }
 ```
