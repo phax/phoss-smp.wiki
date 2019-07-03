@@ -50,54 +50,69 @@ Alternatively the absolute path of the SMP configuration file can be specified b
 
 The following list describes all the possible configuration items:
 
-  * **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
-  * **`smp.keystore.type`** (since 5.0.4): The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
-  * **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
+* **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
+* **`smp.keystore.type`** (since 5.0.4): The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
+* **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
     <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
-  * **`smp.keystore.password`**: The password used to access the key store.
-  * **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
-  * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
-  * **`smp.truststore.path`** (since 5.0.0): The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
-  * **`smp.truststore.password`** (since 5.0.0): The password used to access the truststore. This property is optional.
-  * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
+* **`smp.keystore.password`**: The password used to access the key store.
+* **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
+* **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
+* **`smp.truststore.path`** (since 5.0.0): The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
+* **`smp.truststore.password`** (since 5.0.0): The password used to access the truststore. This property is optional.
+* **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
     This is a flag which may either have the value `true` or `false`.
     This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
-  * **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
-  * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
+* **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
+* **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter PEPPOL rules for identifiers are applied
     * `bdxr`   - the BDXR SMP identifier rules are applied
-  * **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
+* **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the PEPPOL SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
-  * **`smp.rest.log.exceptions`** (since 5.1.0): this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.  
-  * **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
-  * **`sml.smpid`**: The SMP ID to use when using the SML interface.
+* **`smp.rest.log.exceptions`** (since 5.1.0): this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.  
+* **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
+* **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
-  * **`sml.smp.ip`** (since 5.0.3): this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
+* **`sml.smp.ip`** (since 5.0.3): this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
     <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
-  * **`sml.smp.hostname`** (since 5.0.3): this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
+* **`sml.smp.hostname`** (since 5.0.3): this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
     <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
-  * **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
+* **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
-  * **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
+* **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
+
+## GUI managable
 
 Since version v5.0.2 the following properties can be managed on the GUI and therefore the effective values used, may differ from the ones specified in the configuration file:
 
-  * **`sml.active`**: This field indicates, whether connection to the SML is active or not.
+* **`sml.active`**: This field indicates, whether connection to the SML is active or not.
     This is a flag which may either have the value `true` or `false`.
     For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant adds, updates or deletes of participants is communicated to the SML which will create the respective DNS entries.
-  * **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
-  * **`sml.url`** (up to and including 5.0.6): The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
+* **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
+* **`sml.url`** (up to and including 5.0.6): The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
     <br>**Note:** from v5.0.7 the way how to select SML configurations changed and this flag is obsoleted
-  * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
-  * **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the PEPPOL Directory Business Card Features
-  * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu`.
+* **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
+* **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the PEPPOL Directory Business Card Features
+* **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu`.
     <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
-  * **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the PEPPOL Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+* **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the PEPPOL Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+
+## HTTP proxy settings
+
+The following settings are only needed, when running the SMP behind a proxy server. They are available since version v5.0.7:
+
+* **`http.proxyHost`**: Proxy host name or IP address for HTTP connections
+* **`http.proxyPort`**: Port number of the proxy host to use for HTTP connections
+* **`https.proxyHost`**: Proxy host name or IP address for HTTPS connections
+* **`https.proxyPort`**: Port number of the proxy host to use for HTTPS connections
+* **`proxy.username`**: Optional user name for the proxy server.
+* **`proxy.password`**: Optional password for the user on the proxy server
+
+**Note**: make sure to set both `http.` and `https.` properties - this is related to the target server to connect and not the hosting of the SMP.
 
 ## SQL backend specific
 
