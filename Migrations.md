@@ -1,3 +1,24 @@
+# Upgrade from 5.1.x to 5.2.x
+
+## SQL backend
+
+An update of the database structure is necessary. Please see the DDL instructions in https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/update-5.2.0-mysql.sql
+
+```
+ALTER TABLE `smp_service_metadata_redirection` ADD COLUMN `certificate` LONGTEXT;
+ALTER TABLE `smp_service_metadata_redirection` MODIFY `certificateUID` VARCHAR(256) NULL;
+```
+
+Basically a new column is added, and another column is made nullable
+
+## XML backend
+
+Nothing to do
+
+# Upgrade from v5.0.x to v5.1.x
+
+Nothing to do
+
 # Upgrade from v5.0.3 to v5.0.4
 
 It must be ensured that the new truststore (truststore/complete-truststore.jks) containing OpenPEPPOL v2 and v3 certificates is used.

@@ -2,7 +2,7 @@
 
 * [[Home]]
 * [[News and noteworthy]]
-  * [[Upgrade Guide V5]]
+  * [[Migrations]]
 * [[Features]]
   * [[REST API]]
   * [[Status API]]

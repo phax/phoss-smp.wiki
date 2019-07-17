@@ -1,6 +1,7 @@
 # Releases
 
 v5.2.0 - work in progress
+* Check the **[[Migrations]]** page for manual update actions
 * The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
     * The internal submodule names were adopted:
         * `peppol-smp-server-library` &rarr; `phoss-smp-backend`  
@@ -20,12 +21,12 @@ v5.2.0 - work in progress
 * Added new backend MongoDB (see [issue #105](https://github.com/phax/phoss-smp/issues/105))
 * Page "Endpoints" wont show up if no transport profiles are present
 * Fixed a missing call to persistence if only a process of an endpoint was deleted (only for XML backend)
-* For the **SQL** backend an update of the database structure is necessary. Please see the DDL instructions in https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/update-5.2.0-mysql.sql
 * Technical details of errors are shown in more details on the UI for better tracking
 * The service group import no longer creates (invisible) Business Cards if the respective service group cannot be created
 * The confusing default values in page "SML registration" were moved to the field help texts and other improvements (see [issue #104](https://github.com/phax/phoss-smp/issues/104))
 * An error in "Check DNS state" of service groups was fixed, that lead to erroneous resolutions to "127.0.0.1"
 * Added a summary of the HTTP proxy configuration to the status API
+* The form at `/secure` now uses a hostname independent action URL for better work behind a reverse proxy
 
 v5.1.2 - 2019-05-28
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
@@ -139,7 +140,7 @@ v5.0.0 Release Candidate 2 - 2016-11-07
 * A simple [Vagrant](https://www.vagrantup.com/) setup for SMP was provided by [@jerouris](https://github.com/jerouris) and can be found at https://github.com/phax/phoss-smp/tree/peppol-smp-server-parent-pom-5.0.0-rc2/vagrant
 
 v5.0.0 Release Candidate 1 - 2016-10-13
-* A special [[Upgrade Guide V5]] was created
+* A special [[Migrations]] guide was created
 * PEPPOL Directory automatic update was added (see [issue #25](https://github.com/phax/phoss-smp/issues/25))
 * When running in BDXR mode, the Signature and Digest algorithm was fixed to SHA256
 * The SQL implementation for the business cards is in place (see [issue #28](https://github.com/phax/phoss-smp/issues/28))
