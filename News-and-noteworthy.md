@@ -27,6 +27,7 @@ v5.2.0 - work in progress
 * An error in "Check DNS state" of service groups was fixed, that lead to erroneous resolutions to "127.0.0.1"
 * Added a summary of the HTTP proxy configuration to the status API
 * The form at `/secure` now uses a hostname independent action URL for better work behind a reverse proxy
+* Fixed invalid triggers to the Directory if "Directory auto update" was enabled independent of the "Directory enabled" state. 
 
 v5.1.2 - 2019-05-28
 * A new configuration option `webapp.public.login.enabled` in `webapp.properties` can be used to turn off the login possibility from /public URLs (see [issue #102](https://github.com/phax/phoss-smp/issues/102))
