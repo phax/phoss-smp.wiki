@@ -1,10 +1,14 @@
-# Upgrade from 5.1.x to 5.2.x
+# Upgrade from 5.0x or 5.1.x to 5.2.x
+
+The names of the WAR files changed: 
+* `peppol-smp-server-webapp-sql` &rarr; `phoss-smp-webapp-sql`  
+* `peppol-smp-server-webapp-xml` &rarr; `phoss-smp-webapp-xml`
 
 ## SQL backend
 
 An update of the database structure is necessary. Please see the DDL instructions in https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/update-5.2.0-mysql.sql
 
-```
+```sql
 ALTER TABLE `smp_service_metadata_redirection` ADD COLUMN `certificate` LONGTEXT;
 ALTER TABLE `smp_service_metadata_redirection` MODIFY `certificateUID` VARCHAR(256) NULL;
 ```
@@ -19,17 +23,9 @@ Nothing to do
 
 Nothing to do
 
-# Upgrade from v5.0.3 to v5.0.4
+# Upgrade from v5.0.x to v5.0.4 or newer
 
 It must be ensured that the new truststore (truststore/complete-truststore.jks) containing OpenPEPPOL v2 and v3 certificates is used.
-
-# Upgrade from v5.0.2 to v5.0.3
-
-Nothing to do
-
-# Upgrade from v5.0.1 to v5.0.2
-
-Nothing to do
 
 # Upgrade from v5.0.0 to v5.0.1
 
