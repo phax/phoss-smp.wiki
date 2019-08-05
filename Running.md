@@ -1,5 +1,14 @@
 # General requirements
-According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally the use of https for the GET requests (defined by the SMP specification) is not allowed.
+
+## PEPPOL SMP specification
+
+According to the PEPPOL specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally https **MUST NOT** be used for the GET requests defined by the SMP specification (because the responses are electronically signed anyway).
+
+## OASIS SMP specification
+
+The OASIS SMP specification in combination with the OASIS BDXL specification allows for the usage of an SMP under arbitrary URLs.
+
+## Application Server specifics
 
 Please see the special requirements for different application servers before deploying:
   * [[Apache Tomcat]]

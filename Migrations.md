@@ -9,7 +9,7 @@ The names of the WAR files changed:
 An update of the database structure is necessary. Please see the DDL instructions in https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/update-5.2.0-mysql.sql
 
 ```sql
-ALTER TABLE `smp_service_metadata_redirection` ADD COLUMN `certificate` LONGTEXT;
+ALTER TABLE `smp_service_metadata_redirection` ADD COLUMN `certificate` LONGTEXT NULL;
 ALTER TABLE `smp_service_metadata_redirection` MODIFY `certificateUID` VARCHAR(256) NULL;
 ```
 

@@ -144,7 +144,9 @@ When the **MongoDB** backend is used (since v5.2.0), the following properties ar
 
 ## Internal error configuration
 
-Since version 5 you can configure internal error handling so that the SMP server tries to send an email in case an internal error occurs. Therefore the following configuration properties are available:
+Since version 5 you can configure internal error handling so that the SMP server tries to send an email in case an internal error occurs.
+This works independent of the used backend and can be used with any of them equally.
+Therefore the following configuration properties are available:
 
   * **`smp.errorhandler.sender.email`**: the sender email address of the internal error email (e.g. `smp@example.org`)
   * **`smp.errorhandler.sender.name`**: the sender display name of the internal error email. Defaults to `SMP Internal Error Sender`.
@@ -156,12 +158,14 @@ Since version 5 you can configure internal error handling so that the SMP server
   * **`smp.smtp.password`**: optional SMTP password
   * **`smp.smtp.ssl`**: use SMTP SSL connection? Defaults to `false`
   * **`smp.smtp.starttls`**: use SMTP STARTTLS connection? Defaults to `false`
-  * **`smp.smtp.connectiontimeoutms`**: SMTP server connection timeout in milliseconds. Defaults to 10000 (10 seconds).
-  * **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to 10000 (10 seconds).
+  * **`smp.smtp.connectiontimeoutms`**: SMTP server connection timeout in milliseconds. Defaults to `10000` (10 seconds).
+  * **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to `10000` (10 seconds).
   * **`smp.smtp.debug`**: Emit debug SMTP server output? Defaults to `false`
 
 # Example files - XML backend
+
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
+
 ```ini
 # The backend to be used
 smp.backend = xml
@@ -205,6 +209,7 @@ sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantident
 # Example files - SQL backend
 
 Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
+
 ```ini
 # The backend to be used
 smp.backend = sql
@@ -273,7 +278,7 @@ The PEPPOL Directory (PD)/TOOP Directory client, that can optionally be used ins
   3. The filename `private-pd-client.properties` in the root of the classpath
   4. The filename `pd-client.properties` in the root of the classpath
 
-The following list describes the relevant configuration items:
+The following list describes the most relevant configuration items:
 
   * **`keystore.type`**: The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
     <br>**Note:** This value corresponds to the value of **`smp.keystore.type`** in `smp-server.properties`
