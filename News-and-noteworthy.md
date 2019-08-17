@@ -2,6 +2,7 @@
 
 v5.2.1 - work in progress
 * Added default robots.txt that disallows every indexing
+* Added new configuration property `smp.rest.payload.on.error` (was also added to the status JSON)
 
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
