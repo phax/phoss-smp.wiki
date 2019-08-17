@@ -1,5 +1,8 @@
 # Releases
 
+v5.2.1 - work in progress
+* Added default robots.txt that disallows every indexing
+
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
 * The GitHub project was renamed from `peppol-smp-server` to `phoss-smp`
