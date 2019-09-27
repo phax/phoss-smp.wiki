@@ -41,7 +41,30 @@ It contains the following properties:
   * **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
   * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "PEPPOL Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
   * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
-  * **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the /public part, `false` to not show it. The default value is `true`.   
+  * **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the /public part, `false` to not show it. The default value is `true`.
+  * **`webapp.nicename.doctypes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
+  * **`webapp.nicename.processes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
+  
+## Custom nice names
+
+An XML file referenced by the property `webapp.nicename.doctypes.path` (for document types) must look like this to be usable:
+
+```xml
+<root type="doctypeid">
+  <item id="busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2::ApplicationResponse##urn:fdc:peppol.eu:poacc:trns:catalogue_response:3::2.1" name="PEPPOL Catalogue Response transaction 3.0" deprecated="false" />
+  <item id="busdox-docid-qns::any-other-id" name="This is the fancy document type" deprecated="true" />
+</root>
+```
+
+and the XML file reference by the property  and `webapp.nicename.processes.path` (for processes) looks basically the same:
+
+```xml
+<root type="processid">
+  <item id="cenbii-procid-ubl::urn:fdc:peppol.eu:2017:poacc:billing:01:1.0" name="PEPPOL BIS 5A" deprecated="false" />
+  <item id="cenbii-procid-ubl::any-other-id" name="This is a fancy process" deprecated="true" />
+</root>
+```
+
 
 # smp-server.properties
 
