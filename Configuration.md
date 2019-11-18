@@ -149,8 +149,9 @@ When the **SQL** backend is used, the following properties are also available:
     <br>**Note:** the URL depends on the JDBC driver used!
   * **`jdbc.user`**: The database user to be used when connecting to the database.
   * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
-  * **`target-database`**: The JPA target database type to be used. For MySQL this value should be MySQL
-    <br>**Note:** Please see the documentation of EclipseLink for other target database systems!
+  * **`target-database`**: The JPA target database type to be used. For MySQL this value should be `MySQL`
+    <br>**Note:** Please see the documentation of EclipseLink for other target database systems like PostgreSQL, Oracle, DB2 or SQLServer.
+    <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
   * **`jdbc.read-connections.max`**: The maximum number of JDBC connections to be used for reading. Usually 10 should be suitable for most use cases.
   * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
   * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
