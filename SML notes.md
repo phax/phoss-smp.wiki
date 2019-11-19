@@ -52,6 +52,7 @@ This list is extracted from the official documentation:
 
 The following errors may occur independent from the API - this list was collected from user messages and is not complete.
 
+* HTTP 400: for create actions: the identifier is already in use
 * HTTP 503: the used client certificate is expired
 * HTTP 503: the used client certificate is not the one stored in the SML
 
