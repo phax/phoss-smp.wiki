@@ -1,4 +1,4 @@
-![Logo](https://github.com/phax/phoss-smp/blob/master/docs/logo/logo-gradient-446-100.png)
+![Logo](https://github.com/phax/phoss-smp/blob/master/docs/logo/phoss-smp-272-100.png)
 
 Welcome to the `phoss SMP` wiki!
 
