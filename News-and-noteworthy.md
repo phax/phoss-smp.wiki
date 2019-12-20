@@ -5,7 +5,8 @@ v5.2.1 - work in progress
 * Added new configuration property `smp.rest.payload.on.error` (was also added to the status JSON)
 * The display names of document types and processes can now be customized (see [issue #112](https://github.com/phax/phoss-smp/issues/112))
 * Fixed NPE when creating a half-filled BusinessCard with MongoDB backend
-* Using my fancy new logo :)
+* Using my fancy new logo - thx to Maria Petritsopoulou - http://stirringpixels.com/
+* Fixed NPE when a Proxy server was configured for "http" and "https"
 
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
