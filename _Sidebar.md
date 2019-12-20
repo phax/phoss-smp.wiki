@@ -17,6 +17,7 @@
     * [[Peppol Directory Integration]]
     * [[AusDigital DCP]]
     * [[Difference between Peppol and OASIS BDXR]]  
+    * [[Peppol AS4]]
   * [[Security]]
   * [[Peppol initialization]]
   * [[Running]]
