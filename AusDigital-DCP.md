@@ -1,30 +1,30 @@
 ## This information is mostly like outdated...
 
-This page contains some considerations for using phoss SMP with the **AusDigital** *Digital Capability Publisher (DCP)* specification. This is very similar to the PEPPOL and OASIS BDXR SMP specification. The mandatory public REST API is identical to the OASIS BDXR SMP API, whereas the writable API is clearly based on the PEPPOL reference implementation.
+This page contains some considerations for using phoss SMP with the **AusDigital** *Digital Capability Publisher (DCP)* specification. This is very similar to the Peppol and OASIS BDXR SMP specification. The mandatory public REST API is identical to the OASIS BDXR SMP API, whereas the writable API is clearly based on the Peppol reference implementation.
 
-## Alignment AusDigital/OASIS/PEPPOL
+## Alignment AusDigital/OASIS/Peppol
 
-Here's how the AusDigital standards are linked with the PEPPOL/OASIS Standards:
+Here's how the AusDigital standards are linked with the Peppol/OASIS Standards:
 
   * Central registry
     * AusDigital: Digital Capability Locator (DCL)
     * OASIS: Business Document Metadata Service Location (BDX-Location)
-    * PEPPOL: Service Metadata Locator (SML)
+    * Peppol: Service Metadata Locator (SML)
     * Notes:
       * The management interface of DCL and SML is different
   * Decentralized registry
     * AusDigital: Digital Capability Publisher (DCP)
     * OASIS: Service Metadata Publisher 1.0 (SMP)
-    * PEPPOL: Service Metadata Publisher (SMP)
+    * Peppol: Service Metadata Publisher (SMP)
     * Notes:
       * Readable APIs are compatible between AusDigital and OASIS, writable APIs are undefined in OASIS.
-      * OASIS SMP data format differs from PEPPOL SMP data format.
+      * OASIS SMP data format differs from Peppol SMP data format.
   * Business Identifiers
     * AusDigital: Council policy on the use of business identifiers
-    * [PEPPOL Policy for the use of identifiers 3.0.0](https://joinup.ec.europa.eu/svn/peppol/TransportInfrastructure/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
+    * [Peppol Policy for the use of identifiers 3.0.0](https://joinup.ec.europa.eu/svn/peppol/TransportInfrastructure/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
   * Data Format
     * AusDigital: Council profile for OASIS UBL 2.1
-    * PEPPOL: Profile of OASIS UBL 2.1
+    * Peppol: Profile of OASIS UBL 2.1
     
 ## Specific configuration
 
