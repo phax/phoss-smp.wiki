@@ -7,6 +7,8 @@ v5.2.1 - work in progress
 * Fixed NPE when creating a half-filled BusinessCard with MongoDB backend
 * Using my fancy new logo - thx to Maria Petritsopoulou - http://stirringpixels.com/
 * Fixed NPE when a Proxy server was configured for "http" and "https"
+* The certificate information page now got a button to reload the Peppol Directory client configuration
+* Changed all texts from "PEPPOL" to "Peppol" where applicable
 
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
