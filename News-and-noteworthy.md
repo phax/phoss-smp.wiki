@@ -9,6 +9,7 @@ v5.2.1 - work in progress
 * Fixed NPE when a Proxy server was configured for "http" and "https"
 * The certificate information page now got a button to reload the Peppol Directory client configuration
 * Changed all texts from "PEPPOL" to "Peppol" where applicable
+* Fixed an internal overflow error for the certification validity period display text
 
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
