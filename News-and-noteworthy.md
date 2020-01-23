@@ -10,6 +10,7 @@ v5.2.1 - work in progress
 * The certificate information page now got a button to reload the Peppol Directory client configuration
 * Changed all texts from "PEPPOL" to "Peppol" where applicable
 * Fixed an internal overflow error for the certification validity period display text
+* Expired certificates in the trust store are now displayed on the "Tasks/problems" page (see [issue #120](https://github.com/phax/phoss-smp/issues/120))
 
 v5.2.0 - 2019-07-18
 * Check the **[[Migrations]]** page for manual update actions
