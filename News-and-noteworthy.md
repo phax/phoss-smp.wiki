@@ -8,7 +8,9 @@ v5.2.2 - work in progress
 * The Administration area has a new page "System truststore" to show the contents of the Java default truststore
 * The "Transport profiles" page was improved and does not necessarily scan all endpoints any more
 * The "Transport profiles" page can now also delete deprecated predefined protocols
-* The "Certificate Information" page now also shows the truststroe content of the Directory client (if any)
+* The "Certificate Information" page now also shows the trust store content of the Directory client (if any)
+* The "Tasks/problems" page now also checks the key configuration of the SMP certificate
+* The "Tasks/problems" page now also checks the key store and trust store configuration of the Directory client
 
 v5.2.1 - 2020-01-24
 * Added default `robots.txt` that disallows every indexing
