@@ -1,16 +1,18 @@
 # Releases
 
-v5.2.2 - work in progress
+v5.2.2 - 2020-02-17
 * Updated to peppol-commons 8.x
-* The Peppol PKI v2 certificates are officially expired and flagged as such 
+* The Peppol PKI v2 certificates are officially expired and flagged as such
+* The default truststore no longer contains the Peppol PKI v2 certificates 
 * The names of the SNAPSHOT Docker images changed (`phelger/smp:snapshot` -> `phelger/phoss-smp-xml:snapshot`, `phelger/smp:snapshot-mongodb` -> `phelger/phoss-smp-mongodb:snapshot`, `phelger/smp:snapshot-sql` -> `phelger/phoss-smp-sql:snapshot`)
-* Updated the underlying UI library
-* The Administration area has a new page "System truststore" to show the contents of the Java default truststore
+* Updated the versions of the underlying UI libraries
+* The Administration area has a new page "System truststore" to show the contents of the Java default truststore (cacerts)
 * The "Transport profiles" page was improved and does not necessarily scan all endpoints any more
 * The "Transport profiles" page can now also delete deprecated predefined protocols
 * The "Certificate Information" page now also shows the trust store content of the Directory client (if any)
 * The "Tasks/problems" page now also checks the key configuration of the SMP certificate
-* The "Tasks/problems" page now also checks the key store and trust store configuration of the Directory client
+* The "Tasks/problems" page now also checks the key store and trust store configuration of the Directory client (if any)
+* A new Administration page "http client" can be used to diagnose connectivity issues 
 
 v5.2.1 - 2020-01-24
 * Added default `robots.txt` that disallows every indexing
