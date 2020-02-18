@@ -1,5 +1,8 @@
 # Releases
 
+v5.2.3 - work in progress
+* Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
+
 v5.2.2 - 2020-02-17
 * Updated to peppol-commons 8.x
 * The Peppol PKI v2 certificates are officially expired and flagged as such
