@@ -1,6 +1,6 @@
 # Releases
 
-v5.2.3 - work in progress
+v5.2.3 - 2020-02-23
 * Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
 
 v5.2.2 - 2020-02-17
