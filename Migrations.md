@@ -13,7 +13,9 @@ ALTER TABLE `smp_service_metadata_redirection` ADD COLUMN `certificate` LONGTEXT
 ALTER TABLE `smp_service_metadata_redirection` MODIFY `certificateUID` VARCHAR(256) NULL;
 ```
 
-Basically a new column is added, and another column is made nullable
+Basically a new column is added, and another column is made nullable.
+
+The file https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/smp_20200220_v5.2.x.sql is an "all-inclusive" file to be used for new users of phoss-smp 5.2.x.
 
 ## XML backend
 
