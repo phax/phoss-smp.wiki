@@ -1,4 +1,4 @@
-![Logo](https://github.com/phax/peppol-smp-server/blob/master/docs/logo/phoss-smp-136-50.png)
+![Logo](https://github.com/phax/phoss-smp/blob/master/docs/logo/phoss-smp-136-50.png)
 
 * [[Home]]
 * [[News and noteworthy]]
