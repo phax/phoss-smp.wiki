@@ -2,7 +2,8 @@
 
 v5.2.4 - work in progress
 * The specific SQL backend was replaced with the default user management. An auotmatic migration is performed.
-* The ServiceGroup import error handling was improved 
+* The ServiceGroup import error handling was improved
+* Updated to ph-commons 9.4.0
 
 v5.2.3 - 2020-02-23
 * Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
