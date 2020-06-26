@@ -2,7 +2,7 @@ This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties
   * `smp-server.properties` for SMP functionality properties
-  * `pd-client.properties` for (PEPPOL|TOOP) Directory client configuration
+  * `pd-client.properties` for (Peppol|TOOP) Directory client configuration
   
 All files reside by default in the `src/main/resources` folder of the `peppol-smp-server-webapp` project.
 All .properties files use ISO-8859-1 as their default encoding.
@@ -39,7 +39,7 @@ It contains the following properties:
   * **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
   * **`webapp.startpage.participants.none`** (since 5.0.4): set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
   * **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
-  * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "PEPPOL Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
+  * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
   * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
   * **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the /public part, `false` to not show it. The default value is `true`.
   * **`webapp.nicename.doctypes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
@@ -51,7 +51,7 @@ An XML file referenced by the property `webapp.nicename.doctypes.path` (for docu
 
 ```xml
 <root type="doctypeid">
-  <item id="busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2::ApplicationResponse##urn:fdc:peppol.eu:poacc:trns:catalogue_response:3::2.1" name="PEPPOL Catalogue Response transaction 3.0" deprecated="false" />
+  <item id="busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2::ApplicationResponse##urn:fdc:peppol.eu:poacc:trns:catalogue_response:3::2.1" name="Peppol Catalogue Response transaction 3.0" deprecated="false" />
   <item id="busdox-docid-qns::any-other-id" name="This is the fancy document type" deprecated="true" />
 </root>
 ```
@@ -60,7 +60,7 @@ and the XML file reference by the property  and `webapp.nicename.processes.path`
 
 ```xml
 <root type="processid">
-  <item id="cenbii-procid-ubl::urn:fdc:peppol.eu:2017:poacc:billing:01:1.0" name="PEPPOL BIS 5A" deprecated="false" />
+  <item id="cenbii-procid-ubl::urn:fdc:peppol.eu:2017:poacc:billing:01:1.0" name="Peppol BIS 5A" deprecated="false" />
   <item id="cenbii-procid-ubl::any-other-id" name="This is a fancy process" deprecated="true" />
 </root>
 ```
@@ -86,13 +86,15 @@ The following list describes all the possible configuration items:
     This is a flag which may either have the value `true` or `false`.
     This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
 * **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
-* **`smp.publicurl.mode`** (since 5.2.4): determine how the ServiceGroup domain names in the REST calls to GET /{serviceGroup} should be rendered. The value `default` uses the value of the `smp.publicurl` as the domain name. The value `dynamic-participant` will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution).
+* **`smp.publicurl.mode`** (since 5.2.4): determine how the ServiceGroup domain names in the REST calls to GET /{serviceGroup} should be rendered. Possible values are:
+    * `default` - uses the value of the `smp.publicurl` as the domain name
+    * `dynamic-participant` - will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution)
 * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
-    * `peppol` - the special stricter PEPPOL rules for identifiers are applied
+    * `peppol` - the special stricter Peppol rules for identifiers are applied
     * `bdxr`   - the BDXR SMP identifier rules are applied
 * **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
-    * `peppol` - the returned XML data corresponds to the PEPPOL SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
+    * `peppol` - the returned XML data corresponds to the Peppol SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
 * **`smp.rest.log.exceptions`** (since 5.1.0): this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
 * **`smp.rest.payload.on.error`** (since 5.2.1): this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
@@ -121,10 +123,10 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
     <br>**Note:** from v5.0.7 the way how to select SML configurations changed and this flag is obsoleted
 * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
-* **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the PEPPOL Directory Business Card Features
-* **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the PEPPOL Directory server. Defaults to `https://directory.peppol.eu`.
+* **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the Peppol Directory Business Card Features
+* **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
     <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
-* **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the PEPPOL Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+* **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
 
 ## HTTP proxy settings
 
@@ -139,7 +141,7 @@ The following settings are only needed, when running the SMP behind a proxy serv
 
 **Note**: make sure to set both `http.` and `https.` properties - this is related to the target server to connect and not the hosting of the SMP.
 
-**Note**: If PEPPOL Directory is used, ensure that your `pd-client.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
+**Note**: If Peppol Directory is used, ensure that your `pd-client.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
 
 ## SQL backend specific
 
@@ -298,7 +300,7 @@ jdbc.read-connections.max = 10
 
 # pd-client.properties
 
-The PEPPOL Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (PEPPOL Directory Client properties). The resolution rules are:
+The Peppol Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (Peppol Directory Client properties). The resolution rules are:
   1. Check for the value of the system property `peppol.pd.client.properties.path`
   2. Check for the value of the system property `pd.client.properties.path`
   3. The filename `private-pd-client.properties` in the root of the classpath

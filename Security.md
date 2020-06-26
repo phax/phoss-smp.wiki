@@ -1,5 +1,7 @@
 ## Security considerations
 
+### Reverse Proxy Configuration
+
 As the SMP is publicly available on HTTP port 80 and does not require a client certificate 
 or anything the like it especially the modifying actions (HTTP `PUT`, `POST` and `DELETE`)
 must be handled with special care to avoid man in the middle attacks.
@@ -27,3 +29,25 @@ Currently the following predefined paths are available outside the minimum REST 
 * /error
 * /logout
 * /favicon.ico
+* /robots.txt
+
+### Application Configuration
+
+Additionally the following configuration items are deemded to be security relevant:
+
+In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#webappproperties):
+* `global.debug` - set to `false` for less logging
+* `global.debugjaxws` - set to `false` for less logging
+* `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
+* `webapp.public.login.enabled` - set this to `false` to disable the display of the "Login" button in the public part
+
+In [smp-server.properties](https://github.com/phax/phoss-smp/wiki/Configuration#smp-serverproperties):
+* `smp.keystore.*` - defines the SMP secret key store
+* `smp.truststore.*` - defines the SMP public trust store
+* `smp.rest.log.exceptions` - set to `false` for less logging
+* `smp.rest.payload.on.error` - set to `false` to not send payload back on error
+* `smp.status.enabled` - set to `false` to not allow access to SMP server status information 
+
+In [pd-client.properties](https://github.com/phax/phoss-smp/wiki/Configuration#pd-clientproperties)
+* `keystore.*` - defines the Directory client secret key store
+* `truststore.*` - defines the Directory client public trust store
