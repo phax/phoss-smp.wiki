@@ -86,6 +86,7 @@ The following list describes all the possible configuration items:
     This is a flag which may either have the value `true` or `false`.
     This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
 * **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
+* **`smp.publicurl.mode`** (since 5.2.4): determine how the ServiceGroup domain names in the REST calls to GET /{serviceGroup} should be rendered. The value `default` uses the value of the `smp.publicurl` as the domain name. The value `dynamic-participant` will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution).
 * **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter PEPPOL rules for identifiers are applied

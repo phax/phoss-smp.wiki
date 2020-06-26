@@ -1,9 +1,14 @@
 # Releases
 
+Upcoming versions
+* The specific SQL backend was replaced with the default user management. An automatic migration is performed.
+
 v5.2.4 - work in progress
-* The specific SQL backend was replaced with the default user management. An auotmatic migration is performed.
 * The ServiceGroup import error handling was improved
 * Updated to ph-commons 9.4.0
+* Split the menu item "Endpoints" into "Endpoint List" and "Endpoint Tree", so that huge data volumes are handled more easily (see [issue #97](https://github.com/phax/phoss-smp/issues/97))
+* Speeding up the Service Group page, by not counting the document types, processes and endpoints if more than 1000 service groups are available (see [issue #97](https://github.com/phax/phoss-smp/issues/97))
+* Made the domain name creation for the "GET /{serviceGroups}" call customizable (see [issue #131](https://github.com/phax/phoss-smp/issues/131))
 
 v5.2.3 - 2020-02-23
 * Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
