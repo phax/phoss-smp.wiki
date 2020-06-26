@@ -45,10 +45,10 @@ It contains the following properties:
 * **`webapp.nicename.doctypes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
 * **`webapp.nicename.processes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
 * **`webapp.imprint.enabled`** (since 5.2.4): `true` to enable the printing of a custom imprint in the footer of every page 
-* **`webapp.imprint.text`** (since 5.2.4): the text to used for the imprint. This setting is mandatory if an imprint should be shown. This is only evaluated if ``webapp.imprint.enabled` is set to `true`.
+* **`webapp.imprint.text`** (since 5.2.4): the text to used for the imprint. This setting is mandatory if an imprint should be shown. This is only evaluated if `webapp.imprint.enabled` is set to `true`.
 * **`webapp.imprint.href`** (since 5.2.4): an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
 * **`webapp.imprint.target`** (since 5.2.4): the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
-* **`webapp.imprint.cssclasses`** (since 5.2.4): a whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
+* **`webapp.imprint.cssclasses`** (since 5.2.4): an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
 
 ## Custom nice names
 
