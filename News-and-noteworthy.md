@@ -12,6 +12,7 @@ v5.2.4 - work in progress
 * The XML format for known document types was extended to allow the specification of process identifiers allowed to be used with a specific document type identifier
 * The bulk certificate change can now also be performed if the old certificate is not parsable
 * A custom imprint can be configured on the user interface (see [issue #132](https://github.com/phax/phoss-smp/issues/132))
+* It is ensured that all transport profiles, that are referenced in existing endpoints are existing (see [issue #128](https://github.com/phax/phoss-smp/issues/128))
 
 v5.2.3 - 2020-02-23
 * Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
