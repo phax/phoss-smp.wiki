@@ -61,6 +61,9 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
       <br>*Expected body*: none.
       <br>*Description*: Delete all participant information for the specified document type
+    * `DELETE /{ServiceGroupId}/services` (since v5.2.4)
+      <br>*Expected body*: none.
+      <br>*Description*: Delete all Endpoints and Redirects of the participant
   * `BusinessCardInterface`
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
