@@ -1,4 +1,6 @@
-# Upgrade from 5.0x or 5.1.x to 5.2.x
+Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
+
+# Upgrade from 5.0 or 5.1 to 5.2
 
 The names of the WAR files changed: 
 * `peppol-smp-server-webapp-sql` &rarr; `phoss-smp-webapp-sql`  
@@ -21,19 +23,19 @@ The file https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/dat
 
 Nothing to do
 
-# Upgrade from v5.0.x to v5.1.x
+# Upgrade from v5.0 to v5.1
 
 Nothing to do
 
 # Upgrade from v5.0.x to v5.0.4 or newer
 
-It must be ensured that the new truststore (truststore/complete-truststore.jks) containing OpenPEPPOL v2 and v3 certificates is used.
+It must be ensured that the new truststore (`truststore/complete-truststore.jks`) containing OpenPEPPOL v2 and v3 certificates is used.
 
 # Upgrade from v5.0.0 to v5.0.1
 
 The name of the WAR file changed. `peppol-smp-server-webapp-X.Y.Z` was changed to either `peppol-smp-server-webapp-xml-X.Y.Z.war` or `peppol-smp-server-webapp-sql-X.Y.Z.war` (depending on the backend you want to use). This was because of some weird application server logic in combination with EcliseLink JAR.
 
-# Upgrade from v4.x to v5.x
+# Upgrade from v4.x to v5.0
 
 To upgrade from version 4.x of the SMP to version 5.x of the SMP, please consider the following aspects:
 
