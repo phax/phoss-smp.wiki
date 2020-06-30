@@ -3,7 +3,7 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
-v5.2.4 - work in progress
+v5.2.4 - 2020-06-30
 * The ServiceGroup import error handling was improved
 * Updated to ph-commons 9.4.0
 * Split the menu item "Endpoints" into "Endpoint List" and "Endpoint Tree", so that huge data volumes are handled more easily (see [issue #97](https://github.com/phax/phoss-smp/issues/97))
@@ -14,7 +14,7 @@ v5.2.4 - work in progress
 * A custom imprint can be configured on the user interface (see [issue #132](https://github.com/phax/phoss-smp/issues/132))
 * It is ensured that all transport profiles, that are referenced in existing endpoints are existing (see [issue #128](https://github.com/phax/phoss-smp/issues/128))
 * Added new writable REST API to remove all Endpoints and Redirects from a service group (see [issue #134](https://github.com/phax/phoss-smp/issues/134))
-* Added new configuration property `webapp.statistics.persist` to disable the writing of usage statistics
+* Added new configuration property `webapp.statistics.persist` to disable the writing of usage statistics files
 
 v5.2.3 - 2020-02-23
 * Fixed an error that document types with an encoded slash could not be queried (see [issue #125](https://github.com/phax/phoss-smp/issues/125))
