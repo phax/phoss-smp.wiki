@@ -2,7 +2,7 @@
 
 Welcome to the `phoss SMP` wiki!
 
-**Latest release: 5.2.4 (2020-06-30)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.2.5 (2020-07-12)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Docker releases: https://hub.docker.com/r/phelger/smp/tags/
 

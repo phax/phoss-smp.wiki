@@ -3,6 +3,9 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
+v5.2.5 - 2020-07-12
+* Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction.
+
 v5.2.4 - 2020-06-30
 * The ServiceGroup import error handling was improved
 * Updated to ph-commons 9.4.0
