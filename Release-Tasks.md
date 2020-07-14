@@ -1,4 +1,4 @@
-This is an internal page mainly as a reminder to myself, what to do
+This is an **internal page** mainly as a reminder to myself, what to do
 
 ## Before the release
 * Update Wiki Page [News and Noteworthy]
@@ -9,11 +9,11 @@ This is an internal page mainly as a reminder to myself, what to do
 ## Main release
 
 * Build
-```
+```shell
 mvn release:prepare
 mvn release:perform
 ```
-* Goto oss.sonatype.org and publish the release binaries
+* Goto `oss.sonatype.org` and publish the release binaries
 * Update the GitHub release page with the binaries (required for Docker)
 * Build and publish Docker image
 

@@ -1,21 +1,27 @@
 ![Logo](https://github.com/phax/phoss-smp/blob/master/docs/logo/phoss-smp-272-100.png)
 
-Welcome to the `phoss SMP` wiki!
+Welcome to the "phoss SMP" wiki!
 
 **Latest release: 5.2.5 (2020-07-12)** - See [[Migrations]] to read on specific upgrade requirements.
 
-Docker releases: https://hub.docker.com/r/phelger/smp/tags/
+Docker releases:
+* https://hub.docker.com/r/phelger/phoss-smp-xml/tags (same as https://hub.docker.com/r/phelger/smp/tags)
+* https://hub.docker.com/r/phelger/phoss-smp-sql/tags
+* https://hub.docker.com/r/phelger/phoss-smp-mongodb/tags
 
-This is an SMP (Service Metadata Publisher) server to be used in the PEPPOL transport infrastructure or as part of e-SENS.
-An SMP is part of the PEPPOL registry infrastructure and can handle the registry for multiple Access Points (APs).
-It is queried upon document exchange for the correct endpoint URL to deliver the document to.
+This is an SMP (Service Metadata Publisher) server to be used in the Peppol eDelivery network and in CEF eDelivery based networks.
+An SMP is a decentralized registry and can handle the registration for multiple Access Points (APs).
+It is queried upon document exchange for the correct endpoint URL to deliver the document to as well as for the certificate to encrypt the message for the receiver.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
-Please see the official [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for all the details.
-Additionally this SMP implementation supports the [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/) specification - the differentiation happens in the [[Configuration]] file.
+phoss SMP supports the following specifications_
+* [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
+* [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
+
+The differentiation happens in the [[Configuration]] file.
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
-If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com) or Twitter ([@philiphelger](https://twitter.com/philiphelger)).
+If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com).
 
 # Kudos
 
@@ -59,11 +65,11 @@ Modify certain settings at runtime:
 ![SMP settings](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-settings.png)
 
 
-Manage PEPPOL Directory Business Cards: 
-![PEPPOL Directory Business Card list](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-list.png)
+Manage Peppol Directory Business Cards: 
+![Peppol Directory Business Card list](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-list.png)
 
 
-Edit PEPPOL Directory Business Cards online: 
+Edit Peppol Directory Business Cards online: 
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-edit.png)
 
 # Usage

@@ -13,4 +13,4 @@ Just open the menu item "Endpoints".
 Since you cannot edit the transport profile of an existing endpoint, you need to create a new one.
 To avoid copying all data fields I suggest to "copy" an existing AS2 endpoint (by clicking the icon with the 2 small windows on top of each other).
 Select the new transport profile with the ID `peppol-transport-as4-v2_0` and adopt the endpoint URL (except your AS2 and AS4 messages are received on the same endpoint).
-Press Save.
+Press "Save".
