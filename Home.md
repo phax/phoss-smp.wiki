@@ -4,10 +4,7 @@ Welcome to the "phoss SMP" wiki!
 
 **Latest release: 5.2.5 (2020-07-12)** - See [[Migrations]] to read on specific upgrade requirements.
 
-Docker releases:
-* https://hub.docker.com/r/phelger/phoss-smp-xml/tags (same as https://hub.docker.com/r/phelger/smp/tags)
-* https://hub.docker.com/r/phelger/phoss-smp-sql/tags
-* https://hub.docker.com/r/phelger/phoss-smp-mongodb/tags
+Goto the [[Download]] page to see how and where to grab the latest version.
 
 This is an SMP (Service Metadata Publisher) server to be used in the Peppol eDelivery network and in CEF eDelivery based networks.
 An SMP is a decentralized registry and can handle the registration for multiple Access Points (APs).
