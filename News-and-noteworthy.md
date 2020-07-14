@@ -3,6 +3,9 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
+v5.2.6 - work in progress
+* The initialization of the UTC timezone upon startup is now more consistent
+
 v5.2.5 - 2020-07-12
 * Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction (see [issue #137](https://github.com/phax/phoss-smp/issues/137))
 
