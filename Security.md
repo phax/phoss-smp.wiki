@@ -40,6 +40,7 @@ In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#weba
 * `global.debugjaxws` - set to `false` for less logging
 * `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
 * `webapp.public.login.enabled` - set this to `false` to disable the display of the "Login" button in the public part
+* `http.method.options.disabled` - set this to `false` to disable the support for the HTTP OPTIONS verb
 
 In [smp-server.properties](https://github.com/phax/phoss-smp/wiki/Configuration#smp-serverproperties):
 * `smp.keystore.*` - defines the SMP secret key store

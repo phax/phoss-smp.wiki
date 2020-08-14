@@ -50,6 +50,7 @@ It contains the following properties:
 * **`webapp.imprint.href`** (since 5.2.4): an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
 * **`webapp.imprint.target`** (since 5.2.4): the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
 * **`webapp.imprint.cssclasses`** (since 5.2.4): an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
+* **`http.method.options.disabled`** (since 5.2.6): enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
 
 ## Custom nice names
 
@@ -119,7 +120,7 @@ The following list describes all the possible configuration items:
 * **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
 * **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
+    <br>**Note:** is only required if the entry `sml.active` is set to `true`. 
 
 ## GUI managable
 
