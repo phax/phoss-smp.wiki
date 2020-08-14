@@ -9,6 +9,7 @@ v5.2.6 - work in progress
 * Improved logging on actions on Business Cards
 * Fixed a rare scenario where it would have been possible to create invalid XML in querying
 * Fixed an Exception with the MongoDB backend, if a process had no endpoints
+* Added possibility to disable support for the HTTP OPTIONS verb (see [issue #142](https://github.com/phax/phoss-smp/issues/142))
 
 v5.2.5 - 2020-07-12
 * Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction (see [issue #137](https://github.com/phax/phoss-smp/issues/137))
