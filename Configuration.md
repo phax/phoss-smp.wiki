@@ -43,6 +43,7 @@ It contains the following properties:
 * **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
 * **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
 * **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the /public part, `false` to not show it. The default value is `true`.
+* **`webapp.public.showauthor`** (since 5.2.6): `true` to show authorship on the public page, `false` to hide it. Default is `true`. The authorship is always shown in the administration part.
 * **`webapp.nicename.doctypes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
 * **`webapp.nicename.processes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
 * **`webapp.imprint.enabled`** (since 5.2.4): `true` to enable the printing of a custom imprint in the footer of every page 

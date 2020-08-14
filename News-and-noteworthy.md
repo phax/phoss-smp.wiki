@@ -11,6 +11,7 @@ v5.2.6 - work in progress
 * Fixed an Exception with the MongoDB backend, if a process had no endpoints
 * Added possibility to disable support for the HTTP OPTIONS verb (see [issue #142](https://github.com/phax/phoss-smp/issues/142))
 * Added support for the Content Security Policy (CSP) response headers (see [issue #141](https://github.com/phax/phoss-smp/issues/141))
+* Added possibility to remove the authorship text from the public page (see [issue #140](https://github.com/phax/phoss-smp/issues/140))
 
 v5.2.5 - 2020-07-12
 * Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction (see [issue #137](https://github.com/phax/phoss-smp/issues/137))
