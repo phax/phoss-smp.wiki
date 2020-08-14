@@ -20,20 +20,21 @@ path prefix (e.g. `/secure`) which can than easily be used to forward all HTTP r
 on `/secure/*` to HTTPS automatically.
 
 Currently the following predefined paths are available outside the minimum REST API:
-* /stream
-* /public
-* /secure
 * /ajax
-* /resbundle
-* /smp-status
 * /error
-* /logout
 * /favicon.ico
+* /logout
+* /public
+* /resbundle
 * /robots.txt
+* /secure
+* /smp-cspreporting (since 5.2.6)
+* /smp-status
+* /stream
 
 ### Application Configuration
 
-Additionally the following configuration items are deemded to be security relevant:
+Additionally the following configuration items are deemed to be security relevant:
 
 In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#webappproperties):
 * `global.debug` - set to `false` for less logging
@@ -41,6 +42,8 @@ In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#weba
 * `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
 * `webapp.public.login.enabled` - set this to `false` to disable the display of the "Login" button in the public part
 * `http.method.options.disabled` - set this to `false` to disable the support for the HTTP OPTIONS verb
+* `csp.enabled` - set this to `true` to enable the Content Security Policy
+* `csp.enabled.reporting` - set this to `false` to avoid that the server gets eventually swamped with CSP reports
 
 In [smp-server.properties](https://github.com/phax/phoss-smp/wiki/Configuration#smp-serverproperties):
 * `smp.keystore.*` - defines the SMP secret key store

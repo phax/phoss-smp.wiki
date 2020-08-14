@@ -51,6 +51,10 @@ It contains the following properties:
 * **`webapp.imprint.target`** (since 5.2.4): the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
 * **`webapp.imprint.cssclasses`** (since 5.2.4): an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
 * **`http.method.options.disabled`** (since 5.2.6): enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
+* **`csp.enabled`** (since 5.2.6): enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.
+* **`csp.reporting.only`** (since 5.2.6): enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
+* **`csp.reporting.enabled`** (since 5.2.6): enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
+
 
 ## Custom nice names
 
