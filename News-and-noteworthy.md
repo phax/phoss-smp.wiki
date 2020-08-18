@@ -9,10 +9,12 @@ v5.2.6 - work in progress
 * Improved logging on actions on Business Cards
 * Fixed a rare scenario where it would have been possible to create invalid XML in querying
 * Fixed an Exception with the MongoDB backend, if a process had no endpoints
+* Made separate pages for "Import" and "Export" of Service Groups
 * Added possibility to disable support for the HTTP OPTIONS verb (see [issue #142](https://github.com/phax/phoss-smp/issues/142))
 * Added support for the Content Security Policy (CSP) response headers (see [issue #141](https://github.com/phax/phoss-smp/issues/141))
 * Added possibility to remove the authorship text from the public page (see [issue #140](https://github.com/phax/phoss-smp/issues/140))
 * The server name on the start page now uses the same algorithm for calculation as the "list servicegroup" API
+* The bulk change certificate page now has an improved certificate matching algorithm (see [issue #143](https://github.com/phax/phoss-smp/issues/143))
 
 v5.2.5 - 2020-07-12
 * Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction (see [issue #137](https://github.com/phax/phoss-smp/issues/137))
