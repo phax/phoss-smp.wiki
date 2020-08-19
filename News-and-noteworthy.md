@@ -15,6 +15,7 @@ v5.2.6 - work in progress
 * Added possibility to remove the authorship text from the public page (see [issue #140](https://github.com/phax/phoss-smp/issues/140))
 * The server name on the start page now uses the same algorithm for calculation as the "list servicegroup" API
 * The bulk change certificate page now has an improved certificate matching algorithm (see [issue #143](https://github.com/phax/phoss-smp/issues/143))
+* The bulk change operations (endpoint and certificate) are now running asynchronously in the background
 
 v5.2.5 - 2020-07-12
 * Fixed a regression that prohibited the creation of ServiceGroups in the SMLs, due to a bogus SoapAction (see [issue #137](https://github.com/phax/phoss-smp/issues/137))
