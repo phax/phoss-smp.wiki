@@ -3,7 +3,7 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
-v5.2.6 - work in progress
+v5.2.6 - 2020-08-20
 * The initialization of the UTC timezone upon startup is now more consistent
 * Fixed an error that prevented the automatic deletion of Business Card when a Service Group was deleted (see [issue #139](https://github.com/phax/phoss-smp/issues/139))
 * Improved logging on actions on Business Cards
