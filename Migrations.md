@@ -1,5 +1,22 @@
 Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
 
+# Upgrade from 5.2 to 5.3
+
+## SQL backend
+
+* The SQL backend was changed from EclipseLink to native JDBC.
+* Additionally FlyWay was introduced for SQL version management.
+* Additionally PostgreSQL was added as a new supported database system
+* If everything works as expected, no manual change is foreseen :)
+
+## XML backend
+
+Nothing to do
+
+## MongoDB backend
+
+Nothing to do
+
 # Upgrade from 5.0 or 5.1 to 5.2
 
 The names of the WAR files changed: 
@@ -17,7 +34,10 @@ ALTER TABLE `smp_service_metadata_redirection` MODIFY `certificateUID` VARCHAR(2
 
 Basically a new column is added, and another column is made nullable.
 
-The file https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/smp_20200220_v5.2.x.sql is an "all-inclusive" file to be used for new users of phoss-smp 5.2.x.
+The file https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/smp_mysql_20200220_v5.2.x.sql is an "all-inclusive" file to be used for new users of phoss-smp 5.2.x for MySQL.
+
+The file https://github.com/phax/phoss-smp/blob/master/phoss-smp-backend-sql/database_backups/smp_postgresql_20200820_5.2.x.sql is an "all-inclusive" file to be used for new users of phoss-smp 5.2.x for PostgreSQL.
+
 
 ## XML backend
 

@@ -3,6 +3,12 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
+v5.3.0 Release Candidate 1 - 2020-08-20
+* Updated the list of known identifiers to Peppol Code list 7.2
+* The SQL backend was changed to use JPA to JDBC
+* The SQL backend now supports FlyWay for easy DB migrations
+* For the SQL backend the special table "smp_user" is migrated to internal users and the ownership is updated.
+
 v5.2.6 - 2020-08-20
 * The initialization of the UTC timezone upon startup is now more consistent
 * Fixed an error that prevented the automatic deletion of Business Card when a Service Group was deleted (see [issue #139](https://github.com/phax/phoss-smp/issues/139))
