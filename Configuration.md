@@ -114,6 +114,7 @@ The following list describes all the possible configuration items:
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
 * **`smp.rest.log.exceptions`** (since 5.1.0): this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
 * **`smp.rest.payload.on.error`** (since 5.2.1): this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
+* **`smp.rest.remote.queryapi.disabled`** (since 5.3.0-RC2): this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
 * **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.

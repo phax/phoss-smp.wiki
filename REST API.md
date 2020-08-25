@@ -4,18 +4,18 @@ The service is implemented as a REST interface using the [Jersey framework](http
 See the [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
 The implementation contains a few main REST classes, one for each path for which one can make queries:
-  * `/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.ServiceGroupInterface` class.
+  * `/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceGroup*` classes.
   * `/{ServiceGroupId}/services/{DocumentTypeId}`
-    is implemented in the `com.helger.peppol.smpserver.rest.ServiceMetadataInterface` class. The signature is added directly inside the respective methods.
-  * `/list/{UserId}` is implemented in the `com.helger.peppol.smpserver.rest.ListInterface` class.
+    is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
+  * `/list/{UserId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorListGet` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is available in PEPPOL SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.CompleteServiceGroupInterface` class.
+  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorCompleteServiceGroupGet` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is available in PEPPOL SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.peppol.smpserver.rest.BusinessCardInterface` class.
+  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorBusinessCard*` classes.
   <br>**Note**: this interface extends the official SMP specification.
   <br>**Note**: this interface is required for interoperability with the PEPPOL Directory.
 
@@ -24,9 +24,7 @@ list of registered service groups for a given user.
 The `complete` interface is also not part of the specification and is used for getting 
 the service group as well as all the service metadata for that group in a single call.
 Further the `PUT` and `DELETE` operations have also been implemented for 
-`ServiceGroupInterface` and `ServiceMetadataInterface`.
-These four interfaces make use of the managers contained in class `com.helger.peppol.smpserver.domain.SMPMetaManager`
-to access the SMP data.
+`APIExecutorServiceGroup*` and `APIExecutorServiceMetadata*`.
 
 ## Modifying REST API
 
@@ -46,14 +44,14 @@ As the SMP itself running without transport security these modifying methods req
 ```
 Please see section on security considerations how to handle BasicAuth proper and secure.
 
-  * `ServiceGroupInterface`
+* `ServiceGroupInterface`
     * `PUT /{ServiceGroupId}`
       <br>*Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
       <br>*Description*: create a new service group.
     * `DELETE /{ServiceGroupId}`
       <br>*Expected body*: none
       <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
-  * `ServiceMetadataInterface`
+* `ServiceMetadataInterface`
     * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
       <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
       <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
@@ -64,14 +62,39 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `DELETE /{ServiceGroupId}/services` (since v5.2.4)
       <br>*Expected body*: none.
       <br>*Description*: Delete all Endpoints and Redirects of the participant
-  * `BusinessCardInterface`
+* `BusinessCardInterface`
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
       <br>*Description*: Create or update the business card of the specified service group
     * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: none.
       <br>*Description*: Delete the business card of the specified service group 
-      
+
+## Remote Query API
+
+This set of REST APIs was introduced to use the SMP as a single source for all SMP matters.
+It was introduced in version 5.3.0-RC2.
+
+Note: This set of APIs always uses the same API for querying as it is configured for. So if the SMP is running in "Peppol" mode, all SMP queries will also be in "Peppol" mode. This is currently not customizable.
+
+Note: This set of APIs always uses the same SML configuration as it is configured for. So if your SMP is configurd to use SMK, you can only query other SMK entries. This is currently not customizable.
+
+Note: this set of APIs is disabled by default, to avoid that arbitrary users can use this API to DDOS other SMP servers. To enable these APIs, the configuration property `smp.rest.remote.queryapi.disabled` must be set to `false`.
+
+* Query remote document types
+    * `GET /smpquery/{ServiceGroupId}`
+    * URL parameters:
+        * `businessCard` (type: `boolean`, default: `false`) - if enabled, the business card of the service group is also queried
+        * `xmlSchemaValidation` (type: `boolean`, default: `true`) - if enabled, the SMP response is validated against the underlying XML schema
+* Query remote ServiceMetadata
+    * `GET /smpquery/{ServiceGroupId}/{DocumentTypeId}`
+    * URL parameters:
+        * `xmlSchemaValidation` (type: `boolean`, default: `true`) - if enabled, the SMP response is validated against the underlying XML schema
+        * `verifySignature` (type: `boolean`, default: `true`) - if enabled, the digital signature of the SMP response is validated (recommended). If this is disabled, the security is heavily degraded.
+* Query remote BusinessCards
+    * `GET /businesscardquery/{ServiceGroupId}`
+    * URL parameters: *none* 
+
 ## Security considerations
 
 This chapter was moved to [[Security]].

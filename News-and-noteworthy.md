@@ -3,11 +3,11 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
-v5.3.0 Release Candidate 2 - 2020-08-xx
+v5.3.0 Release Candidate 2 - 2020-08-25
 * Added the possibility to initially setup the database using FlyWay
 * Changed the license of the `phoss-smp-backend-sql` module to Apache 2.0 because nothing of the original source code is left
 * Dropped the support for the specific DB user management - only the build-in user management can be used
-* Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145))
+* Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145)). To use this functionality, the new configuration item `smp.rest.remote.queryapi.disabled` must be set to `false`.
 
 v5.3.0 Release Candidate 1 - 2020-08-20
 * Updated the list of known identifiers to Peppol Code list 7.2

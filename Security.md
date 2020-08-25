@@ -50,7 +50,8 @@ In [smp-server.properties](https://github.com/phax/phoss-smp/wiki/Configuration#
 * `smp.truststore.*` - defines the SMP public trust store
 * `smp.rest.log.exceptions` - set to `false` for less logging
 * `smp.rest.payload.on.error` - set to `false` to not send payload back on error
-* `smp.status.enabled` - set to `false` to not allow access to SMP server status information 
+* `smp.rest.remote.queryapi.disabled` - set to `true` to avoid that your SMP can be used to DDOS other SMPs
+* `smp.status.enabled` - set to `false` to not allow access to SMP server status information
 
 In [pd-client.properties](https://github.com/phax/phoss-smp/wiki/Configuration#pd-clientproperties)
 * `keystore.*` - defines the Directory client secret key store
