@@ -3,6 +3,12 @@
 Upcoming versions
 * The specific SQL backend was replaced with the default user management. An automatic migration is performed.
 
+v5.3.0 Release Candidate 4 - 2020-08-26
+* Removed a wrong "UNIQUE" statement from the PostgreSQL init script
+
+v5.3.0 Release Candidate 3 - 2020-08-25
+* Fixed a bug in a DELETE SQL statement for endpoints
+
 v5.3.0 Release Candidate 2 - 2020-08-25
 * Added the possibility to initially setup the database using FlyWay
 * Changed the license of the `phoss-smp-backend-sql` module to Apache 2.0 because nothing of the original source code is left
