@@ -1,7 +1,7 @@
 ## Public REST API
 
-The service is implemented as a REST interface using the [Jersey framework](http://jersey.java.net/).
-See the [PEPPOL SMP specification](https://joinup.ec.europa.eu/svn/peppol/PEPPOL_EIA/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
+The service is implemented as a REST interface.
+See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
 The implementation contains a few main REST classes, one for each path for which one can make queries:
   * `/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceGroup*` classes.
@@ -9,15 +9,15 @@ The implementation contains a few main REST classes, one for each path for which
     is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
   * `/list/{UserId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorListGet` class.
   <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is available in PEPPOL SMP mode.
+  <br>**Note**: this interface is available in Peppol SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
   * `/complete/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorCompleteServiceGroupGet` class.
   <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is available in PEPPOL SMP mode.
+  <br>**Note**: this interface is available in Peppol SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
   * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorBusinessCard*` classes.
   <br>**Note**: this interface extends the official SMP specification.
-  <br>**Note**: this interface is required for interoperability with the PEPPOL Directory.
+  <br>**Note**: this interface is required for interoperability with the Peppol Directory.
 
 The `list` interface is not part of the SMP specification and is used for getting a 
 list of registered service groups for a given user. 
@@ -29,8 +29,8 @@ Further the `PUT` and `DELETE` operations have also been implemented for
 ## Modifying REST API
 
 Some REST APIs are available to modify data within the SMP.
-Those APIs are **not standardized** by the PEPPOL SMP specifications and therefore are described here.
-Those APIs are available for both PEPPOL and OASIS BDXR specifications. 
+Those APIs are **not standardized** by the Peppol SMP specifications and therefore are described here.
+Those APIs are available for both Peppol and OASIS BDXR specifications. 
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
@@ -64,7 +64,7 @@ Please see section on security considerations how to handle BasicAuth proper and
       <br>*Description*: Delete all Endpoints and Redirects of the participant
 * `BusinessCardInterface`
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
-      <br>*Expected body*: A business card in XML format as defined by the PEPPOL Directory Business Card XSD. See https://github.com/phax/peppol-directory/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently both the 20160112 and the 20161123 version are supported.
+      <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
       <br>*Description*: Create or update the business card of the specified service group
     * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: none.
@@ -83,6 +83,7 @@ Note: this set of APIs is disabled by default, to avoid that arbitrary users can
 
 * Query remote document types
     * `GET /smpquery/{ServiceGroupId}`
+      <br>*Description*: query a list of all document types of a participant from a remote SMP
     * URL parameters:
         * `businessCard` (type: `boolean`, default: `false`) - if enabled, the business card of the service group is also queried
         * `xmlSchemaValidation` (type: `boolean`, default: `true`) - if enabled, the SMP response is validated against the underlying XML schema
