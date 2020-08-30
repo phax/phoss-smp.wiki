@@ -7,6 +7,7 @@ v5.3.0 Release Candidate 5 - 2020-08-30
 * Fixed a bug in the Bulk Certificate Change functionality regarding the formatting of certificates
 * Changed the JAXB generated classes to use Java 8 date time classes
 * Added new Status item `smp.sql.target-database` for SQL backends
+* Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
 
 v5.3.0 Release Candidate 4 - 2020-08-26
 * Removed a wrong "UNIQUE" statement from the PostgreSQL init script
