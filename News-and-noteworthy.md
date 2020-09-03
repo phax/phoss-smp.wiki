@@ -1,7 +1,6 @@
 # Releases
 
-Upcoming versions
-* The specific SQL backend was replaced with the default user management. An automatic migration is performed.
+v5.3.0 - work in progress
 
 v5.3.0 Release Candidate 5 - 2020-08-30
 * Fixed a bug in the Bulk Certificate Change functionality regarding the formatting of certificates
