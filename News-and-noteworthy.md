@@ -2,6 +2,9 @@
 
 v5.3.0 - work in progress
 
+v5.3.0 Release Candidate 6 - 2020-09-09
+* Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
+
 v5.3.0 Release Candidate 5 - 2020-08-30
 * Fixed a bug in the Bulk Certificate Change functionality regarding the formatting of certificates
 * Changed the JAXB generated classes to use Java 8 date time classes

@@ -170,6 +170,7 @@ When the **SQL** backend is used, the following properties are also available:
   * **`jdbc.user`**: The database user to be used when connecting to the database.
   * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
   * **`jdbc.schema`** (since 5.3.0-RC5): The database schema to be used when connecting to the DB. The default value is `smp`.
+  * **`jdbc.schema-create`** (since 5.3.0-RC6): Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
   * **`target-database`**: The target database type to be used.
     <br>For MySQL this should be `MySQL`.
     <br>For PostgreSQL this should be `PostgreSQL` (since 5.3.0).
