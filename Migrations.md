@@ -2,6 +2,11 @@ Note: all upgrades from one micro version to another micro version, using the sa
 
 # Upgrade from 5.2 to 5.3
 
+* When using the environment variable `DIRECTORY_CLIENT_CONFIG` to locate the `pd-client.properties` file:
+    * you need to instead use the environment variable `CONFIG_FILE` and the file should be renamed to `application.properties`
+* When using the system property `peppol.pd.client.properties.path` or `pd.client.properties.path` to locate the `pd-client.properties` file
+    * you need to instead use the system property `config.file` and the file should be renamed to `application.properties`
+
 ## SQL backend
 
 * The SQL backend was changed from EclipseLink to native JDBC.
