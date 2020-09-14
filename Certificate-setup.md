@@ -1,11 +1,12 @@
-This page explains how to create a valid Java keystore (JKS) for usage with OpenPEPPOL SMP. This is surely not the only way, but one that worked for me.
+This page explains how to create a valid Java keystore (JKS) for usage with OpenPEPPOL SMP.
+ This is surely not the only way, but one that worked for me.
 
 The following prerequisites must be fulfilled to create the certificate:
   * Install OpenSSL latest - see e.g. https://wiki.openssl.org/index.php/Binaries
   * Install JDK 8 latest (for `keytool`)
   * You received the PEPPOL certificates 
 
-## PKI v3 (starting 2018)
+## Peppol PKI v3 (starting 2018)
 
 Steps to perform (tested on Windows 7):
   1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_test_v3.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_test_v3.pem) or [truststore_prod_v3.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod_v3.pem). Than copy the matching file into the directory where the certificate resides. Note: the term "pilot" in the old PKI was changed to "test" in the new PKI.
@@ -36,7 +37,7 @@ Steps to perform (tested on Windows 7):
       
   8. Done! Now place the keystore in correct place as outlined in [[Configuration]]
 
-## PKI v2 (<= 2018)
+## Peppol PKI v2 (<= 2018)
 
 Steps to perform (tested on Windows 7):
   1. Copy all relevant OpenPEPPOL root certificates into a single file called "truststore_xxx.pem"  (simply copy pasting in the text editor, one after the other). One for pilot, one for production. Order: ROOT certificate first, than SMP certificate. You may also download them from here: [truststore_pilot.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_pilot.pem) (PKI V2) or  [truststore_prod.pem](https://raw.githubusercontent.com/wiki/phax/peppol-smp-server/cert/truststore_prod.pem) (PKI V2). Than copy the matching file into the directory where the certificate resides.
