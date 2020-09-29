@@ -96,6 +96,7 @@ The following list describes all the possible configuration items:
 * **`smp.keystore.password`**: The password used to access the key store.
 * **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
 * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
+* **`smp.truststore.type`** (since 5.0.4): The type of the trust store. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
 * **`smp.truststore.path`** (since 5.0.0): The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
 * **`smp.truststore.password`** (since 5.0.0): The password used to access the truststore. This property is optional.
 * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
