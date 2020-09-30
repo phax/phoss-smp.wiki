@@ -1,6 +1,7 @@
 # Releases
 
 v5.3.0 - work in progress
+* Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
 
 v5.3.0 Release Candidate 6 - 2020-09-09
 * Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
