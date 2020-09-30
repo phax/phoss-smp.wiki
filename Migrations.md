@@ -8,6 +8,7 @@ Note: all upgrades from one micro version to another micro version, using the sa
     * you need to instead use the environment variable `CONFIG_FILE` and the file should be renamed to `application.properties`
 * When using the system property `peppol.pd.client.properties.path` or `pd.client.properties.path` to locate the `pd-client.properties` file
     * you need to instead use the system property `config.file` and the file should be renamed to `application.properties`
+* Note: the goal of these preparations is to harmonize the configuration system of the SMP, so that future versions only use a single configuration file.
 
 ## SQL backend
 
