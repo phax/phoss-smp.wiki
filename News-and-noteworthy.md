@@ -1,6 +1,6 @@
 # Releases
 
-v5.3.0 - work in progress
+v5.3.0 - 2020-10-06
 * Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
 
 v5.3.0 Release Candidate 6 - 2020-09-09
@@ -13,10 +13,10 @@ v5.3.0 Release Candidate 5 - 2020-08-30
 * Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
 
 v5.3.0 Release Candidate 4 - 2020-08-26
-* Removed a wrong "UNIQUE" statement from the PostgreSQL init script
+* Removed a wrong "UNIQUE" SQL statement from the PostgreSQL init script
 
 v5.3.0 Release Candidate 3 - 2020-08-25
-* Fixed a bug in a DELETE SQL statement for endpoints
+* Fixed a bug in a "DELETE" SQL statement for endpoints
 
 v5.3.0 Release Candidate 2 - 2020-08-25
 * Added the possibility to initially setup the database using FlyWay
