@@ -24,8 +24,6 @@ The database should be setup using `latin` collation, because the keys used inte
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
 
-Within the same folder a file `webapp-production.properties` is contained which provides suggested settings for a production environment. Only the data path should be adopted.
-
 Alternatively the absolute path of this configuration file can be specified by the environment variable `SMP_WEBAPP_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.webapp.properties.path` or `smp.webapp.properties.path` (in that order).
 
 It contains the following properties:
