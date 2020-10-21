@@ -15,7 +15,7 @@ Note: all upgrades from one micro version to another micro version, using the sa
 * The SQL backend was changed from EclipseLink to native JDBC.
 * Additionally FlyWay was introduced for SQL version management.
 * Additionally PostgreSQL was added as a new supported database system
-* If everything works as expected, no manual change is foreseen :)
+* The database table "smp_user" is removed, and all users are integrated into the "internal" user management. Due to internal requirements the usernames needed to be changed. The old name `abc` was automatically transformed to `abc@example.org`. The password was taken over unchanged - compared to the DB table it is now only stored as a hash value. This login name can be easily edited under "Administration | Security | User management". So if you are using the REST API to communicate with the SMP please make sure to use the updated user name for authentication.
 
 ## XML backend
 
