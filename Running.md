@@ -28,6 +28,7 @@ Please see the special requirements for different application servers before dep
 Please see the special requirements for different application servers before deploying:
   * [[Apache Tomcat]]
   * [[WildFly]]
+  * [[Oracle WebLogic]]
 
 # Production configuration
 
