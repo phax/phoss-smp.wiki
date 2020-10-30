@@ -1,5 +1,8 @@
 # Releases
 
+v5.3.1 - work in progress
+* If the DB connection is lost during a run, it can now be re-established via the GUI
+
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
 * Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
