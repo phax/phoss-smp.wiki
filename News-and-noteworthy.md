@@ -1,7 +1,8 @@
 # Releases
 
-v5.3.1 - work in progress
+v5.3.1 - 2020-11-03
 * If the DB connection is lost during a run, it can now be re-established via the GUI
+* Fixed a concurrency issue when using the SQL backend
 
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
