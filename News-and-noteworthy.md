@@ -2,6 +2,7 @@
 
 v5.3.2 - work in progress
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD CLient is broken
+* Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry
 
 v5.3.1 - 2020-11-03
 * If the DB connection is lost during a run, it can now be re-established via the GUI
