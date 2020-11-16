@@ -176,6 +176,7 @@ When the **SQL** backend is used, the following properties are also available:
     <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
   * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
   * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
+  * **`smp.flyway.enabled`** (since 5.3.2): enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
 
 ## XML backend specific
 
