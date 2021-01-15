@@ -7,7 +7,7 @@ v5.4.0 - work in progress
 * Added a new page that shows all the identifier mappings uses in the SMP (available in "Administration | Identifier Mappings")
 
 v5.3.2 - 2021-01-15
-* Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly.
+* Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
 
 v5.3.1 - 2020-11-03
 * If the DB connection is lost during a run, it can now be re-established via the GUI
