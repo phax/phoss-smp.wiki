@@ -5,6 +5,7 @@ v5.4.0 - work in progress
 * Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry
 * The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
 * Added a new page that shows all the identifier mappings uses in the SMP (available in "Administration | Identifier Mappings")
+* The page "SML certificate update" received additional checks regarding the certificate layout
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
