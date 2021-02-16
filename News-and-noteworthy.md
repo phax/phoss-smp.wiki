@@ -1,6 +1,7 @@
 # Releases
 
 v5.4.0 - work in progress
+* Updated to peppol-commons 8.4.0
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD CLient is broken
 * Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry
 * The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
