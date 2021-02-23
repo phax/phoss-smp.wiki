@@ -3,6 +3,8 @@
 Apache Tomcat must be set up with the following java system property:
 `org.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH = true`
 
+It's also important that if you deploy as a WAR file, that "unpack WARs" is enabled (which it is by default).
+
 This can be done by adding:
 `-Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH="true"`
 as a JVM argument (Tomcat Properties -> Java -> Java Options) or
