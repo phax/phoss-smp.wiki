@@ -249,8 +249,6 @@ smp.forceroot = true
 sml.active=true
 # SMP ID
 sml.smpid=TEST-SMP-ID1
-# SML URL (incl. the service name)
-sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
 ```
 
 # Example files - SQL backend
@@ -305,8 +303,6 @@ smp.forceroot = true
 sml.active=true
 # SMP ID
 sml.smpid=TEST-SMP-ID1
-# SML URL (incl. the service name)
-sml.url=https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier
 
 ## JDBC configuration for DB
 jdbc.driver = com.mysql.jdbc.Driver
