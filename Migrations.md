@@ -46,7 +46,7 @@ For DB2:
 ALTER TABLE smp_service_metadata_redirection ADD COLUMN certificate CLOB NULL;
 ALTER TABLE smp_service_metadata_redirection ALTER COLUMN certificateUID DROP NOT NULL;
 ```
-Hint for DB2: it is suggested to REOG your tables afterwards (see http://publib.boulder.ibm.com/infocenter/db2e/v9r1/index.jsp?topic=%2Fcom.ibm.db2e.doc%2Fsqlreorgt.html)
+Hint for DB2: it is suggested to REORG your tables afterwards (see http://publib.boulder.ibm.com/infocenter/db2e/v9r1/index.jsp?topic=%2Fcom.ibm.db2e.doc%2Fsqlreorgt.html)
 
 Basically a new column is added, and another column is made nullable.
 
