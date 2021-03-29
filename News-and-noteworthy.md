@@ -9,6 +9,7 @@ v5.4.0 - work in progress
 * Added a new page that shows all the identifier mappings uses in the SMP (available in "Administration | Identifier Mappings")
 * The page "SML certificate update" received additional checks regarding the certificate layout
 * Added new status item `startup.datetime`
+* Removed superfluous `pd-client.properties` file
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
