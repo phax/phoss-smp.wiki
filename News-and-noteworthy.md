@@ -3,6 +3,7 @@
 v5.4.0 - work in progress
 * Updated to ph-commons 10
 * Updated to peppol-commons 8.4.0
+* Updated to ph-oton 8.3.0
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD CLient is broken
 * Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry
 * The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
@@ -10,6 +11,7 @@ v5.4.0 - work in progress
 * The page "SML certificate update" received additional checks regarding the certificate layout
 * Added new status item `startup.datetime`
 * Removed superfluous `pd-client.properties` file
+* A new Administration page to dynamically change the log level was added
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
