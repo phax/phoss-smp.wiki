@@ -12,6 +12,7 @@ v5.4.0 - work in progress
 * Added new status item `startup.datetime`
 * Removed superfluous `pd-client.properties` file
 * A new Administration page to dynamically change the log level was added
+* The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
