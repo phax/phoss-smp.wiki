@@ -39,7 +39,7 @@ As the SMP itself running without transport security these modifying methods req
 
 **Note**: to send an HTTP Basic Auth header you must provide an HTTP header called 
 `Authorization` with a value like created by the following pseudo code:
-```
+```java
 "Basic " + Base64.encode (userName + ":" + password)
 ```
 Please see section on security considerations how to handle BasicAuth proper and secure.
@@ -47,14 +47,15 @@ Please see section on security considerations how to handle BasicAuth proper and
 * `ServiceGroupInterface`
     * `PUT /{ServiceGroupId}`
       <br>*URL parameters:*
-        * Use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
-        
+        * Optionally you can use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
+
       *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
       <br>*Description*: create a new service group.
     * `DELETE /{ServiceGroupId}`
       <br>*URL parameters:*
-        * Use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
-      <br>*Expected body*: none
+        * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
+
+      *Expected body*: none
       <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
 * `ServiceMetadataInterface`
     * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
