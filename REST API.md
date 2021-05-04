@@ -47,12 +47,12 @@ Please see section on security considerations how to handle BasicAuth proper and
 * `ServiceGroupInterface`
     * `PUT /{ServiceGroupId}`
       <br>*URL parameters:*
-        * Use `create-in-sml=false` to not create a service group in the SML
-      <br>*Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
+        * Use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
+      *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
       <br>*Description*: create a new service group.
     * `DELETE /{ServiceGroupId}`
       <br>*URL parameters:*
-        * Use `delete-in-sml=false` to not delete a service group in the SML
+        * Use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
       <br>*Expected body*: none
       <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
 * `ServiceMetadataInterface`
