@@ -1,7 +1,7 @@
 # Releases
 
 v5.4.0 - work in progress
-* Updated to ph-commons 10
+* Updated to ph-commons 10.1
 * Updated to peppol-commons 8.4.0
 * Updated to ph-oton 8.3.0
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD CLient is broken
@@ -13,6 +13,7 @@ v5.4.0 - work in progress
 * Removed superfluous `pd-client.properties` file
 * A new Administration page to dynamically change the log level was added
 * The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
+* Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
