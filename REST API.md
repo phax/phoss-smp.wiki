@@ -50,7 +50,7 @@ Please see section on security considerations how to handle BasicAuth proper and
         * Optionally you can use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
 
       *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
-      <br>*Description*: create a new service group.
+      <br>*Description*: create a new service group. All endpoints must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
     * `DELETE /{ServiceGroupId}`
       <br>*URL parameters:*
         * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
