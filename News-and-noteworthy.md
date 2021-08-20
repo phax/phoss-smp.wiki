@@ -1,22 +1,22 @@
 # Releases
 
 v5.4.0 - work in progress
-* An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD CLient is broken
+* An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD Client is broken
 * Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry
-* The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
 * Added a new page that shows all the identifier mappings uses in the SMP (available in "Administration | Identifier Mappings")
-* The page "SML certificate update" received additional checks regarding the certificate layout
-* Added new status item `startup.datetime`
-* Removed superfluous `pd-client.properties` file
-* A new Administration page to dynamically change the log level was added
 * The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
 * Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
-* When listing certificates, the alias is also shown if it is available
 
-v5.3.3 - work in progress
+v5.3.3 - 2021-08-20
 * Updated to ph-commons 10.1
 * Updated to peppol-commons 8.4
 * Updated to ph-oton 8.3
+* A new Administration page to dynamically change the log level was added
+* The page "SML certificate update" received additional checks regarding the certificate layout
+* Removed superfluous `pd-client.properties` file
+* Added new status item `startup.datetime`
+* The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
+* When listing certificates, the alias is also shown if it is available
 
 v5.3.2 - 2021-01-15
 * Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
