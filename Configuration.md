@@ -177,6 +177,11 @@ When the **SQL** backend is used, the following properties are also available:
   * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
   * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
   * **`smp.flyway.enabled`** (since 5.4.0): enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
+  
+### PostgreSQL specific
+
+For usage with the SMP you need to create a Database manually (matching the configuration item `jdbc.schema`) as well as well as a Login (matching the configuration items `jdbc.user` and `jdbc.password`) that needs the privilege "Can login".
+If the configuration `jdbc.schema-create` is set to `false` you also need to create the Schema inside the Database before you can start.
 
 ## XML backend specific
 
