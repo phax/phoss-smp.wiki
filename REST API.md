@@ -70,6 +70,7 @@ Please see section on security considerations how to handle BasicAuth proper and
       <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
       <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
       <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
+      
       *Example body (Peppol style)*:
       ```xml
       <smp:ServiceMetadata xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
@@ -105,6 +106,7 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
       <br>*Description*: Create or update the business card of the specified service group
+      
       *Example body (Peppol style)*:
       ```xml
       <BusinessCard xmlns="http://www.peppol.eu/schema/pd/businesscard/20180621/">
