@@ -180,8 +180,8 @@ When the **SQL** backend is used, the following properties are also available:
   
 ### PostgreSQL specific
 
-For usage with the SMP you need to create a Database manually (matching the configuration item `jdbc.schema`) as well as well as a Login (matching the configuration items `jdbc.user` and `jdbc.password`) that needs the privilege "Can login".
-If the configuration `jdbc.schema-create` is set to `false` you also need to create the Schema inside the Database before you can start.
+For usage with the SMP you need to create a Database manually as well as a Login (matching the configuration items `jdbc.user` and `jdbc.password`) that needs the privilege "Can login" on that Database.
+If the configuration `jdbc.schema-create` is set to `false` you also need to create the Schema (matching the configuration item `jdbc.schema`) inside the Database before you can start.
 
 ## XML backend specific
 
