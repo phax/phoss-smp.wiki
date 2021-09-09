@@ -59,6 +59,14 @@ Please see section on security considerations how to handle BasicAuth proper and
         <smp:ServiceMetadataReferenceCollection/>
       </smp:ServiceGroup>
       ```
+      
+      *Example body (OASIS BDXR1 style)*:
+      ```xml
+      <smp:ServiceGroup xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
+        <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
+        <smp:ServiceMetadataReferenceCollection/>
+      </smp:ServiceGroup>
+      ```
     * `DELETE /{ServiceGroupId}`
       <br>*URL parameters:*
         * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
@@ -75,7 +83,7 @@ Please see section on security considerations how to handle BasicAuth proper and
       ```xml
       <smp:ServiceMetadata xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
         <smp:ServiceInformation>
-          <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9915:xxx</id:ParticipantIdentifier>
+          <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
           <id:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</id:DocumentIdentifier>
           <smp:ProcessList>
             <smp:Process>
@@ -96,6 +104,30 @@ Please see section on security considerations how to handle BasicAuth proper and
         </smp:ServiceInformation>
       </smp:ServiceMetadata>
       ```
+      
+      *Example body (OASIS BDXR1 style)*:
+      ```xml
+      <smp:ServiceMetadata xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
+        <smp:ServiceInformation>
+          <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
+          <smp:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</smp:DocumentIdentifier>
+          <smp:ProcessList>
+            <smp:Process>
+              <smp:ProcessIdentifier scheme="cenbii-procid-ubl">urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</smp:ProcessIdentifier>
+              <smp:ServiceEndpointList>
+                <smp:Endpoint transportProfile="peppol-transport-as4-v2_0">
+                  <smp:EndpointURI>http://test.smpserver/as4</smp:EndpointURI>
+                  <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
+                  <smp:Certificate>YmxhY2VydA==</smp:Certificate>
+                  <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
+                  <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
+                </smp:Endpoint>
+              </smp:ServiceEndpointList>
+            </smp:Process>
+          </smp:ProcessList>
+        </smp:ServiceInformation>
+      </smp:ServiceMetadata>
+      ```
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
       <br>*Expected body*: none.
       <br>*Description*: Delete all participant information for the specified document type
@@ -107,10 +139,10 @@ Please see section on security considerations how to handle BasicAuth proper and
       <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
       <br>*Description*: Create or update the business card of the specified service group
       
-      *Example body (Peppol style)*:
+      *Example body*:
       ```xml
       <BusinessCard xmlns="http://www.peppol.eu/schema/pd/businesscard/20180621/">
-        <ParticipantIdentifier scheme="iso6523-actorid-upis">9915:xxx</ParticipantIdentifier>
+        <ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</ParticipantIdentifier>
         <BusinessEntity>
           <Name language="en">Test entity</Name>
           <CountryCode>AT</CountryCode>
