@@ -51,6 +51,13 @@ Please see section on security considerations how to handle BasicAuth proper and
 
       *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
       <br>*Description*: create a new service group. All endpoints must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
+      *Example payload*:
+      ```xml
+      <smp:ServiceGroup xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
+        <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
+        <smp:ServiceMetadataReferenceCollection/>
+      </smp:ServiceGroup>
+      ```
     * `DELETE /{ServiceGroupId}`
       <br>*URL parameters:*
         * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
