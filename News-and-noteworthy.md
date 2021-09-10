@@ -6,6 +6,8 @@ v5.4.0 - work in progress
 * Added a new page that shows all the identifier mappings uses in the SMP (available in "Administration | Identifier Mappings")
 * The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
 * Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
+* Added a new status item `smp.sql.db.connection-possible` when using the SQL backend
+* Added a new configuration property `smp.status.sql.enabled` to disable the new status item
 
 v5.3.3 - 2021-08-20
 * Updated to ph-commons 10.1

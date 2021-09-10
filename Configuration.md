@@ -115,6 +115,7 @@ The following list describes all the possible configuration items:
 * **`smp.rest.payload.on.error`** (since 5.2.1): this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
 * **`smp.rest.remote.queryapi.disabled`** (since 5.3.0-RC2): this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
 * **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
+* **`smp.status.sql.enabled`** (since 5.4.0): this property can be used to enable or disable the SQL backend specific status items. This is especially relevant as a negative SQL connectivity check can take quite some time, which will contradict the usage of `/smp-status` for health checking purposes.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.

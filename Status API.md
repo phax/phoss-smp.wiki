@@ -6,6 +6,8 @@ The response is a UTF-8 encoded JSON document with MIME type `application/json`.
 The status API can be disabled via the [[Configuration]] parameter `smp.status.enabled`.
 If it is disabled, still a JSON is returned but with the constant output `{ "status.enabled": false }`. 
 
+The SQL specific elements of the status API can be disabled via the [[Configuration]] parameter `smp.status.sql.enabled`.
+
 ## Example output
 
 Here's example output from a development configuration:
@@ -42,3 +44,17 @@ Here's example output from a development configuration:
     "proxy.username.configured": false
 }
 ```
+
+## MongoDB backend specific properties
+
+Currently no such properties exist
+
+## SQL backend specific properties
+
+* **`smp.sql.target-database`** (since 5.3.0-RC5) - the configured database system (MySQL, PostgreSQL, ...)
+* **`smp.sql.db.connection-possible`** (since 5.4.0) - `true` if the database connection can currently be established, `false` if not
+
+## XML backend specific properties
+
+Currently no such properties exist
+
