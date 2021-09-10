@@ -1,6 +1,7 @@
 The status API was introduced in v5.0.6 upon [request #73](https://github.com/phax/peppol-smp-server/issues/73).
 It adds the relative URL `/smp-status/` to the SMP server to query certain configuration settings.
 It MUST be accessed with HTTP GET and the trailing slash is important.
+The optional URL parameter `disable-long-running` of type boolean (since v5.4.0) can be used to explicitly disable the execution of all long running actions in the status determination (such as the database connection status).
 The response is a UTF-8 encoded JSON document with MIME type `application/json`.
 
 The status API can be disabled via the [[Configuration]] parameter `smp.status.enabled`.
