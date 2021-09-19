@@ -1,6 +1,6 @@
 # Releases
 
-v5.4.0 - work in progress
+v5.4.0 - 2021-09-19
 * Added support for migrating service groups from and to another SMP - see the new menu items in the "Service group" area (see [issue #78](https://github.com/phax/phoss-smp/issues/78))
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD Client is broken
 * Added an additional check on the "Certificate Information" page if the configured key store contains more than 1 key entry

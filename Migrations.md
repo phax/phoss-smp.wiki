@@ -1,5 +1,24 @@
 Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
 
+# Upgrade from 5.3 to 5.4
+
+## SQL backend
+
+All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
+If you disabled Flyway make sure, your database is compliant to V3 of the scheme.
+
+See these folders for the DDL scripts:
+* MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
+* PostgreSQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-postgresql
+
+## XML backend
+
+Nothing to do
+
+## MongoDB backend
+
+Nothing to do
+
 # Upgrade from 5.2 to 5.3
 
 **Before upgrading to 5.3, please make sure that you have 5.2.x running. An update from previous versions may have unexpected side effects.**

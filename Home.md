@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.3.3 (2021-08-20)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.4.0 (2021-09-19)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -13,6 +13,8 @@ The endpoint URL depends on the participant identifier, the document type identi
 phoss SMP supports the following specifications_
 * [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
+
+Currently (September 2021), **more than 50% of all Peppol production SMPs run phoss SMP**
 
 The differentiation happens in the [[Configuration]] file.
 
@@ -69,47 +71,19 @@ Manage Peppol Directory Business Cards:
 Edit Peppol Directory Business Cards online: 
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-edit.png)
 
-# Usage
-Here are some SMPs using phoss SMP (in random order):
-
-  * http://5.152.242.19 (test)
-  * http://156.54.168.125 (production)
-  * http://217.27.72.71 (production)
-  * http://213.92.46.143 (production)
-  * http://213.92.46.144 (test)
-  * http://217.27.72.71 (test)
-  * http://b2b.fabersystem.it (production & test)
-  * http://noblesmp.governikus.de (test)
-  * http://peppol.bluzor.com (test)
-  * http://peppol.derwid.net (production)
-  * http://peppol-pilot.derwid.net (test)
-  * http://smp.ecosio.com (production)
-  * http://smp.peppol.at (production)
-  * http://smp.hbsolutions.de (production)
-  * http://smp.helger.com (test)
-  * http://smp.officient.com (production)
-  * http://smp1.espap.pt (test)
-  * http://smp-peppol-prod-sia-eu.satanet.it (production)
-  * http://smp-peppol-test-sia-eu.satanet.it (test)
-  * http://test-infra.peppol.at (test)
-  * http://test-smp.ecosio.com (test)
-  * http://test-smp.hbsolutions.de (test)
-  * http://test-smp.peppol.gr (test)
-  * http://xbenvoices.setcce.si (test)
-
 # CIPA compatibility
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
 
 Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
 Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
 
-Compatibility with CIPA SMP 3.x or higher is unknown.
+Compatibility with CIPA SMP 3.x - which is no longer Peppol compliant - or higher is unknown.
 
 # History
 This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP (status as of 2015):
-  * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
-  * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
-  * It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
-  * Having real support for SMP redirects - via REST and via the GUI
+* It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
+* Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
+* It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
+* Having real support for SMP redirects - via REST and via the GUI
   
 Before version 4 of this project two different web applications existed: `peppol-smp-server` which had the SQL backend and `peppol-smp-server-lightweight` which used the XML backend and provided a small management GUI. I decided to merge these two versions to have the advantage of the GUI for both backends.
