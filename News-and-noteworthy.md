@@ -9,6 +9,7 @@ v5.4.0 - work in progress
 * Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
 * Added a new status item `smp.sql.db.connection-possible` when using the SQL backend
 * Added a new configuration property `smp.status.sql.enabled` to disable the new status item
+* Added a new configuration property `smp.timezone` to configure the global SMP time zone (see [issue #167](https://github.com/phax/phoss-smp/issues/167))
 
 v5.3.3 - 2021-08-20
 * Updated to ph-commons 10.1
