@@ -1,5 +1,8 @@
 # Releases
 
+v5.5.0 - work in progress
+* The transport profiles are now managed in the database when using the SQL Backend
+
 v5.4.0 - 2021-09-19
 * Added support for migrating service groups from and to another SMP - see the new menu items in the "Service group" area (see [issue #78](https://github.com/phax/phoss-smp/issues/78))
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD Client is broken
