@@ -1,7 +1,8 @@
 # Releases
 
 v5.5.0 - work in progress
-* The transport profiles are now managed in the database when using the SQL Backend
+* The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
+* The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`)
 
 v5.4.0 - 2021-09-19
 * Added support for migrating service groups from and to another SMP - see the new menu items in the "Service group" area (see [issue #78](https://github.com/phax/phoss-smp/issues/78))
