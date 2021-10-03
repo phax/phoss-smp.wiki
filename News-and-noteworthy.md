@@ -1,8 +1,15 @@
 # Releases
 
 v5.5.0 - work in progress
+* Updated to ph-oton 8.3.2
 * The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
 * The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`)
+* The security roles are now managed in the database when using the SQL Backend (table `smp_secrole`)
+* The users are now managed in the database when using the SQL Backend (table `smp_secuser`)
+* The user groups are now managed in the database when using the SQL Backend (table `smp_secusergroup`)
+
+// TODO
+* All existing roles, users and user groups are migrated from the XML based file to the DB
 
 v5.4.0 - 2021-09-19
 * Added support for migrating service groups from and to another SMP - see the new menu items in the "Service group" area (see [issue #78](https://github.com/phax/phoss-smp/issues/78))
