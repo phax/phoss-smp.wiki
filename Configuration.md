@@ -2,9 +2,9 @@ This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties
   * `smp-server.properties` for SMP functionality properties
-  * `pd-client.properties` for (Peppol|TOOP) Directory client configuration
+  * `application.properties (previously `pd-client.properties`) for (Peppol|TOOP) Directory client configuration
   
-All files reside by default in the `src/main/resources` folder of the `peppol-smp-server-webapp` project.
+All files reside by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project.
 All .properties files use ISO-8859-1 as their default encoding.
 
 **Note**: since the default Java properties file handling is used to read the configuration 
@@ -12,15 +12,14 @@ file recall that trailing whitespaces of a property name and leading white space
 property value are automatically skipped. Trailing whitespaces of a property value are not skipped!
 
 # Database configuration (SQL)
-This project was tested with MySQL 5.x as a backend and it works without problems.
-The DDL to create the initial database can be found in the folder https://github.com/phax/peppol-smp-server/tree/master/peppol-smp-server-sql/database_backups
 
-The file found there also creates the default DB user `peppol_user` with the password `Test1234`.
-It is strongly recommended to change the password of this user asap.
+This project was tested with MySQL 5.x and PostgreSQL 13 as a backend and it works without problems.
+Since v5.3.0 the database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
 
 The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
 # webapp.properties
+
 This properties file defines just settings relevant for the web application but not the SMP itself.
 Modifications to this file have no relevant impact on the SMP functionality.
 
