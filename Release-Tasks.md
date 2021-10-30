@@ -1,7 +1,7 @@
 This is an **internal page** mainly as a reminder to myself, what to do
 
 ## Before the release
-* Update Wiki Page [News and Noteworthy]
+* Update Wiki Page [News and Noteworthy] and [Home]
 * Update project README.md
 * Update Dockerfiles and release batch file (version)
 * Update Vagrant file (version)

@@ -12,6 +12,9 @@ v5.5.0 - work in progress
 * All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
 * All the existing SMP settings are migrated into the database
 
+v5.4.1 - 2021-10-30
+* Fixed a regression in 5.4.0, that the parsing of date time values without a timezone failed.
+
 v5.4.0 - 2021-09-19
 * Added support for migrating service groups from and to another SMP - see the new menu items in the "Service group" area (see [issue #78](https://github.com/phax/phoss-smp/issues/78))
 * An internal error on the "Business Cards" page was solved, if a Directory configuration was enabled using "https" but the certificate setup of the PD Client is broken
