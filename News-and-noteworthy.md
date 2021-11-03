@@ -1,6 +1,7 @@
 # Releases
 
 v5.5.0 - work in progress
+* Updated to ph-commons 10.1.4
 * Updated to ph-oton 8.3.2
 * The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
 * All the existing transport profiles are migrated into the database
