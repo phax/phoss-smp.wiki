@@ -13,6 +13,9 @@ v5.5.0 - work in progress
 * All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
 * All the existing SMP settings are migrated into the database
 
+v5.4.2 - 2021-11-30
+* Switching back to Flyway v7 for compatibility with MySQL v5.7.
+
 v5.4.1 - 2021-10-30
 * Fixed a regression in 5.4.0, that the parsing of date time values without a timezone failed.
 
