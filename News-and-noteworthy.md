@@ -13,8 +13,11 @@ v5.5.0 - work in progress
 * All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
 * All the existing SMP settings are migrated into the database
 
+v5.4.4 - 2021-12-14
+* Updated to Log4J 2.16.0 for security reasons (CVE-2021-45046) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
+
 v5.4.3 - 2021-12-10
-* Updated to Log4J 2.15.0 for security reasons - see https://www.lunasec.io/docs/blog/log4j-zero-day/
+* Updated to Log4J 2.15.0 for security reasons (CVE-2021-44228) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
 
 v5.4.2 - 2021-11-30
 * Switching back to Flyway v7 for compatibility with MySQL v5.7.
