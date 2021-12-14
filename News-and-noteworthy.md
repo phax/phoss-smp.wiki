@@ -1,6 +1,7 @@
 # Releases
 
 v5.5.0 - work in progress
+* Updated to Log4J 2.16.0
 * Updated to ph-commons 10.1.4
 * Updated to ph-oton 8.3.2
 * The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
@@ -12,6 +13,8 @@ v5.5.0 - work in progress
 * All existing roles, users and user groups are migrated from the XML based file to the DB
 * All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
 * All the existing SMP settings are migrated into the database
+* Added new property in `webapp.properties` called `webapp.public.showappname` to disable the display of the application name in the `/public` part
+* Added new property in `webapp.properties` called `webapp.public.showsource` to disable the display of the application source in the `/public` part
 
 v5.4.3 - 2021-12-10
 * Updated to Log4J 2.15.0 for security reasons - see https://www.lunasec.io/docs/blog/log4j-zero-day/
