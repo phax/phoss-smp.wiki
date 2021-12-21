@@ -1,9 +1,8 @@
 # Releases
 
 v5.5.0 - work in progress
-* Updated to Log4J 2.16.0
-* Updated to ph-commons 10.1.4
-* Updated to ph-oton 8.3.2
+* Updated to ph-commons 10.1.5
+* Updated to ph-oton 8.3.5
 * The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
 * All the existing transport profiles are migrated into the database
 * The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`)
@@ -15,6 +14,9 @@ v5.5.0 - work in progress
 * All the existing SMP settings are migrated into the database
 * Added new property in `webapp.properties` called `webapp.public.showappname` to disable the display of the application name in the `/public` part
 * Added new property in `webapp.properties` called `webapp.public.showsource` to disable the display of the application source in the `/public` part
+
+v5.4.5 - 2021-12-21
+* Updated to Log4J 2.17.0 for security reasons (CVE-2021-45105) - see https://logging.apache.org/log4j/2.x/security.html
 
 v5.4.4 - 2021-12-14
 * Updated to Log4J 2.16.0 for security reasons (CVE-2021-45046) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
