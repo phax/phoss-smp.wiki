@@ -15,6 +15,7 @@ v5.5.0 - work in progress
     * All the existing SMP settings are automatically migrated into the database
 * Added new property in `webapp.properties` called `webapp.public.showappname` to disable the display of the application name in the `/public` part
 * Added new property in `webapp.properties` called `webapp.public.showsource` to disable the display of the application source in the `/public` part
+* Certain HTTP redirects now correctly honour the public URL - this only affects usage behind a reverse proxy
 
 v5.4.5 - 2021-12-21
 * Updated to Log4J 2.17.0 for security reasons (CVE-2021-45105) - see https://logging.apache.org/log4j/2.x/security.html
