@@ -1,5 +1,7 @@
 # Releases
 
+v6.0.0 - work in progress
+* Changed the Maven group ID from `com.helger` to `com.helger.smp`
 v5.5.0 - 2022-01-10
 * Updated to Log4J 2.17.1 for security reasons (CVE-2021-44832)
 * Updated to ph-commons 10.1.5
