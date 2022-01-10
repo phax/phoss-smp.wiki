@@ -1,9 +1,9 @@
 # Releases
 
-v5.5.0 - work in progress
+v5.5.0 - 2022-01-10
 * Updated to Log4J 2.17.1 for security reasons (CVE-2021-44832)
 * Updated to ph-commons 10.1.5
-* Updated to ph-oton 8.3.5
+* Updated to ph-oton 8.3.6
 * The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
     * All the existing transport profiles are automatically migrated into the database
 * The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`) - existing entries are NOT migrated

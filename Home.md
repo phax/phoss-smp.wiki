@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.4.1 (2021-10-30)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.5.0 (2022-01-10)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -72,6 +72,7 @@ Edit Peppol Directory Business Cards online:
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-edit.png)
 
 # CIPA compatibility
+
 The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
 
 Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
@@ -80,6 +81,7 @@ Also please note that old versions of the CIPA SMP server ship with incompatible
 Compatibility with CIPA SMP 3.x - which is no longer Peppol compliant - or higher is unknown.
 
 # History
+
 This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP (status as of 2015):
 * It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
 * Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
