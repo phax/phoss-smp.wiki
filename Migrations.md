@@ -5,7 +5,7 @@ Note: all upgrades from one micro version to another micro version, using the sa
 ## SQL backend
 
 All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
-If you disabled Flyway make sure, your database is compliant to V14 of the scheme.
+If you disabled Flyway make sure, your database is compliant to V14 (5.5.0 and 5.5.1) or V15 (5.5.2+) of the scheme.
 
 See these folders for the DDL scripts:
 * MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
