@@ -7,7 +7,7 @@ v5.5.2 - 2022-01-11
 * Fixed an error in the MySQL DDL V1 - changing the collation from `utf8` to `latin` to avoid "too long key" issue
 * Fixed an initialization order issue when migrating DB users from the old scheme to the new scheme
 
-v5.5.1 - 2022-01-11
+v5.5.1 - 2022-01-10
 * Fixed an error in web.xml of the XML version (duplicate servlet mapping)
 * Improved resilience of internal path handling
 
