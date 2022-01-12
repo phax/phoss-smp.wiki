@@ -3,26 +3,29 @@
 v6.0.0 - work in progress
 * Changed the Maven group ID from `com.helger` to `com.helger.smp`
 
+v5.5.3 - 2022-01-12
+* [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
+
 v5.5.2 - 2022-01-11
-* Fixed an error in the MySQL DDL V1 - changing the collation from `utf8` to `latin` to avoid "too long key" issue
-* Fixed an initialization order issue when migrating DB users from the old scheme to the new scheme (Flyway version V15)
+* [SQL] Fixed an error in the MySQL DDL V1 - changing the collation from `utf8` to `latin` to avoid "too long key" issue
+* [SQL] Fixed an initialization order issue when migrating DB users from the old scheme to the new scheme (Flyway version V15)
 
 v5.5.1 - 2022-01-10
-* Fixed an error in web.xml of the XML version (duplicate servlet mapping)
+* [XML] Fixed an error in web.xml of the XML version (duplicate servlet mapping)
 * Improved resilience of internal path handling
 
 v5.5.0 - 2022-01-10
 * Updated to Log4J 2.17.1 for security reasons (CVE-2021-44832)
 * Updated to ph-commons 10.1.5
 * Updated to ph-oton 8.3.6
-* The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
+* [SQL] The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
     * All the existing transport profiles are automatically migrated into the database
-* The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`) - existing entries are NOT migrated
-* The security roles are now managed in the database when using the SQL Backend (table `smp_secrole`)
-* The users are now managed in the database when using the SQL Backend (table `smp_secuser`)
-* The user groups are now managed in the database when using the SQL Backend (table `smp_secusergroup`)
+* [SQL] The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`) - existing entries are NOT migrated
+* [SQL] The security roles are now managed in the database when using the SQL Backend (table `smp_secrole`)
+* [SQL] The users are now managed in the database when using the SQL Backend (table `smp_secuser`)
+* [SQL] The user groups are now managed in the database when using the SQL Backend (table `smp_secusergroup`)
     * All existing roles, users and user groups are automatically migrated from the XML based file to the DB
-* All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
+* [SQL] All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
     * All the existing SMP settings are automatically migrated into the database
 * Added new property in `webapp.properties` called `webapp.public.showappname` to disable the display of the application name in the `/public` part
 * Added new property in `webapp.properties` called `webapp.public.showsource` to disable the display of the application source in the `/public` part
@@ -38,7 +41,7 @@ v5.4.3 - 2021-12-10
 * Updated to Log4J 2.15.0 for security reasons (CVE-2021-44228) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
 
 v5.4.2 - 2021-11-30
-* Switching back to Flyway v7 for compatibility with MySQL v5.7.
+* [SQL] Switching back to Flyway v7 for compatibility with MySQL v5.7.
 
 v5.4.1 - 2021-10-30
 * Fixed a regression in 5.4.0, that the parsing of date time values without a timezone failed.
@@ -51,7 +54,7 @@ v5.4.0 - 2021-09-19
 * The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
 * Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
 * Added a new status item `smp.sql.db.connection-possible` when using the SQL backend
-* Added a new configuration property `smp.status.sql.enabled` to disable the new status item
+* [SQL] Added a new configuration property `smp.status.sql.enabled` to disable the new status item
 * Added a new configuration property `smp.timezone` to configure the global SMP time zone (see [issue #167](https://github.com/phax/phoss-smp/issues/167))
 
 v5.3.3 - 2021-08-20
@@ -62,46 +65,46 @@ v5.3.3 - 2021-08-20
 * The page "SML certificate update" received additional checks regarding the certificate layout
 * Removed superfluous `pd-client.properties` file
 * Added new status item `startup.datetime`
-* The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
+* [SQL] The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
 * When listing certificates, the alias is also shown if it is available
 
 v5.3.2 - 2021-01-15
-* Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
+* [MongoDB] Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
 
 v5.3.1 - 2020-11-03
-* If the DB connection is lost during a run, it can now be re-established via the GUI
-* Fixed a concurrency issue when using the SQL backend
+* [SQL] If the DB connection is lost during a run, it can now be re-established via the GUI
+* [SQL] Fixed a concurrency issue when using the SQL backend
 
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
 * Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
 
 v5.3.0 Release Candidate 6 - 2020-09-09
-* Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
+* [SQL] Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
 
 v5.3.0 Release Candidate 5 - 2020-08-30
 * Fixed a bug in the Bulk Certificate Change functionality regarding the formatting of certificates
 * Changed the JAXB generated classes to use Java 8 date time classes
-* Added new Status item `smp.sql.target-database` for SQL backends
-* Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
+* [SQL] Added new Status item `smp.sql.target-database` for SQL backends
+* [SQL] Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
 
 v5.3.0 Release Candidate 4 - 2020-08-26
-* Removed a wrong "UNIQUE" SQL statement from the PostgreSQL init script
+* [SQL] Removed a wrong "UNIQUE" SQL statement from the PostgreSQL init script
 
 v5.3.0 Release Candidate 3 - 2020-08-25
-* Fixed a bug in a "DELETE" SQL statement for endpoints
+* [SQL] Fixed a bug in a "DELETE" SQL statement for endpoints
 
 v5.3.0 Release Candidate 2 - 2020-08-25
-* Added the possibility to initially setup the database using FlyWay
+* [SQL] Added the possibility to initially setup the database using Flyway
 * Changed the license of the `phoss-smp-backend-sql` module to Apache 2.0 because nothing of the original source code is left
-* Dropped the support for the specific DB user management - only the build-in user management can be used
+* [SQL] Dropped the support for the specific DB user management - only the build-in user management can be used
 * Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145)). To use this functionality, the new configuration item `smp.rest.remote.queryapi.disabled` must be set to `false`.
 
 v5.3.0 Release Candidate 1 - 2020-08-20
 * Updated the list of known identifiers to Peppol Code list 7.2
-* The SQL backend was changed to use JPA to JDBC
-* The SQL backend now supports FlyWay for easy DB migrations
-* For the SQL backend the special table "smp_user" is migrated to internal users and the ownership is updated.
+* [SQL] The SQL backend was changed to use JPA to JDBC
+* [SQL] The SQL backend now supports FlyWay for easy DB migrations
+* [SQL] For the SQL backend the special table "smp_user" is migrated to internal users and the ownership is updated.
 
 v5.2.6 - 2020-08-20
 * The initialization of the UTC timezone upon startup is now more consistent
