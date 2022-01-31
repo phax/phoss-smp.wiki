@@ -161,14 +161,14 @@ This set of REST APIs was introduced in version 6.0.0 to improve ease of data ha
 * Export Service Groups
   * `GET /exchange/export/all/xml/v1`
     <br>*Description*: Export all Service Groups to XML format v1. Requires a BasicAuth header.
-    <br>* URL parameters:
+    <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1. Requires a BasicAuth header.
     <br>* Path parameters:
       * `{UserId}` the login name of the user to export the data from. Must match the user name of the BasicAuth user name.
-    <br>* URL parameters:
+    <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
 ## Remote Query API
