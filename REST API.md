@@ -168,6 +168,7 @@ This set of REST APIs was introduced in version 6.0.0 to improve ease of data ha
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1. Requires a BasicAuth header.
     <br>*Path parameters:*
       * `{UserId}` the login name of the user to export the data from. Must match the user name of the BasicAuth user name.
+
     <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
