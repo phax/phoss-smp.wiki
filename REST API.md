@@ -1,56 +1,45 @@
-## Public REST API
+## REST API introduction
 
-The service is implemented as a REST interface.
-See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
+The key element of the SMP is its predefined REST API.
+See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/smp/PEPPOL-EDN-Service-Metadata-Publishing-1.2.0-2021-02-24.pdf) for details on the intention of the REST URL paths.
+Only two reading REST API are specified, all others are implementation specific.
 
-The implementation contains a few main REST classes, one for each path for which one can make queries:
-  * `/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceGroup*` classes.
-  * `/{ServiceGroupId}/services/{DocumentTypeId}`
-    is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
-  * `/list/{UserId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorListGet` class.
-  <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is available in Peppol SMP mode.
-  <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorCompleteServiceGroupGet` class.
-  <br>**Note**: this interface extends the official specification.
-  <br>**Note**: this interface is available in Peppol SMP mode.
-  <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorBusinessCard*` classes.
-  <br>**Note**: this interface extends the official SMP specification.
-  <br>**Note**: this interface is required for interoperability with the Peppol Directory.
+phoss SMP also supports the [Peppol Directory specification](https://docs.peppol.eu/edelivery/directory/PEPPOL-EDN-Directory-1.1.1-2020-10-15.pdf) for providing Business Cards.
 
-The `list` interface is not part of the SMP specification and is used for getting a 
-list of registered service groups for a given user. 
-The `complete` interface is also not part of the specification and is used for getting 
-the service group as well as all the service metadata for that group in a single call.
-Further the `PUT` and `DELETE` operations have also been implemented for 
-`APIExecutorServiceGroup*` and `APIExecutorServiceMetadata*`.
+### Modifying calls
 
-## Modifying REST API
+Some of the APIs presented here require user credentials to work.
+All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
 
-Some REST APIs are available to modify data within the SMP.
-Those APIs are **not standardized** by the Peppol SMP specifications and therefore are described here.
-Those APIs are available for both Peppol and OASIS BDXR specifications. 
+As the SMP itself running without transport security these modifying methods require the use of HTTP **Basic Auth**.
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
-All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
-As the SMP itself running without transport security these modifying methods require an HTTP BasicAuth header.
+### Basic Auth
 
-**Note**: to send an HTTP Basic Auth header you must provide an HTTP header called 
+To send an HTTP Basic Auth you must provide an HTTP header called 
 `Authorization` with a value like created by the following pseudo code:
 ```java
 "Basic " + Base64.encode (userName + ":" + password)
 ```
-Please see section on security considerations how to handle BasicAuth proper and secure.
+Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
+
+## Service Group API
 
 * `ServiceGroupInterface`
+    * `GET /{ServiceGroupId}`
+      <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s
+      <br>*Authentication*: none
+    * `GET /complete/{ServiceGroupId}`
+      <br>*Description*: Get a list of all document types and endpoints supported by this particular Service Group.
+      <br>*Authentication*: none
     * `PUT /{ServiceGroupId}`
-      <br>*URL parameters:*
+      <br>*URL parameters*:
         * Optionally you can use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
 
       *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
-      <br>*Description*: create a new service group. All endpoints must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
+      <br>*Description*: create a new service group. **All endpoints** must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
+      <br>*Authentication*: this function requires Basic Auth
       
       *Example body (Peppol style)*:
       ```xml
@@ -73,11 +62,20 @@ Please see section on security considerations how to handle BasicAuth proper and
 
       *Expected body*: none
       <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
+      <br>*Authentication*: this function requires Basic Auth
+
+## Service Metadata API
+
 * `ServiceMetadataInterface`
+    * `GET /{ServiceGroupId}/services/{DocumentTypeId}`
+      <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
+    is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
+      <br>*Authentication*: none
     * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
       <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
       <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
       <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
+      <br>*Authentication*: this function requires Basic Auth
       
       *Example body (Peppol style)*:
       ```xml
@@ -131,13 +129,24 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
       <br>*Expected body*: none.
       <br>*Description*: Delete all participant information for the specified document type
+      <br>*Authentication*: this function requires Basic Auth
     * `DELETE /{ServiceGroupId}/services` (since v5.2.4)
       <br>*Expected body*: none.
       <br>*Description*: Delete all Endpoints and Redirects of the participant
+      <br>*Authentication*: this function requires Basic Auth
+
+
+## Business Card API
+
 * `BusinessCardInterface`
+    * `GET /businesscard/{ServiceGroupId}`
+      <br>*Description*: Get the Business Card associated to the provided service group. This is one of the **mandatory API**s.
+      <br>*Authentication*: none
+      
     * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
       <br>*Description*: Create or update the business card of the specified service group
+      <br>*Authentication*: this function requires Basic Auth
       
       *Example body*:
       ```xml
@@ -153,6 +162,7 @@ Please see section on security considerations how to handle BasicAuth proper and
     * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
       <br>*Expected body*: none.
       <br>*Description*: Delete the business card of the specified service group 
+      <br>*Authentication*: this function requires Basic Auth
 
 ## Exchange API for import and export of data
 
@@ -163,6 +173,8 @@ This set of REST APIs was introduced in version 6.0.0 to improve ease of data ha
     <br>*Description*: Export all Service Groups to XML format v1. Requires a BasicAuth header.
     <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+    
+    *Authentication*: this function requires Basic Auth
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1. Requires a BasicAuth header.
@@ -171,6 +183,8 @@ This set of REST APIs was introduced in version 6.0.0 to improve ease of data ha
 
     *URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+
+    *Authentication*: this function requires Basic Auth
 
 ## Remote Query API
 
@@ -197,7 +211,3 @@ Note: this set of APIs is disabled by default, to avoid that arbitrary users can
 * Query remote BusinessCards
     * `GET /businesscardquery/{ServiceGroupId}`
     * URL parameters: *none*
-
-## Security considerations
-
-This chapter was moved to [[Security]].
