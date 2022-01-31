@@ -4,18 +4,18 @@ The service is implemented as a REST interface.
 See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf) for details on the intention of the REST URL paths.
 
 The implementation contains a few main REST classes, one for each path for which one can make queries:
-  * `/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceGroup*` classes.
+  * `/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceGroup*` classes.
   * `/{ServiceGroupId}/services/{DocumentTypeId}`
-    is implemented in the `com.helger.phoss.smp.rest2.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
-  * `/list/{UserId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorListGet` class.
+    is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
+  * `/list/{UserId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorListGet` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is available in Peppol SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorCompleteServiceGroupGet` class.
+  * `/complete/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorCompleteServiceGroupGet` class.
   <br>**Note**: this interface extends the official specification.
   <br>**Note**: this interface is available in Peppol SMP mode.
   <br>**Note**: this interface is available in BDXR SMP mode from v5.0.4
-  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest2.APIExecutorBusinessCard*` classes.
+  * `/businesscard/{ServiceGroupId}` is implemented in the `com.helger.phoss.smp.rest.APIExecutorBusinessCard*` classes.
   <br>**Note**: this interface extends the official SMP specification.
   <br>**Note**: this interface is required for interoperability with the Peppol Directory.
 
@@ -154,6 +154,23 @@ Please see section on security considerations how to handle BasicAuth proper and
       <br>*Expected body*: none.
       <br>*Description*: Delete the business card of the specified service group 
 
+## Exchange API for import and export of data
+
+This set of REST APIs was introduced in version 6.0.0 to improve ease of data handling.
+
+* Export Service Groups
+  * `GET /exchange/export/all/xml/v1`
+    <br>*Description*: Export all Service Groups to XML format v1. Requires a BasicAuth header.
+    <br>* URL parameters:
+      * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+
+  * `GET /exchange/export/byowner/{UserId}/xml/v1`
+    <br>*Description*: Export all Service Groups owned by the specified user to XML format v1. Requires a BasicAuth header.
+    <br>* Path parameters:
+      * `{UserId}` the login name of the user to export the data from. Must match the user name of the BasicAuth user name.
+    <br>* URL parameters:
+      * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+
 ## Remote Query API
 
 This set of REST APIs was introduced to use the SMP as a single source for all SMP matters.
@@ -178,7 +195,7 @@ Note: this set of APIs is disabled by default, to avoid that arbitrary users can
         * `verifySignature` (type: `boolean`, default: `true`) - if enabled, the digital signature of the SMP response is validated (recommended). If this is disabled, the security is heavily degraded.
 * Query remote BusinessCards
     * `GET /businesscardquery/{ServiceGroupId}`
-    * URL parameters: *none* 
+    * URL parameters: *none*
 
 ## Security considerations
 

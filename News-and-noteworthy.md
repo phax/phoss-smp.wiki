@@ -2,8 +2,9 @@
 
 v6.0.0 - work in progress
 * Changed the Maven group ID from `com.helger` to `com.helger.smp`
-* Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` now
+* Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
 * Updated the predefined names to Peppol Code List v8.0
+* Extended the REST API to all for export of data
 
 v5.5.3 - 2022-01-12
 * [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
