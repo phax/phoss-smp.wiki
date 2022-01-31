@@ -26,143 +26,139 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
 ## Service Group API
 
-* `ServiceGroupInterface`
-    * `GET /{ServiceGroupId}`
-      <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s
-      <br>*Authentication*: none
-    * `GET /complete/{ServiceGroupId}`
-      <br>*Description*: Get a list of all document types and endpoints supported by this particular Service Group.
-      <br>*Authentication*: none
-    * `PUT /{ServiceGroupId}`
-      <br>*URL parameters*:
-        * Optionally you can use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
+* `GET /{ServiceGroupId}`
+  <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s
+  <br>*Authentication*: none
+* `GET /complete/{ServiceGroupId}`
+  <br>*Description*: Get a list of all document types and endpoints supported by this particular Service Group.
+  <br>*Authentication*: none
+* `PUT /{ServiceGroupId}`
+  <br>*URL parameters*:
+    * Optionally you can use `create-in-sml=false` to not create a service group in the SML (since v5.4.0)
 
-      *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
-      <br>*Description*: create a new service group. **All endpoints** must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
-      <br>*Authentication*: this function requires Basic Auth
-      
-      *Example body (Peppol style)*:
-      ```xml
-      <smp:ServiceGroup xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
-        <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
-        <smp:ServiceMetadataReferenceCollection/>
-      </smp:ServiceGroup>
-      ```
-      
-      *Example body (OASIS BDXR1 style)*:
-      ```xml
-      <smp:ServiceGroup xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
-        <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
-        <smp:ServiceMetadataReferenceCollection/>
-      </smp:ServiceGroup>
-      ```
-    * `DELETE /{ServiceGroupId}`
-      <br>*URL parameters:*
-        * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
+  *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
+  <br>*Description*: create a new service group. **All endpoints** must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
+  <br>*Authentication*: this function requires Basic Auth
+  
+  *Example body (Peppol style)*:
+  ```xml
+  <smp:ServiceGroup xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
+    <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
+    <smp:ServiceMetadataReferenceCollection/>
+  </smp:ServiceGroup>
+  ```
+  
+  *Example body (OASIS BDXR1 style)*:
+  ```xml
+  <smp:ServiceGroup xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
+    <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
+    <smp:ServiceMetadataReferenceCollection/>
+  </smp:ServiceGroup>
+  ```
+* `DELETE /{ServiceGroupId}`
+  <br>*URL parameters:*
+    * Optionally you can use `delete-in-sml=false` to not delete a service group in the SML (since v5.4.0)
 
-      *Expected body*: none
-      <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
-      <br>*Authentication*: this function requires Basic Auth
+  *Expected body*: none
+  <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
+  <br>*Authentication*: this function requires Basic Auth
 
 ## Service Metadata API
 
-* `ServiceMetadataInterface`
-    * `GET /{ServiceGroupId}/services/{DocumentTypeId}`
-      <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
-    is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
-      <br>*Authentication*: none
-    * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
-      <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
-      <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
-      <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
-      <br>*Authentication*: this function requires Basic Auth
-      
-      *Example body (Peppol style)*:
-      ```xml
-      <smp:ServiceMetadata xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
-        <smp:ServiceInformation>
-          <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
-          <id:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</id:DocumentIdentifier>
-          <smp:ProcessList>
-            <smp:Process>
-              <id:ProcessIdentifier scheme="cenbii-procid-ubl">urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</id:ProcessIdentifier>
-              <smp:ServiceEndpointList>
-                <smp:Endpoint transportProfile="peppol-transport-as4-v2_0">
-                  <wsa:EndpointReference>
-                    <wsa:Address>http://test.smpserver/as4</wsa:Address>
-                  </wsa:EndpointReference>
-                  <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
-                  <smp:Certificate>blacert</smp:Certificate>
-                  <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
-                  <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
-                </smp:Endpoint>
-              </smp:ServiceEndpointList>
-            </smp:Process>
-          </smp:ProcessList>
-        </smp:ServiceInformation>
-      </smp:ServiceMetadata>
-      ```
-      
-      *Example body (OASIS BDXR1 style)*:
-      ```xml
-      <smp:ServiceMetadata xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
-        <smp:ServiceInformation>
-          <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
-          <smp:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</smp:DocumentIdentifier>
-          <smp:ProcessList>
-            <smp:Process>
-              <smp:ProcessIdentifier scheme="cenbii-procid-ubl">urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</smp:ProcessIdentifier>
-              <smp:ServiceEndpointList>
-                <smp:Endpoint transportProfile="peppol-transport-as4-v2_0">
-                  <smp:EndpointURI>http://test.smpserver/as4</smp:EndpointURI>
-                  <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
-                  <smp:Certificate>YmxhY2VydA==</smp:Certificate>
-                  <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
-                  <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
-                </smp:Endpoint>
-              </smp:ServiceEndpointList>
-            </smp:Process>
-          </smp:ProcessList>
-        </smp:ServiceInformation>
-      </smp:ServiceMetadata>
-      ```
-    * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
-      <br>*Expected body*: none.
-      <br>*Description*: Delete all participant information for the specified document type
-      <br>*Authentication*: this function requires Basic Auth
-    * `DELETE /{ServiceGroupId}/services` (since v5.2.4)
-      <br>*Expected body*: none.
-      <br>*Description*: Delete all Endpoints and Redirects of the participant
-      <br>*Authentication*: this function requires Basic Auth
-
+* `GET /{ServiceGroupId}/services/{DocumentTypeId}`
+  <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
+is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
+  <br>*Authentication*: none
+* `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
+  <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
+  <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
+  <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
+  <br>*Authentication*: this function requires Basic Auth
+  
+  *Example body (Peppol style)*:
+  ```xml
+  <smp:ServiceMetadata xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" xmlns:id="http://busdox.org/transport/identifiers/1.0/">
+    <smp:ServiceInformation>
+      <id:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</id:ParticipantIdentifier>
+      <id:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</id:DocumentIdentifier>
+      <smp:ProcessList>
+        <smp:Process>
+          <id:ProcessIdentifier scheme="cenbii-procid-ubl">urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</id:ProcessIdentifier>
+          <smp:ServiceEndpointList>
+            <smp:Endpoint transportProfile="peppol-transport-as4-v2_0">
+              <wsa:EndpointReference>
+                <wsa:Address>http://test.smpserver/as4</wsa:Address>
+              </wsa:EndpointReference>
+              <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
+              <smp:Certificate>blacert</smp:Certificate>
+              <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
+              <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
+            </smp:Endpoint>
+          </smp:ServiceEndpointList>
+        </smp:Process>
+      </smp:ProcessList>
+    </smp:ServiceInformation>
+  </smp:ServiceMetadata>
+  ```
+  
+  *Example body (OASIS BDXR1 style)*:
+  ```xml
+  <smp:ServiceMetadata xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
+    <smp:ServiceInformation>
+      <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
+      <smp:DocumentIdentifier scheme="busdox-docid-qns">urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</smp:DocumentIdentifier>
+      <smp:ProcessList>
+        <smp:Process>
+          <smp:ProcessIdentifier scheme="cenbii-procid-ubl">urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</smp:ProcessIdentifier>
+          <smp:ServiceEndpointList>
+            <smp:Endpoint transportProfile="peppol-transport-as4-v2_0">
+              <smp:EndpointURI>http://test.smpserver/as4</smp:EndpointURI>
+              <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
+              <smp:Certificate>YmxhY2VydA==</smp:Certificate>
+              <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
+              <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
+            </smp:Endpoint>
+          </smp:ServiceEndpointList>
+        </smp:Process>
+      </smp:ProcessList>
+    </smp:ServiceInformation>
+  </smp:ServiceMetadata>
+  ```
+* `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
+  <br>*Expected body*: none.
+  <br>*Description*: Delete all participant information for the specified document type
+  <br>*Authentication*: this function requires Basic Auth
+* `DELETE /{ServiceGroupId}/services` (since v5.2.4)
+  <br>*Expected body*: none.
+  <br>*Description*: Delete all Endpoints and Redirects of the participant
+  <br>*Authentication*: this function requires Basic Auth
 
 ## Business Card API
 
-* `BusinessCardInterface`
-    * `GET /businesscard/{ServiceGroupId}`
-      <br>*Description*: Get the Business Card associated to the provided service group. This is one of the **mandatory API**s.
-      <br>*Authentication*: none
-      
-    * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
-      <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
-      <br>*Description*: Create or update the business card of the specified service group
-      <br>*Authentication*: this function requires Basic Auth
-      
-      *Example body*:
-      ```xml
-      <BusinessCard xmlns="http://www.peppol.eu/schema/pd/businesscard/20180621/">
-        <ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</ParticipantIdentifier>
-        <BusinessEntity>
-          <Name language="en">Test entity</Name>
-          <CountryCode>AT</CountryCode>
-          <Identifier scheme="iso6523-actorid-upis">12345678912</Identifier>
-        </BusinessEntity>
-      </BusinessCard>
-      ```
-    * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
-      <br>*Expected body*: none.
-      <br>*Description*: Delete the business card of the specified service group 
-      <br>*Authentication*: this function requires Basic Auth
+* `GET /businesscard/{ServiceGroupId}`
+  <br>*Description*: Get the Business Card associated to the provided service group. This is one of the **mandatory API**s.
+  <br>*Authentication*: none
+  
+* `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
+  <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
+  <br>*Description*: Create or update the business card of the specified service group
+  <br>*Authentication*: this function requires Basic Auth
+  
+  *Example body*:
+  ```xml
+  <BusinessCard xmlns="http://www.peppol.eu/schema/pd/businesscard/20180621/">
+    <ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</ParticipantIdentifier>
+    <BusinessEntity>
+      <Name language="en">Test entity</Name>
+      <CountryCode>AT</CountryCode>
+      <Identifier scheme="iso6523-actorid-upis">12345678912</Identifier>
+    </BusinessEntity>
+  </BusinessCard>
+  ```
+* `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
+  <br>*Expected body*: none.
+  <br>*Description*: Delete the business card of the specified service group 
+  <br>*Authentication*: this function requires Basic Auth
 
 ## Exchange API for import and export of data
 
