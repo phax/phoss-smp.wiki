@@ -1,10 +1,10 @@
 # Releases
 
-v6.0.0 - work in progress
-* Changed the Maven group ID from `com.helger` to `com.helger.smp`
+v5.6.0 - work in progress
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
 * Updated the predefined names to Peppol Code List v8.0
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol configurations
+* Improved the security check for Basic Auth users
 * Extended the REST API to support export and import of data
 
 v5.5.3 - 2022-01-12
