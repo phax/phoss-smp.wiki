@@ -166,19 +166,30 @@ This set of REST APIs was introduced in version 6.0.0 to improve ease of data ha
 
 * Export Service Groups
   * `GET /exchange/export/all/xml/v1`
-    <br>*Description*: Export all Service Groups to XML format v1. Requires a BasicAuth header.
+    <br>*Description*: Export all Service Groups to XML format v1.
     <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
     
     *Authentication*: this function requires Basic Auth
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
-    <br>*Description*: Export all Service Groups owned by the specified user to XML format v1. Requires a BasicAuth header.
+    <br>*Description*: Export all Service Groups owned by the specified user to XML format v1.
     <br>*Path parameters:*
-      * `{UserId}` the login name of the user to export the data from. Must match the user name of the BasicAuth user name.
+      * `{UserId}` the login name of the user to export the data from. Must match the user name of the Basic Auth user name.
 
     *URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+
+    *Authentication*: this function requires Basic Auth.
+
+  * `PUT /exchange/import/xml/v1/{UserId}`
+    <br>*Expected body*: The output of a previous SMP data export in XML format v1.
+    <br>*Description*: Import all Service Groups and Business cards contained in the provided XML format v1.
+    <br>*Path parameters:*
+      * `{UserId}` the login name of the user that becomes the owner of the new records. May differ from the one used in Basic Auth.
+
+    *URL parameters:*
+      * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all entries already existing in the SMP will be overwritten.
 
     *Authentication*: this function requires Basic Auth
 
