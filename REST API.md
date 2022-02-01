@@ -182,6 +182,13 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
     *Authentication*: this function requires Basic Auth.
 
+  * `GET /exchange/export/outboundmigip/xml/v1`
+    <br>*Description*: Export all Service Groups that are part of an running outbound migration with state "in progress" to XML format v1.
+    <br>*URL parameters:*
+      * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
+    
+    *Authentication*: this function requires Basic Auth
+
   * `PUT /exchange/import/xml/v1/{UserId}`
     <br>*Expected body*: The output of a previous SMP data export in XML format v1.
     <br>*Description*: Import all Service Groups and Business cards contained in the provided XML format v1.
