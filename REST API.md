@@ -189,7 +189,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `{UserId}` the login name of the user that becomes the owner of the new records. May differ from the one used in Basic Auth.
 
     *URL parameters:*
-      * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all entries already existing in the SMP will be overwritten.
+      * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all Service Groups already existing in the SMP will be overwritten. Service Group overwriting means, deletion of the old Service Group and creation of a new one.
 
     *Authentication*: this function requires Basic Auth
 
