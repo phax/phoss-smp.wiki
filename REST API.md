@@ -162,7 +162,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
 
 ## Exchange API for import and export of data
 
-This set of REST APIs was introduced in version 6.0.0 to improve ease of data handling.
+This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
 * Export Service Groups
   * `GET /exchange/export/all/xml/v1`
