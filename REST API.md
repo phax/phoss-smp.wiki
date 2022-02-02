@@ -168,6 +168,11 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
   <br>*Description*: Start the outbound migration of the provided Service Group ID
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: specific XML containing success and the created migration key, or error and the reason
+
+* `PUT /migration/outbound/cancel/{MigrationId}`
+  <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call
+  <br>*Authentication*: this function requires Basic Auth
+  <br>*Output*: none
   
 
 
