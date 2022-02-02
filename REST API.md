@@ -160,6 +160,17 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Description*: Delete the business card of the specified service group 
   <br>*Authentication*: this function requires Basic Auth
 
+## Migration API migrating participants from and to the SMP
+
+This set of REST APIs was introduced in v5.6.0 to ease migration.
+
+* `PUT /migration/outbound/start/{ServiceGroupId}`
+  <br>*Description*: Start the outbound migration of the provided Service Group ID
+  <br>*Authentication*: this function requires Basic Auth
+  <br>*Output*: specific XML containing success and the created migration key, or error and the reason
+  
+
+
 ## Exchange API for import and export of data
 
 This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
@@ -171,6 +182,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
     
     *Authentication*: this function requires Basic Auth
+    <br>*Output*: SMP export XML
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1.
@@ -181,6 +193,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
     *Authentication*: this function requires Basic Auth.
+    <br>*Output*: SMP export XML
 
   * `GET /exchange/export/outboundmigip/xml/v1`
     <br>*Description*: Export all Service Groups that are part of an running outbound migration with state "in progress" to XML format v1.
@@ -188,6 +201,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
     
     *Authentication*: this function requires Basic Auth
+    <br>*Output*: SMP export XML
 
   * `PUT /exchange/import/xml/v1/{UserId}`
     <br>*Expected body*: The output of a previous SMP data export in XML format v1.
@@ -199,6 +213,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all Service Groups already existing in the SMP will be overwritten. Service Group overwriting means, deletion of the old Service Group and creation of a new one.
 
     *Authentication*: this function requires Basic Auth
+    <br>*Output*: the action log of the import in an XML format
 
 ## Remote Query API
 
@@ -207,7 +222,7 @@ It was introduced in version 5.3.0-RC2.
 
 Note: This set of APIs always uses the same API for querying as it is configured for. So if the SMP is running in "Peppol" mode, all SMP queries will also be in "Peppol" mode. This is currently not customizable.
 
-Note: This set of APIs always uses the same SML configuration as it is configured for. So if your SMP is configurd to use SMK, you can only query other SMK entries. This is currently not customizable.
+Note: This set of APIs always uses the same SML configuration as it is configured for. So if your SMP is configured to use SMK, you can only query other SMK entries. This is currently not customizable.
 
 Note: this set of APIs is disabled by default, to avoid that arbitrary users can use this API to DDOS other SMP servers. To enable these APIs, the configuration property `smp.rest.remote.queryapi.disabled` must be set to `false`.
 
