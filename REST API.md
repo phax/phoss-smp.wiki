@@ -170,7 +170,12 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
   <br>*Output*: specific XML containing success and the created migration key, or error and the reason
 
 * `PUT /migration/outbound/cancel/{MigrationId}`
-  <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call
+  <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call. Cancel aborts the migration. See ".../finalize/..." for the successful finish.
+  <br>*Authentication*: this function requires Basic Auth
+  <br>*Output*: none
+  
+* `PUT /migration/outbound/finalize/{MigrationId}`
+  <br>*Description*: Finalize the outbound migration of the provided Migration ID - one of the results of the "start" call. Successfully finishes the migration. See ".../cancel/..." for the unsuccessful abortion.
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: none
   
