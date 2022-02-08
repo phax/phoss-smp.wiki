@@ -171,18 +171,18 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
   <br>Example success XML message:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<migrationOutboundStartResponse success="true">
+<migrationOutboundResponse success="true">
     <participantID>iso6523-actorid-upis::0000:demo</participantID>
     <migrationKey>abcdef123456</migrationKey>
-</migrationOutboundStartResponse>
+</migrationOutboundResponse>
 ```
 
-* `PUT /migration/outbound/cancel/{MigrationId}`
+* `PUT /migration/outbound/cancel/{ServiceGroupId}`
   <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call. Cancel aborts the migration. See ".../finalize/..." for the successful finish.
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: none
   
-* `PUT /migration/outbound/finalize/{MigrationId}`
+* `PUT /migration/outbound/finalize/{ServiceGroupId}`
   <br>*Description*: Finalize the outbound migration of the provided Migration ID - one of the results of the "start" call. Successfully finishes the migration. This API will delete the Service Group on this SMP. See ".../cancel/..." for the unsuccessful abortion.
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: none
