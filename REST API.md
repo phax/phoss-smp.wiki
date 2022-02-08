@@ -173,7 +173,6 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
 <?xml version="1.0" encoding="UTF-8"?>
 <migrationOutboundStartResponse success="true">
     <participantID>iso6523-actorid-upis::0000:demo</participantID>
-    <migrationID>id000</migrationID>
     <migrationKey>abcdef123456</migrationKey>
 </migrationOutboundStartResponse>
 ```
@@ -184,15 +183,20 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
   <br>*Output*: none
   
 * `PUT /migration/outbound/finalize/{MigrationId}`
-  <br>*Description*: Finalize the outbound migration of the provided Migration ID - one of the results of the "start" call. Successfully finishes the migration. See ".../cancel/..." for the unsuccessful abortion.
+  <br>*Description*: Finalize the outbound migration of the provided Migration ID - one of the results of the "start" call. Successfully finishes the migration. This API will delete the Service Group on this SMP. See ".../cancel/..." for the unsuccessful abortion.
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: none
   
 * `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
-  <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details.
+  <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: some rudimentary XML details on success
-
+  
+* `PUT /migration/inbound`
+  <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
+  <br>*Body*: the XML layout as created from `/migration/outbound/start/`
+  <br>*Authentication*: this function requires Basic Auth
+  <br>*Output*: some rudimentary XML details on success
 
 ## Exchange API for import and export of data
 
