@@ -6,7 +6,9 @@ v5.6.0 - work in progress
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol configurations
 * Improved the security check for Basic Auth users
 * Extended the REST API to support export and import of data
+* Extended the REST API to support migration of participants
 * Import with "overwrite" enabled, does no longer delete the Service Group in the SML but only locally
+* [SQL] Changed a table name for Oracle (Flyway version V16). See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
 
 v5.5.3 - 2022-01-12
 * [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
