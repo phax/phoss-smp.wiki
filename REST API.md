@@ -133,7 +133,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Description*: Delete all Endpoints and Redirects of the participant
   <br>*Authentication*: this function requires Basic Auth
 
-## Business Card API
+## Business Card API - basis for Peppol Directory
 
 * `GET /businesscard/{ServiceGroupId}`
   <br>*Description*: Get the Business Card associated to the provided service group. This is one of the **mandatory API**s.
@@ -160,16 +160,16 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Description*: Delete the business card of the specified service group 
   <br>*Authentication*: this function requires Basic Auth
 
-## Migration API migrating participants from and to the SMP
+## Migration API - migrating participants from and to the SMP
 
-This set of REST APIs was introduced in v5.6.0 to ease migration.
+This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
 * `PUT /migration/outbound/start/{ServiceGroupId}`
   <br>*Description*: Start the outbound migration of the provided Service Group ID
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: specific XML containing success and the created migration key. In case of error, an HTTP status error code is returned.
   <br>Example success XML message:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <migrationOutboundResponse success="true">
     <participantID>iso6523-actorid-upis::0000:demo</participantID>
@@ -194,11 +194,12 @@ This set of REST APIs was introduced in v5.6.0 to ease migration.
   
 * `PUT /migration/inbound`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
-  <br>*Body*: the XML layout as created from `/migration/outbound/start/`
+  <br>This function is specifically designed to ease the migration from phoss SMP to phoss SMP.
+  <br>*Body*: the XML layout as created from `/migration/outbound/start/` 
   <br>*Authentication*: this function requires Basic Auth
   <br>*Output*: some rudimentary XML details on success
 
-## Exchange API for import and export of data
+## Exchange API - import and export of data
 
 This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
