@@ -12,7 +12,8 @@ v5.6.0 - work in progress
 * [SQL] Fixed an error, that by accident the owners of other ServiceGroups were changed. See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
 * [SQL] Changed two columns in table `smp_secuser` from `clob` to `varchar(200)` for Oracle (Flyway v17)
 * The participants migrations pages are now shown, even if the preconditions are not fulfilled. This can be used to view historic data.
-* When deleting a Service Group, all the respective participant migrations are deleted as well
+* Participant migrations can now be deleted from the UI
+* The participant migrations pages now have a "Refresh" button
 
 v5.5.3 - 2022-01-12
 * [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
