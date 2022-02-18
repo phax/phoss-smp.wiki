@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.5.3 (2022-01-12)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.5.4 (2022-02-18)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -70,22 +70,3 @@ Manage Peppol Directory Business Cards:
 
 Edit Peppol Directory Business Cards online: 
 ![Edit Business Cards](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-secure-bc-edit.png)
-
-# CIPA compatibility
-
-The SQL backend is fully compatible with the one used by CIPA, so you can use this SMP server as a replacement. Just adopt the JDBC parameters of this SMP server and your fine.
-
-Internally the structure of the DB meta model was slightly adopted. E.g. the "endpoint reference" is no longer part of the service metadata primary key. Also the "service expiration date" of an endpoint became optional.
-Also please note that old versions of the CIPA SMP server ship with incompatible data types in the .sql file. Please ensure that all columns with the data type `BLOB` are changed to data type `TEXT` (for MySQL).
-
-Compatibility with CIPA SMP 3.x - which is no longer Peppol compliant - or higher is unknown.
-
-# History
-
-This project was initially forked from the CIPA SMP 2.2.3 because I was unhappy with the development. Compared to the CIPA SMP the following enhancements are present in this SMP (status as of 2015):
-* It provides a management GUI where you can create/edit/delete your users, service groups and endpoints.
-* Alternatively to the SQL backend it offers an XML backend which does not require any database and therefore has less operational costs. See [[Configuration]] on how to enable it.
-* It uses [Jersey](https://jersey.java.net/) 2.x instead of the old Jersey 1.x
-* Having real support for SMP redirects - via REST and via the GUI
-  
-Before version 4 of this project two different web applications existed: `peppol-smp-server` which had the SQL backend and `peppol-smp-server-lightweight` which used the XML backend and provided a small management GUI. I decided to merge these two versions to have the advantage of the GUI for both backends.

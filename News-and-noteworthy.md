@@ -2,9 +2,7 @@
 
 v5.6.0 - work in progress
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
-* Updated the predefined names to Peppol Code List v8.0
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol CEF-based configurations
-* Improved the security check for Basic Auth users
 * Extended the REST API to support export and import of data
 * Extended the REST API to support migration of participants
 * Import with "overwrite" enabled, does no longer delete the Service Group in the SML but only locally
@@ -14,6 +12,11 @@ v5.6.0 - work in progress
 * The participants migrations pages are now shown, even if the preconditions are not fulfilled. This can be used to view historic data.
 * Participant migrations can now be deleted from the UI
 * The participant migrations pages now have a "Refresh" button
+
+v5.5.4 - 2022-02-18
+* Updated the predefined names to Peppol Code List v8.0
+* Improved the security check for Basic Auth users
+* [SQL] Updated to PostgreSQL 42.3.3 for security reasons
 
 v5.5.3 - 2022-01-12
 * [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
