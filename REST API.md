@@ -222,6 +222,8 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
     *Authentication*: this function requires Basic Auth.
     <br>*Output*: SMP export XML
+    <br>*Error codes*:
+        * `403` if `{UserId}` does not match the user from authentication
 
   * `GET /exchange/export/specific/{ServiceGroupId}/xml/v1`
     <br>*Description*: Export the specific Service Group to XML format v1.
@@ -233,8 +235,9 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
     *Authentication*: this function requires Basic Auth.
     <br>*Output*: SMP export XML
-    <br>*Status codes*: `400` if `{ServiceGroupId}` is in an invalid format
-    <br>`404` if no such Service Group is contained
+    <br>*Error codes*:
+        * `400` if `{ServiceGroupId}` is in an invalid format
+        * `404` if no such Service Group is contained
 
   * `GET /exchange/export/outboundmigip/xml/v1`
     <br>*Description*: Export all Service Groups that are part of an running outbound migration with state "in progress" to XML format v1.
@@ -255,6 +258,11 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
     *Authentication*: this function requires Basic Auth
     <br>*Output*: the action log of the import in an XML format
+    <br>*Error codes*:
+        * `400` if `{UserId}` refers to an unknown or deleted user
+        * `400` if the provided data cannot be read as XML
+        * `400` if the provided XML format uses the wrong version
+        * `412` if the writable REST API is disabled
 
 ## Remote Query API
 
