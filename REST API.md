@@ -211,6 +211,8 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     
     *Authentication*: this function requires Basic Auth
     <br>*Output*: SMP export XML
+    <br>*Error codes*:
+      * `403` if the authentication header is missing or ill-formed
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1.
@@ -223,7 +225,8 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     *Authentication*: this function requires Basic Auth.
     <br>*Output*: SMP export XML
     <br>*Error codes*:
-        * `403` if `{UserId}` does not match the user from authentication
+      * `403` if the authentication header is missing or ill-formed
+      * `403` if `{UserId}` does not match the user from authentication
 
   * `GET /exchange/export/specific/{ServiceGroupId}/xml/v1`
     <br>*Description*: Export the specific Service Group to XML format v1.
@@ -237,6 +240,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `400` if `{ServiceGroupId}` is in an invalid format
+      * `403` if the authentication header is missing or ill-formed
       * `404` if no such Service Group is contained
 
   * `GET /exchange/export/outboundmigip/xml/v1`
@@ -246,6 +250,8 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     
     *Authentication*: this function requires Basic Auth
     <br>*Output*: SMP export XML
+    <br>*Error codes*:
+      * `403` if the authentication header is missing or ill-formed
 
   * `PUT /exchange/import/xml/v1/{UserId}`
     <br>*Expected body*: The output of a previous SMP data export in XML format v1.
@@ -262,6 +268,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
       * `400` if `{UserId}` refers to an unknown or deleted user
       * `400` if the provided data cannot be read as XML
       * `400` if the provided XML format uses the wrong version
+      * `403` if the authentication header is missing or ill-formed
       * `412` if the writable REST API is disabled
 
 ## Remote Query API
