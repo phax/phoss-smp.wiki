@@ -1,13 +1,13 @@
 # Source specifications
 
-* OpenPEPPOL SMP specification
-  * https://github.com/OpenPEPPOL/peppol-eia/raw/master/1-ICT_Architecture/1-ICT-Transport_Infrastructure/13-ICT-Models/ICT-Transport-SMP_Service_Specification-110.pdf
+* OpenPeppol SMP specification
+  * https://github.com/OpenPEPPOL/edec-specifications/blob/master/releases/smp/ICT-Transport-SMP_Service_Specification-110.pdf
 
 * OASIS BDXR SMP 1.0 specification
   * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/bdx-smp-v1.0-os.pdf
   
 # Major differences
-This section lists the major differences between the OpenPEPPOL SMP specification and the OASIS BDXR 1.0 specification.
+This section lists the major differences between the OpenPeppol SMP specification and the OASIS BDXR 1.0 specification.
 
 * Namespace URI
 * Extension handling
@@ -29,13 +29,13 @@ Additionally the XMLDSig namespace can be used.
 
 ## Extensions
 
-The **PEPPOL** SMP specification allows for 0-1 extensions per ServiceGroup where each extension could only be an XML element.
+The **Peppol** SMP specification allows for 0-1 extensions per ServiceGroup where each extension could only be an XML element.
 
 The **OASIS BDXR** SMP specification allows for 0-n extensions per ServiceGroup and offers a more sophisticated data model so that extensions can be typed. 
 
 ## Data type of Endpoint URI
 
-In the original **PEPPOL** SMP specification the element containing the endpoint URL is defines as follows:
+In the original **Peppol** SMP specification the element containing the endpoint URL is defines as follows:
 `{http://www.w3.org/2005/08/addressing}EndpointReference`
 
 This references a complex data type from the Web Services Addressing 1.0 specification and was technically difficult to handle.
@@ -47,15 +47,16 @@ The **OASIS BDXR** SMP specification changed this to a simple element called `El
 The following cardinalities were changed:
 
 * `Endpoint/RequireBusinessLevelSignature`
-  * PEPPOL: mandatory, no default value
+  * Peppol: mandatory, no default value
   * OASIS: optional, default value `false`
 * `Endpoint/@transportProfile`
-  * PEPPOL: optional (I think by accident)
+  * Peppol: optional (I think by accident)
   * OASIS: mandatory
 
-# Appendix A - PEPPOL XSD
+# Appendix A - Peppol XSD
 
 ## ServiceMetadataPublishingTypes-1.0.xsd
+
 ```xsd
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema id="ServiceMetadataPublishing"
@@ -374,6 +375,7 @@ resource instances.
 ```
 
 ## Identifiers-1.0.xsd
+
 ```xsd
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema id="Identifiers" 
@@ -431,6 +433,7 @@ resource instances.
 ```
 
 ## ws-addr.xsd
+
 ```xsd
 <?xml version="1.0" encoding="utf-8"?>
 <!--
@@ -572,6 +575,7 @@ resource instances.
 ```
 
 # Appendix B - OASIS SMP XSD
+
 ```xsd
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" elementFormDefault="qualified" targetNamespace="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05" id="ServiceMetadataPublishing">

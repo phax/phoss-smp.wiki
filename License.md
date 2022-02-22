@@ -12,7 +12,7 @@ All other projects are new developments and are therefore licensed under the [Ap
 
 ## Licensing up to and incl. v5.0.3
 
-As the PEPPOL SMP server is a derivate from CIPA it must follow the licensing terms of the CIPA SMP server.
+As the Peppol SMP server is a derivate from CIPA it must follow the licensing terms of the CIPA SMP server.
 
 Therefore the projects `peppol-smp-server-library` and `peppol-smp-server-sql` are dually licensed under the [Mozilla Public License 1.1](https://www.mozilla.org/en-US/MPL/1.1/) (MPL 1.1) and the [European Union Public License 1.1](https://joinup.ec.europa.eu/community/eupl/og_page/european-union-public-licence-eupl-v11) (EUPL 1.1).
 

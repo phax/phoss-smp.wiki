@@ -1,12 +1,12 @@
 # Releases
 
-v5.6.0 - work in progress
+v5.6.0 - 2022-02-22
+* [SQL] Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol CEF-based configurations
 * Extended the REST API to support export and import of data
 * Extended the REST API to support migration of participants
 * Import with "overwrite" enabled, does no longer delete the Service Group in the SML but only locally
-* [SQL] Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
 * [SQL] Changed a table name for Oracle (Flyway v16). See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
 * [SQL] Fixed an error, that by accident the owners of other ServiceGroups were changed. See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
 * [SQL] Changed two columns in table `smp_secuser` from `clob` to `varchar(200)` for Oracle (Flyway v17)

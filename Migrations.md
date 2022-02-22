@@ -1,5 +1,25 @@
 Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
 
+# Upgrade from 5.5 to 5.6
+
+## SQL backend
+
+All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
+If you disabled Flyway make sure, your database is compliant to V17 (5.6.0) of the scheme.
+
+See these folders for the DDL scripts:
+* MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
+* PostgreSQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-postgresql
+* Oracle: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-oracle
+
+## XML backend
+
+Nothing to do
+
+## MongoDB backend
+
+Nothing to do
+
 # Upgrade from 5.4 to 5.5
 
 ## SQL backend
@@ -103,7 +123,7 @@ Nothing to do
 
 # Upgrade from v5.0.x to v5.0.4 or newer
 
-It must be ensured that the new truststore (`truststore/complete-truststore.jks`) containing OpenPEPPOL v2 and v3 certificates is used.
+It must be ensured that the new truststore (`truststore/complete-truststore.jks`) containing OpenPeppol v2 and v3 certificates is used.
 
 # Upgrade from v5.0.0 to v5.0.1
 

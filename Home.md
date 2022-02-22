@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.5.4 (2022-02-18)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.6.0 (2022-02-22)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -10,13 +10,12 @@ This is an SMP (Service Metadata Publisher) server to be used in the Peppol eDel
 An SMP is a decentralized registry and can handle the registration for multiple Access Points (APs).
 It is queried upon document exchange for the correct endpoint URL to deliver the document to as well as for the certificate to encrypt the message for the receiver.
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
-phoss SMP supports the following specifications_
+
+phoss SMP supports the following specifications (the differentiation happens in the [[Configuration]] file):
 * [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
 
 Currently (January 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
-
-The differentiation happens in the [[Configuration]] file.
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
@@ -26,8 +25,12 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 
 * Thanks to [Jerry / @jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration
 * Thanks to [David / @dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
+* Thanks to Vladimiras Kovalkovas for helping me provide an Oracle backend
 
 # Screenshots
+
+(from version 5.0.0)
+
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-public.png)
 
