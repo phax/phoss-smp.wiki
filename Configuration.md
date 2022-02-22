@@ -166,20 +166,21 @@ The following settings are only needed, when running the SMP behind a proxy serv
 
 When the **SQL** backend is used, the following properties are also available:
 
-  * **`jdbc.driver`**: The JDBC driver class to be used by JPA. For MySQL use `com.mysql.jdbc.Driver`.
-  * **`jdbc.url`**: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`
-    <br>**Note:** the URL depends on the JDBC driver used!
-  * **`jdbc.user`**: The database user to be used when connecting to the database.
-  * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
-  * **`jdbc.schema`** (since 5.3.0-RC5): The database schema to be used when connecting to the DB. The default value is `smp`.
-  * **`jdbc.schema-create`** (since 5.3.0-RC6): Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
-  * **`target-database`**: The target database type to be used.
-    <br>For MySQL this should be `MySQL`.
-    <br>For PostgreSQL this should be `PostgreSQL` (since 5.3.0).
-    <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
-  * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
-  * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
-  * **`smp.flyway.enabled`** (since 5.4.0): enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
+* **`jdbc.driver`**: The JDBC driver class to be used by JPA. For MySQL use `com.mysql.jdbc.Driver`.
+* **`jdbc.url`**: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`
+  <br>**Note:** the URL depends on the JDBC driver used!
+* **`jdbc.user`**: The database user to be used when connecting to the database.
+* **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
+* **`jdbc.schema`** (since 5.3.0-RC5): The database schema to be used when connecting to the DB. The default value is `smp`.
+* **`jdbc.schema-create`** (since 5.3.0-RC6): Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
+* **`target-database`**: The target database type to be used.
+  <br>For MySQL this should be `MySQL`.
+  <br>For PostgreSQL this should be `PostgreSQL` (since 5.3.0).
+  <br>For Oracle this should be `Oracle` (since 5.6.0).
+  <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
+* **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
+* **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
+* **`smp.flyway.enabled`** (since 5.4.0): enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
   
 ### PostgreSQL specific
 
@@ -194,8 +195,8 @@ When the **XML** backend is used no further configuration properties are availab
 
 When the **MongoDB** backend is used (since v5.2.0), the following properties are also available:
 
-  * **`mongodb.connectionstring`**: The connection string to be used. The most simple one is e.g. `mongodb://localhost`.
-  * **`mongodb.dbname`**: The database name to be used. The recommended value is `phoss-smp`.
+* **`mongodb.connectionstring`**: The connection string to be used. The most simple one is e.g. `mongodb://localhost`.
+* **`mongodb.dbname`**: The database name to be used. The recommended value is `phoss-smp`.
 
 ## Internal error configuration
 
@@ -203,19 +204,19 @@ Since version 5 you can configure internal error handling so that the SMP server
 This works independent of the used backend and can be used with any of them equally.
 Therefore the following configuration properties are available:
 
-  * **`smp.errorhandler.sender.email`**: the sender email address of the internal error email (e.g. `smp@example.org`)
-  * **`smp.errorhandler.sender.name`**: the sender display name of the internal error email. Defaults to `SMP Internal Error Sender`.
-  * **`smp.errorhandler.receiver.email`**: the receiver email address of the internal error email (e.g. `support@example.org`)
-  * **`smp.errorhandler.receiver.name`**: the receiver display name of the internal error email (e.g. `Example Support`)
-  * **`smp.smtp.hostname`**: SMTP hostname to use. Either as domain name or as IP address.
-  * **`smp.smtp.port`**: SMTP server port
-  * **`smp.smtp.username`**: optional SMTP user name
-  * **`smp.smtp.password`**: optional SMTP password
-  * **`smp.smtp.ssl`**: use SMTP SSL connection? Defaults to `false`
-  * **`smp.smtp.starttls`**: use SMTP STARTTLS connection? Defaults to `false`
-  * **`smp.smtp.connectiontimeoutms`**: SMTP server connection timeout in milliseconds. Defaults to `10000` (10 seconds).
-  * **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to `10000` (10 seconds).
-  * **`smp.smtp.debug`**: Emit debug SMTP server output? Defaults to `false`
+* **`smp.errorhandler.sender.email`**: the sender email address of the internal error email (e.g. `smp@example.org`)
+* **`smp.errorhandler.sender.name`**: the sender display name of the internal error email. Defaults to `SMP Internal Error Sender`.
+* **`smp.errorhandler.receiver.email`**: the receiver email address of the internal error email (e.g. `support@example.org`)
+* **`smp.errorhandler.receiver.name`**: the receiver display name of the internal error email (e.g. `Example Support`)
+* **`smp.smtp.hostname`**: SMTP hostname to use. Either as domain name or as IP address.
+* **`smp.smtp.port`**: SMTP server port
+* **`smp.smtp.username`**: optional SMTP user name
+* **`smp.smtp.password`**: optional SMTP password
+* **`smp.smtp.ssl`**: use SMTP SSL connection? Defaults to `false`
+* **`smp.smtp.starttls`**: use SMTP STARTTLS connection? Defaults to `false`
+* **`smp.smtp.connectiontimeoutms`**: SMTP server connection timeout in milliseconds. Defaults to `10000` (10 seconds).
+* **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to `10000` (10 seconds).
+* **`smp.smtp.debug`**: Emit debug SMTP server output? Defaults to `false`
 
 # Example files - XML backend
 
