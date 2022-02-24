@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.6.0 (2022-02-22)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.6.1 (2022-02-24)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -28,8 +28,6 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 * Thanks to Vladimiras Kovalkovas for helping me provide an Oracle backend
 
 # Screenshots
-
-(from version 5.0.0)
 
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-public.png)

@@ -1,5 +1,8 @@
 # Releases
 
+v5.6.1 - 2022-02-24
+* [SQL] Fixed a syntax error in PostgreSQL migration V17. See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
+
 v5.6.0 - 2022-02-22
 * [SQL] Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
