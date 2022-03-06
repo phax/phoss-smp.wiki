@@ -1,5 +1,10 @@
 Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
 
+# Upgrade from 5.6 to 5.7
+
+* The name of the configuration properties for SMP client proxy configuration changed. See https://github.com/phax/peppol-commons#configuration for details.
+* The name of the configuration properties for Directory client configuration changed. See https://github.com/phax/phoss-directory#client-configuration-properties for details.
+
 # Upgrade from 5.5 to 5.6
 
 ## SQL backend
