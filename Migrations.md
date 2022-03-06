@@ -2,8 +2,32 @@ Note: all upgrades from one micro version to another micro version, using the sa
 
 # Upgrade from 5.6 to 5.7
 
+## General
+
 * The name of the configuration properties for SMP client proxy configuration changed. See https://github.com/phax/peppol-commons#configuration for details.
+    * `http.proxyHost` is now `http.proxy.host`
+    * `http.proxyPort` is now `http.proxy.port`
+    * `http.proxyUsername` is now `http.proxy.username`
+    * `http.proxyPassword` is now `http.proxy.password`
+    * `http.nonProxyHosts` is now `http.proxy.nonProxyHosts`
+    * `http.useSystemProperties` is now deprecated
 * The name of the configuration properties for Directory client configuration changed. See https://github.com/phax/phoss-directory#client-configuration-properties for details.
+    * `keystore.type` is now `pdclient.keystore.type`
+    * `keystore.path` is now `pdclient.keystore.path`
+    * `keystore.password` is now `pdclient.keystore.password`
+    * `keystore.key.alias` is now `pdclient.keystore.key.alias`
+    * `keystore.key.password` is now `pdclient.keystore.key.password`
+    * `truststore.type` is now `pdclient.truststore.type`
+    * `truststore.path` is now `pdclient.truststore.path`
+    * `truststore.password` is now `pdclient.truststore.password`
+    * `http.proxyHost` is now `http.proxy.host`
+    * `http.proxyPort` is now `http.proxy.port`
+    * `proxy.username` is now `http.proxy.username`
+    * `proxy.password` is now `http.proxy.password`
+    * `connect.timeout.ms` is now `http.connect.timeout.ms`
+    * `request.timeout.ms` is now `http.request.timeout.ms`
+    * `https.proxyHost` is no longer supported
+    * `https.proxyPort` is no longer supported
 
 # Upgrade from 5.5 to 5.6
 
@@ -65,6 +89,8 @@ Nothing to do
 
 # Upgrade from 5.2 to 5.3
 
+## General
+
 **Before upgrading to 5.3, please make sure that you have 5.2.x running. An update from previous versions may have unexpected side effects.**
 
 * When using the environment variable `DIRECTORY_CLIENT_CONFIG` to locate the `pd-client.properties` file:
@@ -89,6 +115,8 @@ Nothing to do
 Nothing to do
 
 # Upgrade from 5.0 or 5.1 to 5.2
+
+## General
 
 The names of the WAR files changed: 
 * `peppol-smp-server-webapp-sql` &rarr; `phoss-smp-webapp-sql`  
@@ -159,7 +187,7 @@ CREATE TABLE `smp_bce` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='SMP Business Card Entitiy';
 ```
 
-  * There are a couple of new [[Configuration]] items in version 5 which may require customization. For all configuration items sensible default values are used so there is usually no need to change anything. See [[Configuration]] for all the details.
+* There are a couple of new [[Configuration]] items in version 5 which may require customization. For all configuration items sensible default values are used so there is usually no need to change anything. See [[Configuration]] for all the details.
     * **`smp.truststore.path`**: The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
     * **`smp.truststore.password`**: The password used to access the truststore.
     * **`smp.identifiertype`**: determine the identifier types to be used.
