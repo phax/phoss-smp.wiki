@@ -4,6 +4,9 @@ v5.7.0 - work in progress
 * Updated to peppol-commons 8.7.2 (updated SMP client proxy configuration keys). See [[Migrations]] page.
 * Updated to phoss-directory 0.10.0 (updated Directory client proxy configuration keys). See [[Migrations]] page.
 
+v5.6.2 - 2022-03-18
+* SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
+
 v5.6.1 - 2022-02-24
 * [SQL] Fixed a syntax error in PostgreSQL migration V17. See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
 

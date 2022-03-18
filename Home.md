@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.6.1 (2022-02-24)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 5.6.2 (2022-03-18)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -15,7 +15,7 @@ phoss SMP supports the following specifications (the differentiation happens in 
 * [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
 
-Currently (January 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
+Currently (March 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
