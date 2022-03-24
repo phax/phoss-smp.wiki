@@ -322,7 +322,7 @@ target-database = MySQL
 jdbc.read-connections.max = 10
 ```
 
-# pd-client.properties
+# application.properties (formerly pd-client.properties)
 
 ## Configuration file resolution >= 5.3.0
 
@@ -341,6 +341,8 @@ The Peppol Directory (PD)/TOOP Directory client, that can optionally be used ins
 ## Configuration file properties
 
 The following list describes the most relevant configuration items (independent of the version):
+
+Note: the property names will change in release 5.7.0
 
   * **`keystore.type`**: The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
     <br>**Note:** This value corresponds to the value of **`smp.keystore.type`** in `smp-server.properties`
