@@ -1,12 +1,13 @@
 # Source specifications
 
 * OpenPeppol SMP specification
-  * https://github.com/OpenPEPPOL/edec-specifications/blob/master/releases/smp/ICT-Transport-SMP_Service_Specification-110.pdf
+  * https://docs.peppol.eu/edelivery/smp/PEPPOL-EDN-Service-Metadata-Publishing-1.2.0-2021-02-24.pdf
 
 * OASIS BDXR SMP 1.0 specification
   * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/bdx-smp-v1.0-os.pdf
   
-# Major differences
+# Overview differences
+
 This section lists the major differences between the OpenPeppol SMP specification and the OASIS BDXR 1.0 specification.
 
 * Namespace URI
@@ -14,24 +15,26 @@ This section lists the major differences between the OpenPeppol SMP specificatio
 * Data type of endpoint URI
 * Changed cardinalities
 
+Previous to the OpenPeppol SMP specification 1.2.0 the used Canonicalization algorithms was different. In the meantime the algorithm is `http://www.w3.org/2006/12/xml-c14n11` for both.
+
 ## Namespace URI
 
 The **PEPPOPL** SMP specification uses 2 different (self-defined) namespaces in their structures:
 * http://busdox.org/serviceMetadata/publishing/1.0/
 * http://busdox.org/transport/identifiers/1.0/
 
-Additionally WS Addressing and XMLDSig namespaces can be used.
+Additionally WS Addressing and XMLDSig namespaces need to be used.
 
 The **OASIS BDXR** SMP specification uses the following namespace in their structures:
 * http://docs.oasis-open.org/bdxr/ns/SMP/2016/05
 
-Additionally the XMLDSig namespace can be used.
+Additionally the XMLDSig namespace may be used.
 
 ## Extensions
 
-The **Peppol** SMP specification allows for 0-1 extensions per ServiceGroup where each extension could only be an XML element.
+The **Peppol** SMP specification allows for 0-1 extensions per `ServiceGroup` where each extension could only be an XML element.
 
-The **OASIS BDXR** SMP specification allows for 0-n extensions per ServiceGroup and offers a more sophisticated data model so that extensions can be typed. 
+The **OASIS BDXR** SMP specification allows for 0-n extensions per `ServiceGroup` and offers a more sophisticated data model so that extensions can be typed. 
 
 ## Data type of Endpoint URI
 
