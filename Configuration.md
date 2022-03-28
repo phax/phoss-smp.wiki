@@ -118,6 +118,7 @@ The following list describes all the possible configuration items:
 * **`smp.rest.remote.queryapi.disabled`** (since 5.3.0-RC2): this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
 * **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
 * **`smp.status.sql.enabled`** (since 5.4.0): this property can be used to enable or disable the SQL backend specific status items. This is especially relevant as a negative SQL connectivity check can take quite some time, which will contradict the usage of `/smp-status` for health checking purposes.
+* **`smp.status.show.certificate.dates`** (since 5.7.0): if this property is `true`, the status items `smp.certificate.notbefore` and `smp.certificate.notafter` are shown in the `/smp-status` data
 * **`smp.timezone`** (since 5.4.0): this property can be used to set the default time zone in which the SMP operates. By default it is `UTC` (aka Greenwich Mean Time / GMT) but any other time zone name like `Europe/Vienna` is also possible. The exact list of available time zones depends on the Java version that is used. If the provided value is incorrect, the SMP wont start up.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.

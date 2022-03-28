@@ -5,6 +5,7 @@ v5.7.0 - work in progress
 * Updated to phoss-directory 0.10.0 (updated Directory client proxy configuration keys). See [[Migrations]] page.
 * Added experimental support for OASIS BDXR SMP v2 via the new `smp.rest.type` [[Configuration]] value `bdxr2`
 * [SQL] Fixed a syntax error in Oracle migration V15
+* The "not before" and the "not after" dates of the SMP certificate can be shown in the status. See [issue #203](https://github.com/phax/phoss-smp/issues/203) - thanks @jonaswest
 
 v5.6.2 - 2022-03-18
 * SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
