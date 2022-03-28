@@ -26,7 +26,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
 ## Service Group API
 
-* `GET /{ServiceGroupId}`
+* `GET /{ServiceGroupId}` or `GET /bdxr-smp-2/{ServiceGroupId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s
   <br>*Authentication*: none
 * `GET /complete/{ServiceGroupId}`
@@ -48,7 +48,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
   </smp:ServiceGroup>
   ```
   
-  *Example body (OASIS BDXR1 style)*:
+  *Example body (OASIS BDXR SMP v1 style)*:
   ```xml
   <smp:ServiceGroup xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
     <smp:ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</smp:ParticipantIdentifier>
@@ -65,7 +65,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
 ## Service Metadata API
 
-* `GET /{ServiceGroupId}/services/{DocumentTypeId}`
+* `GET /{ServiceGroupId}/services/{DocumentTypeId}` or `GET /bdxr-smp-2/{ServiceGroupId}/services/{DocumentTypeId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
 is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
   <br>*Authentication*: none
@@ -101,7 +101,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   </smp:ServiceMetadata>
   ```
   
-  *Example body (OASIS BDXR1 style)*:
+  *Example body (OASIS BDXR SMP v1 style)*:
   ```xml
   <smp:ServiceMetadata xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05">
     <smp:ServiceInformation>
