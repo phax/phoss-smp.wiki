@@ -11,6 +11,7 @@ v5.7.0 - work in progress
 * [SQL] Improved the SQL syntax support for Oracle
 * Participants previously migrated to another SMP can be migrated again, if necessary. See [issue #209](https://github.com/phax/phoss-smp/issues/209) - thanks @sakasaka19
 * [SQL] Started adding support for DB2 as an SQL backend - thanks @gilescp for providing all the input
+* If an outbound proxy server is configured, that is displayed on the left hand side under the menu
 
 v5.6.2 - 2022-03-18
 * SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
