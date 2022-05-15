@@ -13,6 +13,7 @@ v5.7.0 - work in progress
 * [SQL] Improved the SQL syntax support for Oracle
 * [SQL] Started adding support for DB2 as an SQL backend. **The DB2 support is still considered experimental, so handle with care** - thanks @gilescp for providing all the input
 * [SQL] Added support for multilingual names in Business Cards if created via the import. See [issue #210](https://github.com/phax/phoss-smp/issues/210) - thanks @tmhide
+* [SQL] Removed the length constraint from `smp_service_metadata_red.redirectionUrl`. See [issue #206](https://github.com/phax/phoss-smp/issues/206) - thanks @tmhide
 
 v5.6.2 - 2022-03-18
 * SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
