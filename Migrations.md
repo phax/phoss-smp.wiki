@@ -2,6 +2,19 @@ Note: all upgrades from one micro version to another micro version, using the sa
 
 # Upgrade from 5.6 to 5.7
 
+## SQL backend
+
+All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
+If you disabled Flyway make sure, your database is compliant to V18 (5.7.0) of the scheme.
+
+This version ships with initial support for **DB2**. This DB system is still considered experimental, so **handle with care**.
+
+See these folders for the DDL scripts:
+* MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
+* PostgreSQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-postgresql
+* Oracle: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-oracle
+* DB2: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-db2
+
 ## General
 
 * The name of the configuration properties for SMP client proxy configuration changed. See https://github.com/phax/peppol-commons#configuration for details.
