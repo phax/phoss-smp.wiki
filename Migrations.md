@@ -5,7 +5,7 @@ Note: all upgrades from one micro version to another micro version, using the sa
 ## SQL backend
 
 All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
-If you disabled Flyway make sure, your database is compliant to V18 (5.7.0) of the scheme.
+If you disabled Flyway make sure, your database is compliant to V19 (5.7.0) of the scheme.
 
 This version ships with initial support for **DB2**. This DB system is still considered experimental, so **handle with care**.
 
