@@ -121,6 +121,7 @@ The following list describes all the possible configuration items:
 * **`smp.status.show.certificate.dates`** (since 5.7.0): if this property is `true`, the status items `smp.certificate.notbefore` and `smp.certificate.notafter` are shown in the `/smp-status` data
 * **`smp.timezone`** (since 5.4.0): this property can be used to set the default time zone in which the SMP operates. By default it is `UTC` (aka Greenwich Mean Time / GMT) but any other time zone name like `Europe/Vienna` is also possible. The exact list of available time zones depends on the Java version that is used. If the provided value is incorrect, the SMP wont start up.
 * **`smp.bdxr2.certificate.mimecode`** (since 5.7.0): this property defines the value of the Endpoint Certificate `mimeCode` attribute. The default value is `application/base64`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
+* **`smp.bdxr2.certificate.typecode`** (since 5.7.0): this property defines the value of the Endpoint Certificate `TypeCode` element. The default value is `bdxr-as4-signing-encryption`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
