@@ -1,6 +1,6 @@
 # Releases
 
-v5.7.0 - work in progress
+v5.7.0 - 2022-05-17
 * Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys). See [[Migrations]] page.
 * Updated to phoss-directory 0.10.x (updated Directory client proxy configuration keys). See [[Migrations]] page.
 * Updated to ph-oton 8.4.0 which lead to dropping support for old Internet Explorer versions for the UI.
