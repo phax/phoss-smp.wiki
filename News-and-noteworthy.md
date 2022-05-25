@@ -1,5 +1,8 @@
 # Releases
 
+v5.7.1 - work in progress
+* Updated to peppol-commons 8.7.5 for Peppol Code Lists v8.1
+
 v5.7.0 - 2022-05-17
 * Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys). See [[Migrations]] page.
 * Updated to phoss-directory 0.10.x (updated Directory client proxy configuration keys). See [[Migrations]] page.
