@@ -1,6 +1,7 @@
 # Releases
 
-v5.7.1 - work in progress
+v6.0.0 - work in progress
+* Update the name mapping for predefined document type and process IDs
 * Updated to peppol-commons 8.7.5 for Peppol Code Lists v8.1
 
 v5.7.0 - 2022-05-17
