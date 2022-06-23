@@ -330,7 +330,7 @@ jdbc.read-connections.max = 10
 
 ## Configuration file resolution >= 5.3.0
 
-The Peppol Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `application.properties`. The resolution rules are defined at https://github.com/phax/ph-commons#ph-config
+The Peppol Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `application.properties`. The resolution rules are defined at https://github.com/phax/ph-commons/wiki/ph-config
 
 See [[Migrations]] for details on the update.
 
