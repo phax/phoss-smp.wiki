@@ -2,7 +2,7 @@ This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties
   * `smp-server.properties` for SMP functionality properties
-  * `application.properties (previously `pd-client.properties`) for (Peppol|TOOP) Directory client configuration
+  * `application.properties` (previously `pd-client.properties`) for (Peppol|TOOP|DE4A) Directory client configuration
   
 All files reside by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project.
 All .properties files use ISO-8859-1 as their default encoding.
