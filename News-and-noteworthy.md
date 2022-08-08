@@ -1,8 +1,12 @@
 # Releases
 
 v6.0.0 - work in progress
+
+v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
-* Updated to peppol-commons 8.7.5 for Peppol Code Lists v8.1
+* Updated to peppol-commons 8.7.6 for Peppol Code Lists v8.2
+* [SQL] Fixed a DB2 issue in the V19 migration code
+* [SQL] Updated the PostgreSQL JDBC driver 42.4.1 to fix CVE-2022-31197
 
 v5.7.0 - 2022-05-17
 * Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys). See [[Migrations]] page.
