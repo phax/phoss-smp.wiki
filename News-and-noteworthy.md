@@ -1,6 +1,7 @@
 # Releases
 
 v6.0.0 - work in progress
+* Removed support for Vagrant
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
