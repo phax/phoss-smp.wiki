@@ -2,6 +2,7 @@
 
 v6.0.0 - work in progress
 * Removed support for Vagrant
+* Updated to Flyway 9.x dropping support for MySQL 5.7
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
