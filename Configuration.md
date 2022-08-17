@@ -1,6 +1,7 @@
-This page explains the configuration options for the SMP server.
-It ships with the following configuration files:
-  * `webapp.properties` for user interface properties
+This page explains the configuration options for the SMP server as of version 6.0.0.
+If you need information for phoss SMP version 5.x please see the legacy page [[Configuration V5]].
+
+It supports the following configuration files:
   * `smp-server.properties` for SMP functionality properties
   * `application.properties` (previously `pd-client.properties`) for (Peppol|TOOP|DE4A) Directory client configuration
   
@@ -9,23 +10,25 @@ All .properties files use ISO-8859-1 as their default encoding.
 
 **Note**: since the default Java properties file handling is used to read the configuration 
 file recall that trailing whitespaces of a property name and leading white spaces of a 
-property value are automatically skipped. Trailing whitespaces of a property value are not skipped!
+property value are automatically skipped. **Trailing whitespaces of a property value are not skipped!**
 
 # Database configuration (SQL)
 
 This project was tested with MySQL 5.x and PostgreSQL 13 as a backend and it works without problems.
 Since v5.3.0 the database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
+Since v6.0.0 Flyway version 9.x is used which e.g. does NOT support MySQL 5.7 anymore.
 
 The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
-# webapp.properties
+# Configuration properties
 
-This properties file defines just settings relevant for the web application but not the SMP itself.
-Modifications to this file have no relevant impact on the SMP functionality.
+All configuration properties are resolved according to the rules described in https://github.com/phax/ph-commons/wiki/ph-config
 
-Alternatively the absolute path of this configuration file can be specified by the environment variable `SMP_WEBAPP_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.webapp.properties.path` or `smp.webapp.properties.path` (in that order).
+It is assumed, all properties reside in the file `application.properties` except if otherwise stated.
 
-It contains the following properties:
+## For the UI of phoss SMP
+
+The following properties are supported:
 * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
 * **`global.production`**: overall production mode. If this flag is set to `false` certain functionality not applicable in development environment (like mass mail sending) is disabled. This flag should be set to `true` in production mode.
 * **`global.debugjaxws`** (since 5.0.7): globally enable or disable Webservice API logging. To enable debug logging, set this value to `true`. If set to `false` debug logging is disabled. The default value is `false` and in production systems this should be set to `false` as well. Recommendation: enable this flag only temporarily for debugging purposes.
@@ -83,7 +86,6 @@ and the XML file reference by the property  and `webapp.nicename.processes.path`
   <item id="cenbii-procid-ubl::any-other-id" name="This is a fancy process" deprecated="true" />
 </root>
 ```
-
 
 # smp-server.properties
 
@@ -154,6 +156,10 @@ Since version v5.0.2 the following properties can be managed on the GUI and ther
 * **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
     <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
 * **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+
+## Directory client configuration
+
+See https://github.com/phax/phoss-directory/#client-configuration-properties for all Directory client configuration items
 
 ## HTTP proxy settings
 
@@ -226,7 +232,7 @@ Therefore the following configuration properties are available:
 * **`smp.smtp.sockettimeoutms`**: SMTP server read timeout in milliseconds. Defaults to `10000` (10 seconds).
 * **`smp.smtp.debug`**: Emit debug SMTP server output? Defaults to `false`
 
-# Example files - XML backend
+# Example snippet - XML backend
 
 Example of a development `smp-server.properties` file with XML backend (for easy testing):
 
@@ -268,7 +274,7 @@ sml.active=true
 sml.smpid=TEST-SMP-ID1
 ```
 
-# Example files - SQL backend
+# Example snippet - SQL backend
 
 Example of a development `smp-server.properties` file using a local MySQL database called `smp` without an SML connector (for easy testing):
 
@@ -330,38 +336,3 @@ target-database = MySQL
 jdbc.read-connections.max = 10
 ```
 
-# application.properties (formerly pd-client.properties)
-
-## Configuration file resolution >= 5.3.0
-
-The Peppol Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `application.properties`. The resolution rules are defined at https://github.com/phax/ph-commons/wiki/ph-config
-
-See [[Migrations]] for details on the update.
-
-## Configuration file resolution < 5.3.0
-
-The Peppol Directory (PD)/TOOP Directory client, that can optionally be used inside the SMP also requires a configuration file called `pd-client.properties` (Peppol Directory Client properties). The resolution rules are:
-  1. Check for the value of the system property `peppol.pd.client.properties.path`
-  2. Check for the value of the system property `pd.client.properties.path`
-  3. The filename `private-pd-client.properties` in the root of the classpath
-  4. The filename `pd-client.properties` in the root of the classpath
-
-## Configuration file properties
-
-The following list describes the most relevant configuration items (independent of the version):
-
-Note: the property names will change in release 5.7.0
-
-  * **`keystore.type`**: The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
-    <br>**Note:** This value corresponds to the value of **`smp.keystore.type`** in `smp-server.properties`
-  * **`keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
-    <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
-    <br>**Note:** This value corresponds to the value of **`smp.keystore.path`** in `smp-server.properties`
-  * **`keystore.password`**: The password used to access the key store.
-    <br>**Note:** This value corresponds to the value of **`smp.keystore.password`** in `smp-server.properties`
-  * **`keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
-    <br>**Note:** This value corresponds to the value of **`smp.keystore.key.alias`** in `smp-server.properties`
-  * **`keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `keystore.password`).
-    <br>**Note:** This value corresponds to the value of **`smp.keystore.key.password`** in `smp-server.properties`
- 
-See https://github.com/phax/phoss-directory/#pd-client for further details on the HTTP proxy configuration etc.

@@ -9,6 +9,9 @@ v6.0.0 - work in progress
 * In case of failed logins the response is artificially delayed to complicate brute force attacks
 * Added the configuration property `webapp.security.login.errordetails`
 * Added configuration properties to replace the logo image in the public part
+* The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+* The system properties `peppol.smp.webapp.properties.path` and `smp.webapp.properties.path` are no longer evaluated and will lead to a startup error.
+* The environment variable `SMP_WEBAPP_CONFIG` is no longer evaluated and will lead to a startup error.
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
