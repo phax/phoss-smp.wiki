@@ -1,8 +1,11 @@
 # Releases
 
 v6.0.0 - work in progress
+* Updated to ph-web 9.7.0
+* Updated to Apache Http Client v5.x
 * Removed support for Vagrant
 * Updated to Flyway 9.x dropping support for MySQL 5.7
+* Added the configuration property `webapp.security.login.errordetails`
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
