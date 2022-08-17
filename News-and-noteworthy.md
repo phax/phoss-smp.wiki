@@ -1,11 +1,14 @@
 # Releases
 
 v6.0.0 - work in progress
-* Updated to ph-web 9.7.0
 * Updated to Apache Http Client v5.x
+* Updated to ph-oton 8.4.1
+* Updated to ph-web 9.7.1
 * Removed support for Vagrant
 * Updated to Flyway 9.x dropping support for MySQL 5.7
+* In case of failed logins the response is artificially delayed to complicate brute force attacks
 * Added the configuration property `webapp.security.login.errordetails`
+* Added configuration properties to replace the logo image in the public part
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
