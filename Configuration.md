@@ -11,7 +11,7 @@ property value are automatically skipped. **Trailing whitespaces of a property v
 
 # Database configuration (SQL)
 
-This project was tested with MySQL 5.x and PostgreSQL 13 as a backend and it works without problems.
+This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend and it works without problems.
 Since v5.3.0 the database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
 Since v6.0.0 Flyway version 9.x is used which e.g. does NOT support MySQL 5.7 anymore.
 
@@ -28,36 +28,36 @@ It is assumed, all properties reside in the file `application.properties` except
 The following properties are supported:
 * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
 * **`global.production`**: overall production mode. If this flag is set to `false` certain functionality not applicable in development environment (like mass mail sending) is disabled. This flag should be set to `true` in production mode.
-* **`global.debugjaxws`** (since 5.0.7): globally enable or disable Webservice API logging. To enable debug logging, set this value to `true`. If set to `false` debug logging is disabled. The default value is `false` and in production systems this should be set to `false` as well. Recommendation: enable this flag only temporarily for debugging purposes.
+* **`global.debugjaxws`**: globally enable or disable Webservice API logging. To enable debug logging, set this value to `true`. If set to `false` debug logging is disabled. The default value is `false` and in production systems this should be set to `false` as well. Recommendation: enable this flag only temporarily for debugging purposes.
 * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf` - relative to the web application directory) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production. Make sure the user running the SMP has write access to this folder.
 * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
 * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
-* **`webapp.version`** (only in 4.0.3): the version number indicating the SMP server software version number
-* **`webapp.statistics.persist`** (since 5.2.4): `true` to enable the persistence of usage statistics when shutting down, `false` to not store the statistics. The default value is `true`.
-* **`webapp.startpage.dynamictable`** (since 5.0.2): make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
-* **`webapp.startpage.participants.none`** (since 5.0.4): set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
-* **`webapp.startpage.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
-* **`webapp.directory.name`** (since 5.0.7): set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
-* **`webapp.servicegroups.extensions.show`** (since 5.1.0): `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
-* **`webapp.security.login.errordetails`** (since 6.0.0): enable or disable the display of error details on failed logins via the UI. The default value is `true` for backwards compatibility reasons.
-* **`webapp.public.login.enabled`** (since 5.2.0): `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
-* **`webapp.public.logo.inline`** (since 6.0.0): an optional [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) that contains an image that will be used as the application logo.
-* **`webapp.public.logo.externalurl`** (since 6.0.0): an optional absolute external URL (starting with `http` or `https`) that references an image that will be used as the application logo. If this is used, make sure the CORS HTTP headers are set correctly.
-* **`webapp.public.logo.internalurl`** (since 6.0.0): an optional relative internal URL (starting with `/`) that references an image that will be used as the application logo. If this is used, make sure it is resolved correctly on the application host.
-* **`webapp.public.showappname`** (since 5.5.0): `true` to show application name, application version and supported API on the public page, `false` to hide it. Default is `true`. The information is always shown in the administration part.
-* **`webapp.public.showsource`** (since 5.5.0): `true` to show the link to the GitHub project on the public page, `false` to hide it. Default is `true`. The link to the source is always shown in the administration part.
-* **`webapp.public.showauthor`** (since 5.2.6): `true` to show authorship on the public page, `false` to hide it. Default is `true`. The authorship is always shown in the administration part.
-* **`webapp.nicename.doctypes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
-* **`webapp.nicename.processes.path`** (since 5.2.1): the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
-* **`webapp.imprint.enabled`** (since 5.2.4): `true` to enable the printing of a custom imprint in the footer of every page 
-* **`webapp.imprint.text`** (since 5.2.4): the text to used for the imprint. This setting is mandatory if an imprint should be shown. This is only evaluated if `webapp.imprint.enabled` is set to `true`.
-* **`webapp.imprint.href`** (since 5.2.4): an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
-* **`webapp.imprint.target`** (since 5.2.4): the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
-* **`webapp.imprint.cssclasses`** (since 5.2.4): an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
-* **`http.method.options.disabled`** (since 5.2.6): enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
-* **`csp.enabled`** (since 5.2.6): enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.
-* **`csp.reporting.only`** (since 5.2.6): enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
-* **`csp.reporting.enabled`** (since 5.2.6): enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
+* **`webapp.version`**: the version number indicating the SMP server software version number
+* **`webapp.statistics.persist`**: `true` to enable the persistence of usage statistics when shutting down, `false` to not store the statistics. The default value is `true`.
+* **`webapp.startpage.dynamictable`**: make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
+* **`webapp.startpage.participants.none`**: set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
+* **`webapp.startpage.extensions.show`**: `true` to show the content of the extensions in the public list of contained service groups. Default is `false`.   
+* **`webapp.directory.name`**: set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
+* **`webapp.servicegroups.extensions.show`**: `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
+* **`webapp.security.login.errordetails`**: enable or disable the display of error details on failed logins via the UI. The default value is `true` for backwards compatibility reasons.
+* **`webapp.public.login.enabled`**: `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
+* **`webapp.public.showappname`**: `true` to show application name, application version and supported API on the public page, `false` to hide it. Default is `true`. The information is always shown in the administration part.
+* **`webapp.public.showsource`**: `true` to show the link to the GitHub project on the public page, `false` to hide it. Default is `true`. The link to the source is always shown in the administration part.
+* **`webapp.public.showauthor`**: `true` to show authorship on the public page, `false` to hide it. Default is `true`. The authorship is always shown in the administration part.
+* **`webapp.logo.inline`** (since 6.0.0): an optional [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) that contains an image that will be used as the application logo.
+* **`webapp.logo.externalurl`** (since 6.0.0): an optional absolute external URL (starting with `http` or `https`) that references an image that will be used as the application logo. If this is used, make sure the CORS HTTP headers are set correctly.
+* **`webapp.logo.internalurl`** (since 6.0.0): an optional relative internal URL (starting with `/`) that references an image that will be used as the application logo. If this is used, make sure it is resolved correctly on the application host.
+* **`webapp.nicename.doctypes.path`**: the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
+* **`webapp.nicename.processes.path`**: the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
+* **`webapp.imprint.enabled`**: `true` to enable the printing of a custom imprint in the footer of every page 
+* **`webapp.imprint.text`**: the text to used for the imprint. This setting is mandatory if an imprint should be shown. This is only evaluated if `webapp.imprint.enabled` is set to `true`.
+* **`webapp.imprint.href`**: an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
+* **`webapp.imprint.target`**: the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
+* **`webapp.imprint.cssclasses`**: an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
+* **`http.method.options.disabled`**: enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
+* **`csp.enabled`**: enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.
+* **`csp.reporting.only`**: enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
+* **`csp.reporting.enabled`**: enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
 
 
 ## Custom nice names
@@ -86,58 +86,55 @@ and the XML file reference by the property  and `webapp.nicename.processes.path`
 
 # General SMP service properties
 
-The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
-Alternatively the absolute path of the SMP configuration file can be specified by the environment variable `SMP_SERVER_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path` (in that order).
+The following list describes all the possible configuration items related to the functioning as an SMP server.
 
-The following list describes all the possible configuration items:
-
-* **`smp.backend`**: The backend to be used. Can either be "sql" or "xml". Any other value will result in a startup error.
-* **`smp.keystore.type`** (since 5.0.4): The type of the keystore. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
-* **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store (of type JKS) with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the JKS keystore is located.
-    <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name and the certificate must have the same password as the whole key store!
-* **`smp.keystore.password`**: The password used to access the key store.
-* **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. This alias is used to sign certain response messages.
+* **`smp.backend`**: The backend to be used. Can either be `sql`, `xml` or `mongodb` - depending on the binary you picked. Any other value will result in a startup error.
+* **`smp.keystore.type`**: The type of the keystore. Can either be `JKS`, `PKCS12` or `BCFKS`. The value is case insensitive. The default value is `JKS`.
+* **`smp.keystore.path`**: The classpath - relative to the project - where the Java key store with the SMP certificate is located. An empty directory `src/main/resources/keystore` is present which could contain the key store. In this case the properties entry should start with `keystore/`. This may also be an absolute path to a file where the keystore is located.
+    <br>**Note:** The key store should contain exactly one certificate entry with an arbitrary name (aka alias, see `smp.keystore.key.alias`) and the key should have the same password (see `smp.keystore.key.password`) as the whole key store!
+* **`smp.keystore.password`**: The password used to access the key store as a whole.
+* **`smp.keystore.key.alias`**: The alias of the key within the key store. Is case sensitive and may not be empty. The key behind the alias is used to sign certain response messages.
 * **`smp.keystore.key.password`**: The password of the key with the above specified alias. Should be the same as the password of the whole key store (see `smp.keystore.password`).
-* **`smp.truststore.type`** (since 5.0.4): The type of the trust store. Can either be `JKS` or `PKCS12`. The value is case insensitive. The default value is `JKS`.
-* **`smp.truststore.path`** (since 5.0.0): The classpath - relative to the project - where the Java trust store (of type JKS) with the public certificates of the SMLs to communicate with are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all SML https certificates.
-* **`smp.truststore.password`** (since 5.0.0): The password used to access the truststore. This property is optional.
+* **`smp.truststore.type`**: The type of the trust store. Can either be `JKS`, `PKCS12` or `BCFKS`. The value is case insensitive. The default value is `JKS`.
+* **`smp.truststore.path`**: The classpath - relative to the project - where the trust store with the public certificates of the servers to communicate with (e.g. SML and Directory) are contained. This property is optional. If no trust store path is provided, the SML client caller trusts all TLS certificates.
+* **`smp.truststore.password`**: The password used to access the trust store. This property is optional.
 * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
     This is a flag which may either have the value `true` or `false`.
-    This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via Apache httpd.
-* **`smp.publicurl`** (since 4.1.0): this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd) to pass out the correct name in SMP responses that require absolute URLs.
-* **`smp.publicurl.mode`** (since 5.2.4): determine how the ServiceGroup domain names in the REST calls to GET /{serviceGroup} should be rendered. Possible values are:
+    This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via a reverse proxy (like httpd or nginx).
+* **`smp.publicurl`**: this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd or nginx) to pass out the correct name in SMP responses that require absolute URLs.
+* **`smp.publicurl.mode`**: determine how the ServiceGroup domain names in the REST calls to `GET /{serviceGroup}` should be rendered. Possible values are:
     * `default` - uses the value of the `smp.publicurl` as the domain name
     * `dynamic-participant` - will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution)
-* **`smp.identifiertype`** (since 5.0.0): determine the identifier types to be used. Possible values are (the default is `peppol`):
+* **`smp.identifiertype`**: determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter Peppol rules for identifiers are applied
     * `bdxr`   - the BDXR SMP identifier rules are applied
-* **`smp.rest.type`** (since 5.0.0): this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
+* **`smp.rest.type`**: this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the Peppol SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP v1 specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
     * `bdxr2` (since v5.7.0) - the returned XML data corresponds to the OASIS BDXR SMP v2 specification (XML namespace URIs `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceGroup` and `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceMetadata`)    
-* **`smp.rest.log.exceptions`** (since 5.1.0): this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
-* **`smp.rest.payload.on.error`** (since 5.2.1): this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
-* **`smp.rest.remote.queryapi.disabled`** (since 5.3.0-RC2): this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
-* **`smp.status.enabled`** (since 5.0.6): this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
-* **`smp.status.sql.enabled`** (since 5.4.0): this property can be used to enable or disable the SQL backend specific status items. This is especially relevant as a negative SQL connectivity check can take quite some time, which will contradict the usage of `/smp-status` for health checking purposes.
-* **`smp.status.show.certificate.dates`** (since 5.7.0): if this property is `true`, the status items `smp.certificate.notbefore` and `smp.certificate.notafter` are shown in the `/smp-status` data
-* **`smp.timezone`** (since 5.4.0): this property can be used to set the default time zone in which the SMP operates. By default it is `UTC` (aka Greenwich Mean Time / GMT) but any other time zone name like `Europe/Vienna` is also possible. The exact list of available time zones depends on the Java version that is used. If the provided value is incorrect, the SMP wont start up.
-* **`smp.bdxr2.certificate.mimecode`** (since 5.7.0): this property defines the value of the Endpoint Certificate `mimeCode` attribute. The default value is `application/base64`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
-* **`smp.bdxr2.certificate.typecode`** (since 5.7.0): this property defines the value of the Endpoint Certificate `TypeCode` element. The default value is `bdxr-as4-signing-encryption`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
+* **`smp.rest.log.exceptions`**: this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
+* **`smp.rest.payload.on.error`**: this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
+* **`smp.rest.remote.queryapi.disabled`**: this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
+* **`smp.status.enabled`**: this property can be used to enable or disable the status API at `/smp-status/`. By default the status API is enabled.
+* **`smp.status.sql.enabled`**: this property can be used to enable or disable the SQL backend specific status items. This is especially relevant as a negative SQL connectivity check can take quite some time, which will contradict the usage of `/smp-status` for health checking purposes.
+* **`smp.status.show.certificate.dates`**: if this property is `true`, the status items `smp.certificate.notbefore` and `smp.certificate.notafter` are shown in the `/smp-status` data
+* **`smp.timezone`**: this property can be used to set the default time zone in which the SMP operates. By default it is `UTC` (aka Greenwich Mean Time / GMT) but any other time zone name like `Europe/Vienna` is also possible. The exact list of available time zones depends on the Java version that is used. If the provided value is incorrect, the SMP wont start up.
+* **`smp.bdxr2.certificate.mimecode`**: this property defines the value of the Endpoint Certificate `mimeCode` attribute. The default value is `application/base64`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
+* **`smp.bdxr2.certificate.typecode`**: this property defines the value of the Endpoint Certificate `TypeCode` element. The default value is `bdxr-as4-signing-encryption`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
     <br>**Note:** is only required if the entry `sml.active` is set to `true`.
-* **`sml.smp.ip`** (since 5.0.3): this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
-    <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
-* **`sml.smp.hostname`** (since 5.0.3): this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
-    <br>**Note:** has only effect if the entry `sml.active` is set to `true`.
-* **`sml.connection.timeout.ms`** (since 5.0.4): if this property is present it sets the connection timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.  
-* **`sml.request.timeout.ms`** (since 5.0.4): if this property is present it sets the request timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`. 
+* **`sml.smp.ip`**: this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
+    <br>**Note:** has only effect if the entry `sml.enabled` is set to `true`.
+* **`sml.smp.hostname`**: this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
+    <br>**Note:** has only effect if the entry `sml.enabled` is set to `true`.
+* **`sml.connection.timeout.ms`**: if this property is present it sets the connect timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
+* **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
+    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`. 
 
-## GUI managable
+## GUI managable properties
 
 The following properties can be managed on the GUI.
 The configuration properties are only read initially as the default values.
@@ -152,7 +149,6 @@ Afterwards changes to the configuration properties have no impact on the setting
 * **`smp.directory.integration.enabled`** (since 6.0.0; previously `smp.peppol.directory.integration.enabled`): set this property to `true` to activate the Peppol Directory Business Card Features
 * **`smp.directory.integration.autoupdate`** (since 6.0.0; previously `smp.peppol.directory.integration.autoupdate`): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
 * **`smp.directory.hostname`** (since 6.0.0; previously `smp.peppol.directory.hostname`): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
-
 
 ## Directory client configuration
 
