@@ -1,19 +1,45 @@
 Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
 
-# Upgrade from 5.6 to 5.7
+# Upgrade from 5.7 to 6.0
+
+## General
+
+The configuration system has been updated, so that system properties and environment variables can be used to configure parts of the system.
+The resolution of the new configuration file is described at https://github.com/phax/ph-commons/wiki/ph-config
+
+Now the content of all the previous configuration files should be merged into the single file `application.properties`.
+Just copy all the lines from `webapp.properties` and `smp-server.properties` and **append** it to the existing `application.properties`.
+If you don't have `application.properties` but only `pd-client.properties` (which was obsoleted in v5.3) then 
+  first rename `pd-client.properties` to `applicatio.properties` and then append the contents of the other files.
+The old files `webapp.properties` and `smp-server.properties` can be removed.
+
+The following system properties are no longer supported and their existence will lead to a startup error:
+* `peppol.smp.server.properties.path`
+* `smp.server.properties.path`
+* `peppol.smp.webapp.properties.path`
+* `smp.webapp.properties.path`
+
+The following environment variables are no longer supported and their existence will lead to a startup error:
+* `SMP_SERVER_CONFIG`
+* `SMP_WEBAPP_CONFIG`
+
+Note: for backwards compatibility, the old files with the old names will still be read - this feature will be removed in the next major release.
+
+Support for Vagrant has been removed. Docker support is untouched.
 
 ## SQL backend
 
-All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
-If you disabled Flyway make sure, your database is compliant to V19 (5.7.0) of the scheme.
+Nothing to do
 
-This version ships with initial support for **DB2**. This DB system is still considered experimental, so **handle with care**.
+## XML backend
 
-See these folders for the DDL scripts:
-* MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
-* PostgreSQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-postgresql
-* Oracle: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-oracle
-* DB2: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-db2
+Nothing to do
+
+## MongoDB backend
+
+Nothing to do
+
+# Upgrade from 5.6 to 5.7
 
 ## General
 
@@ -41,6 +67,19 @@ See these folders for the DDL scripts:
     * `request.timeout.ms` is now `http.request.timeout.ms`
     * `https.proxyHost` is no longer supported
     * `https.proxyPort` is no longer supported
+
+## SQL backend
+
+All the necessary changes should be performed automatically using [Flyway](https://flywaydb.org/).
+If you disabled Flyway make sure, your database is compliant to V19 (5.7.0) of the scheme.
+
+This version ships with initial support for **DB2**. This DB system is still considered experimental, so **handle with care**.
+
+See these folders for the DDL scripts:
+* MySQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-mysql
+* PostgreSQL: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-postgresql
+* Oracle: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-oracle
+* DB2: https://github.com/phax/phoss-smp/tree/master/phoss-smp-backend-sql/src/main/resources/db/migrate-db2
 
 # Upgrade from 5.5 to 5.6
 

@@ -12,6 +12,10 @@ v6.0.0 - work in progress
 * The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
 * The system properties `peppol.smp.webapp.properties.path` and `smp.webapp.properties.path` are no longer evaluated and will lead to a startup error.
 * The environment variable `SMP_WEBAPP_CONFIG` is no longer evaluated and will lead to a startup error.
+* The configuration files `private-smp-server.properties` and `smp-server.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+* The system properties `peppol.smp.server.properties.path` and `smp.server.properties.path` are no longer evaluated and will lead to a startup error.
+* The environment variable `SMP_SERVER_CONFIG` is no longer evaluated and will lead to a startup error.
+* The display of certificate information across the administration has been unified
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
