@@ -13,6 +13,8 @@ If you don't have `application.properties` but only `pd-client.properties` (whic
   first rename `pd-client.properties` to `applicatio.properties` and then append the contents of the other files.
 The old files `webapp.properties` and `smp-server.properties` can be removed.
 
+Note: the default encoding of the files changed from `ISO-8859-1` to `UTF-8`.
+
 The following system properties are no longer supported and their existence will lead to a startup error:
 * `peppol.smp.server.properties.path`
 * `smp.server.properties.path`
@@ -29,7 +31,8 @@ Support for Vagrant has been removed. Docker support is untouched.
 
 ## SQL backend
 
-Nothing to do
+Flyway has been updated to the latest version v9.x which does not support MySQL 5.7 anymore.
+Please see the [Flyway Release Notes](https://flywaydb.org/documentation/learnmore/releaseNotes) for all details.
 
 ## XML backend
 

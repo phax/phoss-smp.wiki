@@ -1,12 +1,9 @@
 This page explains the configuration options for the SMP server as of version 6.0.0.
 If you need information for phoss SMP version 5.x please see the legacy page [[Configuration V5]].
 
-It supports the following configuration files:
-  * `smp-server.properties` for SMP functionality properties
-  * `application.properties` (previously `pd-client.properties`) for (Peppol|TOOP|DE4A) Directory client configuration
-  
-All files reside by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project.
-All .properties files use ISO-8859-1 as their default encoding.
+All properties are supposed to be located in the file `application.properties` 
+  which resides by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project.
+The configuration file uses UTF-8 as their default encoding.
 
 **Note**: since the default Java properties file handling is used to read the configuration 
 file recall that trailing whitespaces of a property name and leading white spaces of a 
