@@ -84,7 +84,7 @@ and the XML file reference by the property  and `webapp.nicename.processes.path`
 </root>
 ```
 
-# smp-server.properties
+# General SMP service properties
 
 The SMP service is configured using a single configuration file `src/main/resources/smp-server.properties`.
 Alternatively the absolute path of the SMP configuration file can be specified by the environment variable `SMP_SERVER_CONFIG` (since v5.1.0) or alternatively by the system property `peppol.smp.server.properties.path` or `smp.server.properties.path` (in that order).
@@ -139,20 +139,20 @@ The following list describes all the possible configuration items:
 
 ## GUI managable
 
-Since version v5.0.2 the following properties can be managed on the GUI and therefore the effective values used, may differ from the ones specified in the configuration file:
+The following properties can be managed on the GUI.
+The configuration properties are only read initially as the default values.
+Afterwards changes to the configuration properties have no impact on the settings.
 
-* **`sml.active`**: This field indicates, whether connection to the SML is active or not.
-    This is a flag which may either have the value `true` or `false`.
-    For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant adds, updates or deletes of participants is communicated to the SML which will create the respective DNS entries.
-* **`sml.needed`** (since 5.0.4): This fields triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
-* **`sml.url`** (up to and including 5.0.6): The URL of the SML manage business identifier service. For production purposes (SML) use `https://edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`. For the test-SML (SMK) use the URL `https://acc.edelivery.tech.ec.europa.eu/edelivery-sml/manageparticipantidentifier`.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.
-    <br>**Note:** from v5.0.7 the way how to select SML configurations changed and this flag is obsoleted
 * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
-* **`smp.peppol.directory.integration.enabled`** (since 4.1.2): set this property to `true` to activate the Peppol Directory Business Card Features
-* **`smp.peppol.directory.hostname`** (since 4.1.2): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
-    <br>**Note:** up to and including version 5.0.2 the default value was `http://pyp.helger.com`
-* **`smp.peppol.directory.integration.autoupdate`** (since 5.0.4): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+* **`sml.required`** (since 6.0.0; previously `sml.needed`): This fields indicates, if an SML connection is expected and triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
+* **`sml.enabled`** (since 6.0.0; previously `sml.active`): This field indicates, whether connection to the SML is active or not.
+    This is a flag which may either have the value `true` or `false`.
+    For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant creations, updates or deletions of participants are communicated to the SML which will create/modify/delete the respective DNS entries.
+* **`smp.directory.integration.required`** (since 6.0.0; previously `smp.peppol.directory.integration.required`): This fields indicates, if a Directory connection is expected and triggers the display of warnings if the Directory connection is disabled. If this field is `true` and `smp.peppol.directory.integration.enabled` field is `false` warnings are displayed on the UI.
+* **`smp.directory.integration.enabled`** (since 6.0.0; previously `smp.peppol.directory.integration.enabled`): set this property to `true` to activate the Peppol Directory Business Card Features
+* **`smp.directory.integration.autoupdate`** (since 6.0.0; previously `smp.peppol.directory.integration.autoupdate`): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+* **`smp.directory.hostname`** (since 6.0.0; previously `smp.peppol.directory.hostname`): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
+
 
 ## Directory client configuration
 

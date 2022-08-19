@@ -27,6 +27,14 @@ The following environment variables are no longer supported and their existence 
 
 Note: for backwards compatibility, the old files with the old names will still be read - this feature will be removed in the next major release.
 
+The following configuration properties, that are the defaults for the settings, have been renamed:
+* `sml.needed` &rarr; `sml.required`
+* `sml.active` &rarr; `sml.enabled`
+* `smp.peppol.directory.integration.required` &rarr; `smp.directory.integration.required`
+* `smp.peppol.directory.integration.enabled` &rarr; `smp.directory.integration.enabled`
+* `smp.peppol.directory.integration.autoupdate` &rarr; `smp.directory.integration.autoupdate`
+* `smp.peppol.directory.hostname` &rarr; `smp.directory.hostname`
+
 Support for Vagrant has been removed. Docker support is untouched.
 
 ## SQL backend
