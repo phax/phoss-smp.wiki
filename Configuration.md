@@ -1,15 +1,32 @@
-This page explains the configuration options for the SMP server as of version 6.0.0.
-If you need information for phoss SMP version 5.x please see the legacy page [[Configuration V5]].
+This page explains the configuration options for the **SMP server version 6.x**.
+If you need information for **phoss SMP version 5.x** please see the legacy page [[Configuration V5]].
 
-All properties are supposed to be located in the file `application.properties` 
-  which resides by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project.
+All properties are supposed to be located in the file `application.properties` which resides by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project (which is `WEB-INF/classes` in the compiled version).
 The configuration file uses UTF-8 as their default encoding.
+
+All configuration properties are resolved according to the rules described in https://github.com/phax/ph-commons/wiki/ph-config
 
 **Note**: since the default Java properties file handling is used to read the configuration 
 file recall that trailing whitespaces of a property name and leading white spaces of a 
 property value are automatically skipped. **Trailing whitespaces of a property value are not skipped!**
 
-# Database configuration (SQL)
+**Table of Contents**
+
+* [Database Configuration (SQL)](#db)
+* [General Configuration](#config)
+* [SMP Frontend Configuration](#frontend)
+* [SMP Backend Configuration](#backend)
+* [GUI Managable Settings](#ui)
+* [Directory Client Configuration](#directory)
+* [HTTP Proxy Configuration](#httpproxy)
+* [Type of Backend specific configurations](#backendtype)
+    * [SQL Backend Specific Configuration](#sql)
+        * [PostgreSQL Specific Configuration](#postgresql)
+    * [XML Backend Specific Configuration](#xml)
+    * [MongoDB Backend Specific Configuration](#mongodb)
+* [Internal Error Handling Configuration](#internalerror)
+
+# <a name="db"></a>Database Configuration (SQL)
 
 This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend and it works without problems.
 Since v5.3.0 the database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
@@ -17,18 +34,18 @@ Since v6.0.0 Flyway version 9.x is used which e.g. does NOT support MySQL 5.7 an
 
 The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
-# Configuration properties
+# <a name="general"></a> General Configuration
 
-All configuration properties are resolved according to the rules described in https://github.com/phax/ph-commons/wiki/ph-config
+This section contains some general purpose configuration properties
 
-It is assumed, all properties reside in the file `application.properties` except if otherwise stated.
-
-## For the UI of phoss SMP
-
-The following properties are supported:
 * **`global.debug`**: overall debug mode. This enables additional checks that should not be executed every time (e.g. because they are slow or because they are spamming the logfile etc.). This flag has no impact on the logging level! This flag should be set to `true` in development mode, but to `false` in production mode. The value of this field is internally maintained in class `com.helger.commons.debug.GlobalDebug`.
 * **`global.production`**: overall production mode. If this flag is set to `false` certain functionality not applicable in development environment (like mass mail sending) is disabled. This flag should be set to `true` in production mode.
 * **`global.debugjaxws`**: globally enable or disable Webservice API logging. To enable debug logging, set this value to `true`. If set to `false` debug logging is disabled. The default value is `false` and in production systems this should be set to `false` as well. Recommendation: enable this flag only temporarily for debugging purposes.
+
+# <a name="frontend"></a> SMP Frontend Configuration
+
+This section contains the configuration properties that are focuses on the frontend of phoss SMP
+
 * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf` - relative to the web application directory) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production. Make sure the user running the SMP has write access to this folder.
 * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
 * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
@@ -59,7 +76,7 @@ The following properties are supported:
 * **`csp.reporting.only`**: enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
 * **`csp.reporting.enabled`**: enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
 
-# General SMP service properties
+# <a name="backend"></a> SMP Backend Configuration
 
 The following list describes all the possible configuration items related to the functioning as an SMP server.
 
@@ -109,7 +126,7 @@ The following list describes all the possible configuration items related to the
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`. 
 
-## GUI managable properties
+## <a name="gui"></a> GUI managable settings
 
 The following properties can be managed on the GUI.
 The configuration properties are only read initially as the default values.
@@ -121,17 +138,18 @@ Afterwards changes to the configuration properties have no impact on the setting
     This is a flag which may either have the value `true` or `false`.
     For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant creations, updates or deletions of participants are communicated to the SML which will create/modify/delete the respective DNS entries.
 * **`smp.directory.integration.required`** (since 6.0.0; previously `smp.peppol.directory.integration.required`): This fields indicates, if a Directory connection is expected and triggers the display of warnings if the Directory connection is disabled. If this field is `true` and `smp.peppol.directory.integration.enabled` field is `false` warnings are displayed on the UI.
-* **`smp.directory.integration.enabled`** (since 6.0.0; previously `smp.peppol.directory.integration.enabled`): set this property to `true` to activate the Peppol Directory Business Card Features
-* **`smp.directory.integration.autoupdate`** (since 6.0.0; previously `smp.peppol.directory.integration.autoupdate`): automatically update the Peppol Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
-* **`smp.directory.hostname`** (since 6.0.0; previously `smp.peppol.directory.hostname`): the fully qualified host name of the Peppol Directory server. Defaults to `https://directory.peppol.eu`.
+* **`smp.directory.integration.enabled`** (since 6.0.0; previously `smp.peppol.directory.integration.enabled`): set this property to `true` to activate the Directory Business Card Features
+* **`smp.directory.integration.autoupdate`** (since 6.0.0; previously `smp.peppol.directory.integration.autoupdate`): automatically update the Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
+* **`smp.directory.hostname`** (since 6.0.0; previously `smp.peppol.directory.hostname`): the fully qualified host name of the Directory server. Defaults to `https://directory.peppol.eu`.
 
-## Directory client configuration
+# <a name="directory"></a> Directory Client Configuration
 
 See https://github.com/phax/phoss-directory/#client-configuration-properties for all Directory client configuration items
 
-## HTTP proxy settings
+# <a name="httpproxy"></a> HTTP Proxy Configuration
 
-The following settings are only needed, when running the SMP behind a proxy server. They are available since version v5.0.7:
+The following settings are only needed, when running the SMP behind a proxy server.
+These properties e.g. affect the communication with the SML and the Directory.
 
 * **`http.proxyHost`**: Proxy host name or IP address for HTTP connections
 * **`http.proxyPort`**: Port number of the proxy host to use for HTTP connections
@@ -142,9 +160,11 @@ The following settings are only needed, when running the SMP behind a proxy serv
 
 **Note**: make sure to set both `http.` and `https.` properties - this is related to the target server to connect and not the hosting of the SMP.
 
-**Note**: If Peppol Directory is used, ensure that your `pd-client.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
+**Note**: If Directory is used, ensure that your `application.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
 
-## SQL backend specific
+# <a name="backendtype"></a> Type of Backend specific configurations
+
+## <a name="sql"></a> SQL Backend Specific Configuration
 
 When the **SQL** backend is used, the following properties are also available:
 
@@ -164,25 +184,25 @@ When the **SQL** backend is used, the following properties are also available:
 * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
 * **`smp.flyway.enabled`** (since 5.4.0): enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
   
-### PostgreSQL specific
+### <a name="postgresql"></a> PostgreSQL Specific Configuration
 
 For usage with the SMP you need to create a Database manually as well as a Login (matching the configuration items `jdbc.user` and `jdbc.password`) that needs the privilege "Can login" on that Database.
 If the configuration `jdbc.schema-create` is set to `false` you also need to create the Schema (matching the configuration item `jdbc.schema`) inside the Database before you can start.
 
-## XML backend specific
+## <a name="xml"></a> XML Backend Specific Configuration
 
 When the **XML** backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
 
-## MongoDB backend specific
+## <a name="mongodb"></a> MongoDB Backend Specific Configuration
 
 When the **MongoDB** backend is used (since v5.2.0), the following properties are also available:
 
 * **`mongodb.connectionstring`**: The connection string to be used. The most simple one is e.g. `mongodb://localhost`.
 * **`mongodb.dbname`**: The database name to be used. The recommended value is `phoss-smp`.
 
-## Internal error configuration
+# <a name="internalerror"></a> Internal Error Handling Configuration
 
-Since version 5 you can configure internal error handling so that the SMP server tries to send an email in case an internal error occurs.
+An internal error handling can be configured, so that the SMP server tries to send an email in case an internal error occurs.
 This works independent of the used backend and can be used with any of them equally.
 Therefore the following configuration properties are available:
 
