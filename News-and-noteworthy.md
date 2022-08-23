@@ -17,6 +17,7 @@ v6.0.0 - work in progress
 * The environment variable `SMP_SERVER_CONFIG` is no longer evaluated and will lead to a startup error.
 * The display of certificate information across the administration has been unified
 * The operations "Register SMP at SML", "Update registration of SMP at SML" and "Delete SMP from SML" are now on separate pages instead of one page with tabs
+* Endpoints without Endpoint URLs won't create invalid XML anymore with the BDXR1 REST API
 
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
