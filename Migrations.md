@@ -1,4 +1,4 @@
-Note: all upgrades from one micro version to another micro version, using the same major and minor version, should be "drop-in replacements", except noted otherwise. 
+Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
 # Upgrade from 5.7 to 6.0
 
@@ -7,11 +7,12 @@ Note: all upgrades from one micro version to another micro version, using the sa
 The configuration system has been updated, so that system properties and environment variables can be used to configure parts of the system.
 The resolution of the new configuration file is described at https://github.com/phax/ph-commons/wiki/ph-config
 
-Now the content of all the previous configuration files should be merged into the single file `application.properties`.
+Now the content of all the previous configuration files **should be merged** into the single file `application.properties`.
 Just copy all the lines from `webapp.properties` and `smp-server.properties` and **append** it to the existing `application.properties`.
 If you don't have `application.properties` but only `pd-client.properties` (which was obsoleted ages ago in v5.3) then 
   first rename `pd-client.properties` to `application.properties` and then append the contents of the other files.
 The old files `webapp.properties` and `smp-server.properties` can be removed.
+For the sake of backwards compatibility, the old files are still read - this feature will be removed in the next major release.
 
 Note: the default encoding of the files changed from `ISO-8859-1` to `UTF-8`.
 
