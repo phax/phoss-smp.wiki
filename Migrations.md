@@ -9,8 +9,8 @@ The resolution of the new configuration file is described at https://github.com/
 
 Now the content of all the previous configuration files should be merged into the single file `application.properties`.
 Just copy all the lines from `webapp.properties` and `smp-server.properties` and **append** it to the existing `application.properties`.
-If you don't have `application.properties` but only `pd-client.properties` (which was obsoleted in v5.3) then 
-  first rename `pd-client.properties` to `applicatio.properties` and then append the contents of the other files.
+If you don't have `application.properties` but only `pd-client.properties` (which was obsoleted ages ago in v5.3) then 
+  first rename `pd-client.properties` to `application.properties` and then append the contents of the other files.
 The old files `webapp.properties` and `smp-server.properties` can be removed.
 
 Note: the default encoding of the files changed from `ISO-8859-1` to `UTF-8`.

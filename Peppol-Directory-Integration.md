@@ -1,23 +1,14 @@
-This page describes what to do to enable Peppol Directory Integration in the Peppol SMP Server.
+This page describes what to do to enable Peppol Directory Integration in the phoss SMP Server.
 
-To see more of the Peppol Directory software look at [peppol-directory GitHub project](https://github.com/phax/peppol-directory).
+To see more of the phoss Directory software look at [phoss-directory GitHub project](https://github.com/phax/phoss-directory).
 
 ## REST API
-The details on the Peppol Directory specific API are on the [[REST API]] page.
 
-## Database update
-The details of the expected database tables can be found on the [[Upgrade Guide V5]] page.
+The details on the phoss Directory specific API are on the [[REST API]] page.
 
-## Configuration
-### smp-server.properties
-Note: since v5.0.0-rc1 the settings presented here can be modified directly in the GUI.
+## SMP Configuration
 
-Add the following properties to `smp-server.properties`:
-  * **`smp.peppol.directory.integration.enabled=true`**: enable the integration
-  * **`smp.peppol.directory.hostname=https://directory.peppol.eu`**: the host name of the Peppol Directory server. This is the default value if you don't set the property. The current default value is just temporary as this is the "demo" server.
-    <br>*Note:* the default value before v5.0.3 was `http://pyp.helger.com`.
+All the Directory related properties in the SMP server can be configured directly via the SMP UI.
+See the [Configuration](Configuration.md#ui) section for details.
   
-See [[Configuration]] for further details.
-  
-### pd-client.properties
-The details of the Peppol Directory client configuration file `pd-client.properties` can be found in the respective [[Configuration]] section. 
+Additionally the [Configuration](Configuration.md#directory) section contains configuration properties for the Directory client itself.

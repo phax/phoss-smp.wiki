@@ -13,13 +13,13 @@ property value are automatically skipped. **Trailing whitespaces of a property v
 **Table of Contents**
 
 * [Database Configuration (SQL)](#db)
-* [General Configuration](#config)
+* [General Configuration](#general)
 * [SMP Frontend Configuration](#frontend)
 * [SMP Backend Configuration](#backend)
-* [GUI Managable Settings](#ui)
+* [GUI Managable Settings](#gui)
 * [Directory Client Configuration](#directory)
 * [HTTP Proxy Configuration](#httpproxy)
-* [Type of Backend specific configurations](#backendtype)
+* [Type of Backend Specific Configuration](#backendtype)
     * [SQL Backend Specific Configuration](#sql)
         * [PostgreSQL Specific Configuration](#postgresql)
     * [XML Backend Specific Configuration](#xml)
@@ -28,11 +28,12 @@ property value are automatically skipped. **Trailing whitespaces of a property v
 
 # <a name="db"></a>Database Configuration (SQL)
 
-This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend and it works without problems.
-Since v5.3.0 the database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
-Since v6.0.0 Flyway version 9.x is used which e.g. does NOT support MySQL 5.7 anymore.
+This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend and it works without problems. Additionally phoss SMP was tested with particular instances of Oracle and DB2 but the author cannot provide any real support for these database systems.
 
-The database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
+The database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
+Since v6.0.0 the latest Flyway version (9.x at the time of writing) is used which e.g. does NOT support MySQL 5.7 anymore.
+
+Note: The MySQL database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
 # <a name="general"></a> General Configuration
 
@@ -104,7 +105,7 @@ The following list describes all the possible configuration items related to the
 * **`smp.rest.type`**: this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the Peppol SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP v1 specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
-    * `bdxr2` (since v5.7.0) - the returned XML data corresponds to the OASIS BDXR SMP v2 specification (XML namespace URIs `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceGroup` and `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceMetadata`)    
+    * `bdxr2` - the returned XML data corresponds to the OASIS BDXR SMP v2 specification (XML namespace URIs `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceGroup` and `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceMetadata`)    
 * **`smp.rest.log.exceptions`**: this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
 * **`smp.rest.payload.on.error`**: this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
 * **`smp.rest.remote.queryapi.disabled`**: this property enables or disables the availability of the remote query API, that allows to query remote SMPs for all document types, service information and business cards. By default this is disabled.
@@ -162,7 +163,7 @@ These properties e.g. affect the communication with the SML and the Directory.
 
 **Note**: If Directory is used, ensure that your `application.properties` file also contains the respective HTTP proxy configuration items as outlined in https://github.com/phax/phoss-directory/#pd-client
 
-# <a name="backendtype"></a> Type of Backend specific configurations
+# <a name="backendtype"></a> Type of Backend Specific Configuration
 
 ## <a name="sql"></a> SQL Backend Specific Configuration
 
@@ -173,12 +174,13 @@ When the **SQL** backend is used, the following properties are also available:
   <br>**Note:** the URL depends on the JDBC driver used!
 * **`jdbc.user`**: The database user to be used when connecting to the database.
 * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
-* **`jdbc.schema`** (since 5.3.0-RC5): The database schema to be used when connecting to the DB. The default value is `smp`.
-* **`jdbc.schema-create`** (since 5.3.0-RC6): Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
+* **`jdbc.schema`**: The database schema to be used when connecting to the DB. The default value is `smp`.
+* **`jdbc.schema-create`**: Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
 * **`target-database`**: The target database type to be used.
   <br>For MySQL this should be `MySQL`.
-  <br>For PostgreSQL this should be `PostgreSQL` (since 5.3.0).
-  <br>For Oracle this should be `Oracle` (since 5.6.0).
+  <br>For PostgreSQL this should be `PostgreSQL`
+  <br>For Oracle this should be `Oracle`
+  <br>For DB2 this should be `DB2`
   <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
 * **`jdbc.execution-time-warning.enabled`** (since 5.0.6): enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
 * **`jdbc.execution-time-warning.ms`** (since 5.0.6): the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
@@ -191,11 +193,11 @@ If the configuration `jdbc.schema-create` is set to `false` you also need to cre
 
 ## <a name="xml"></a> XML Backend Specific Configuration
 
-When the **XML** backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property in the `webapp.properties` file.
+When the **XML** backend is used no further configuration properties are available. The XML data is stored in the directory denoted by the `webapp.datapath` property.
 
 ## <a name="mongodb"></a> MongoDB Backend Specific Configuration
 
-When the **MongoDB** backend is used (since v5.2.0), the following properties are also available:
+When the **MongoDB** backend is used, the following properties are also available:
 
 * **`mongodb.connectionstring`**: The connection string to be used. The most simple one is e.g. `mongodb://localhost`.
 * **`mongodb.dbname`**: The database name to be used. The recommended value is `phoss-smp`.

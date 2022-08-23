@@ -32,9 +32,15 @@ Up to v5.1.2 the structure was as following. Version 5.2.0 introduced the new pr
 * `peppol-smp-server-webapp-xml` (since v5.0.1) the main web application configured to use the XML backend
 
 # Configuration
-Before you launch the application for the first time, you might want to configure it. Please read [[Configuration]] for all details. For development it is recommended to leave the file `webapp.properties` as it is. Only the `smp-server.properties` must be modified. For sanity reasons the SMP server first looks for a file called `private-smp-server.properties` before `smp-server.properties` is read so the "private-" file has precedence. I use this to have my production properties separated from my development properties.
+
+Before you launch the application for the first time, you might want to configure it. Please read [[Configuration]] for all details.
+For development the default `application.properties` file **should not** be modified. 
+Instead a new file `private-application.properties` (in `src/main/resources`) should be created that only contains the changed properties (like the keystore and truststore configuration).
+Due to the configuration property resolution, entries in `private-application.properties` have precedence over the ones in `application.properties`.
+This feature is meant to easily separate production properties from development properties.
 
 # Running locally
+
 The `peppol-smp-server-webapp-xml` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
 You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration. Instead run the class `com.helger.peppol.smpserver.standalone.RunInJettySMPSERVER_XML` which spawns an embedded Jetty and launches the application. By default the SMP listens on `http://localhost:90`. In case port 90 is already used on your machine, simple edit the line `setPort (90)` in the `RunInJettySMPSERVER_XML` class. To stop the running Jetty gracefully you may execute `com.helger.peppol.smpserver.standalone.JettyStopSMPSERVER_XML` from within Eclipse. Alternatively you may simply kill the running application and restart it.
 

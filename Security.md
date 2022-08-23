@@ -28,15 +28,15 @@ Currently the following predefined paths are available outside the minimum REST 
 * /resbundle
 * /robots.txt
 * /secure
-* /smp-cspreporting (since 5.2.6)
+* /smp-cspreporting
 * /smp-status
 * /stream
 
 ### Application Configuration
 
-Additionally the following configuration items are deemed to be security relevant:
+Additionally the following [[Configuration]] properties are deemed to be security relevant:
 
-In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#webappproperties):
+Frontend related:
 * `global.debug` - set to `false` for less logging
 * `global.debugjaxws` - set to `false` for less logging
 * `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
@@ -45,14 +45,15 @@ In [webapp.properties](https://github.com/phax/phoss-smp/wiki/Configuration#weba
 * `csp.enabled` - set this to `true` to enable the Content Security Policy
 * `csp.enabled.reporting` - set this to `false` to avoid that the server gets eventually swamped with CSP reports
 
-In [smp-server.properties](https://github.com/phax/phoss-smp/wiki/Configuration#smp-serverproperties):
+Backend related:
 * `smp.keystore.*` - defines the SMP secret key store
 * `smp.truststore.*` - defines the SMP public trust store
 * `smp.rest.log.exceptions` - set to `false` for less logging
 * `smp.rest.payload.on.error` - set to `false` to not send payload back on error
 * `smp.rest.remote.queryapi.disabled` - set to `true` to avoid that your SMP can be used to DDOS other SMPs
 * `smp.status.enabled` - set to `false` to not allow access to SMP server status information
+* `smpclient.truststore.*` - defines the SMP client public trust store
 
-In [pd-client.properties](https://github.com/phax/phoss-smp/wiki/Configuration#pd-clientproperties)
-* `keystore.*` - defines the Directory client secret key store
-* `truststore.*` - defines the Directory client public trust store
+Directory related:
+* `pdclient.keystore.*` - defines the Directory client secret key store
+* `pdclient.truststore.*` - defines the Directory client public trust store

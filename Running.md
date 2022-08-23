@@ -11,6 +11,7 @@ To login to the management area use the username `admin@helger.com` and the pass
 ## Peppol SMP specification
 
 According to the Peppol specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally https **MUST NOT** be used for the GET requests defined by the SMP specification (because the responses are electronically signed anyway).
+See the [latest Peppol SMP Specification](https://docs.peppol.eu/edelivery/) for confirmation.
 
 ## OASIS SMP specification
 
@@ -32,21 +33,18 @@ Please see the special requirements for different application servers before dep
 
 # Production configuration
 
-You may use the default WAR file for your SMP server if you specify the absolute paths to `webapp.properties` and `smp-server.properties` via the respective system properties `peppol.smp.webapp.properties.path` (or `smp.webapp.properties.path`) and `peppol.smp.server.properties.path` (or `smp.server.properties.path`) when you start your application server. See [[Configuration]] for the content of the configuration files.
+You may use the default WAR file for your SMP server if you specify the absolute paths to the `application.properties` configuration via the respective system properties `config.resource`, `config.resources`, `config.file` or `config.url` when you start your application server.
+See https://github.com/phax/ph-commons/wiki/ph-config for the details of the configuration resolution logic.
+See [[Configuration]] for the content of the SMP configuration file.
 
-Example system parameters where both files are in directory `/var/smpserver/`: 
-
-```
--Dpeppol.smp.webapp.properties.path=/var/smpserver/webapp.properties
--Dpeppol.smp.server.properties.path=/var/smpserver/smp-server.properties
-```
-
-If the Peppol Directory integration is enabled you may want to add the path to the `pd-client.properties` also via system parameters like this:
+Example system properties when the file resides in directory `/var/smpserver/`: 
 
 ```
--Dpeppol.pd.client.properties.path=/var/smpserver/pd-client.properties
+-Dconfig.file=/var/smpserver/application.properties
 ```
 
-Please note that in case of external properties files *all* data paths in the configuration files must also be specified *absolute*.
+If the Directory integration is enabled, the Directory configuration should reside in the same file.
+
+Note: in case of external properties files *all* data paths in the configuration files (like keystore or truststore paths) **should** be specified *absolute*.
 
 See also [security related configuration items](Security#application-configuration). 

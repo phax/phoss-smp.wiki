@@ -1,4 +1,4 @@
-An XML file referenced by the property `webapp.nicename.doctypes.path` (for document types) must look like this to be usable:
+An XML file referenced by the [[Configuration]] property `webapp.nicename.doctypes.path` (for document types) must look like this to be usable:
 
 ```xml
 <root type="doctypeid">
@@ -9,9 +9,7 @@ An XML file referenced by the property `webapp.nicename.doctypes.path` (for docu
 </root>
 ```
 
-Note: the format for Document Type IDs was extended in v5.2.4 to allow the definition of allowed processes for a certain document type.
-
-and the XML file reference by the property  and `webapp.nicename.processes.path` (for processes) looks basically the same:
+and the XML file reference by the [[Configuration]] property `webapp.nicename.processes.path` (for processes) looks basically the same:
 
 ```xml
 <root type="processid">
