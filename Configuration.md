@@ -47,8 +47,8 @@ The following properties are supported:
 * **`webapp.logo.inline`** (since 6.0.0): an optional [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) that contains an image that will be used as the application logo.
 * **`webapp.logo.externalurl`** (since 6.0.0): an optional absolute external URL (starting with `http` or `https`) that references an image that will be used as the application logo. If this is used, make sure the CORS HTTP headers are set correctly.
 * **`webapp.logo.internalurl`** (since 6.0.0): an optional relative internal URL (starting with `/`) that references an image that will be used as the application logo. If this is used, make sure it is resolved correctly on the application host.
-* **`webapp.nicename.doctypes.path`**: the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
-* **`webapp.nicename.processes.path`**: the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file.
+* **`webapp.nicename.doctypes.path`**: the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file. See also [[Custom Nice Names]].
+* **`webapp.nicename.processes.path`**: the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file. See also [[Custom Nice Names]].
 * **`webapp.imprint.enabled`**: `true` to enable the printing of a custom imprint in the footer of every page 
 * **`webapp.imprint.text`**: the text to used for the imprint. This setting is mandatory if an imprint should be shown. This is only evaluated if `webapp.imprint.enabled` is set to `true`.
 * **`webapp.imprint.href`**: an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
@@ -58,31 +58,6 @@ The following properties are supported:
 * **`csp.enabled`**: enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.
 * **`csp.reporting.only`**: enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
 * **`csp.reporting.enabled`**: enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
-
-
-## Custom nice names
-
-An XML file referenced by the property `webapp.nicename.doctypes.path` (for document types) must look like this to be usable:
-
-```xml
-<root type="doctypeid">
-  <item id="busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2::ApplicationResponse##urn:fdc:peppol.eu:poacc:trns:catalogue_response:3::2.1" name="Peppol Catalogue Response transaction 3.0" deprecated="false">
-    <procid scheme="cenbii-procid-ubl" value="urn:fdc:peppol.eu:poacc:bis:catalogue_only:3" />
-  </item>
-  <item id="busdox-docid-qns::any-other-id" name="This is the fancy document type" deprecated="true" />
-</root>
-```
-
-Note: the format for Document Type IDs was extended in v5.2.4 to allow the definition of allowed processes for a certain document type.
-
-and the XML file reference by the property  and `webapp.nicename.processes.path` (for processes) looks basically the same:
-
-```xml
-<root type="processid">
-  <item id="cenbii-procid-ubl::urn:fdc:peppol.eu:2017:poacc:billing:01:1.0" name="Peppol BIS 5A" deprecated="false" />
-  <item id="cenbii-procid-ubl::any-other-id" name="This is a fancy process" deprecated="true" />
-</root>
-```
 
 # General SMP service properties
 

@@ -9,6 +9,7 @@
   * [[Status API]]
 * [[Configuration]]
   * [[Certificate setup]]
+  * [[Custom Nice Names]]
   * [[Peppol Directory Integration]]
   * [[Peppol AS4]]
 * [[Running]]
