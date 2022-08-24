@@ -2,11 +2,13 @@
 
 v6.0.0 - work in progress
 * Updated to Apache Http Client v5.x
+* Updated to ph-commmons 10.2.0
 * Updated to ph-oton 8.4.1
 * Updated to ph-web 9.7.1
 * Removed support for Vagrant
 * Updated to Flyway 9.x dropping support for MySQL 5.7
 * In case of failed logins the response is artificially delayed to complicate brute force attacks
+* The system used to configuration item was updated so that only 1 configuration file is needed and variables are supported
 * Added the configuration property `webapp.security.login.errordetails`
 * Added configuration properties to replace the logo image in the public part
 * The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
