@@ -8,15 +8,15 @@ v6.0.0 - work in progress
 * Removed support for Vagrant
 * Updated to Flyway 9.x dropping support for MySQL 5.7
 * In case of failed logins the response is artificially delayed to complicate brute force attacks
-* The system used to configuration item was updated so that only 1 configuration file is needed and variables are supported
 * Added the configuration property `webapp.security.login.errordetails`
 * Added configuration properties to replace the logo image in the public part
-* The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
-* The system properties `peppol.smp.webapp.properties.path` and `smp.webapp.properties.path` are no longer evaluated and will lead to a startup error.
-* The environment variable `SMP_WEBAPP_CONFIG` is no longer evaluated and will lead to a startup error.
-* The configuration files `private-smp-server.properties` and `smp-server.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
-* The system properties `peppol.smp.server.properties.path` and `smp.server.properties.path` are no longer evaluated and will lead to a startup error.
-* The environment variable `SMP_SERVER_CONFIG` is no longer evaluated and will lead to a startup error.
+* The system used to configuration item was updated so that only one configuration file is needed and variables are supported
+    * The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+    * The system properties `peppol.smp.webapp.properties.path` and `smp.webapp.properties.path` are no longer evaluated and will lead to a startup error.
+    * The environment variable `SMP_WEBAPP_CONFIG` is no longer evaluated and will lead to a startup error.
+    * The configuration files `private-smp-server.properties` and `smp-server.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+    * The system properties `peppol.smp.server.properties.path` and `smp.server.properties.path` are no longer evaluated and will lead to a startup error.
+    * The environment variable `SMP_SERVER_CONFIG` is no longer evaluated and will lead to a startup error.
 * The display of certificate information across the administration has been unified
 * The operations "Register SMP at SML", "Update registration of SMP at SML" and "Delete SMP from SML" are now on separate pages instead of one page with tabs
 * Endpoints without Endpoint URLs won't create invalid XML anymore with the BDXR1 REST API
