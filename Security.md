@@ -41,6 +41,7 @@ Frontend related:
 * `global.debugjaxws` - set to `false` for less logging
 * `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
 * `webapp.public.login.enabled` - set this to `false` to disable the display of the "Login" button in the public part
+* `webapp.security.login.errordetails` (since 6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.)
 * `http.method.options.disabled` - set this to `false` to disable the support for the HTTP OPTIONS verb
 * `csp.enabled` - set this to `true` to enable the Content Security Policy
 * `csp.enabled.reporting` - set this to `false` to avoid that the server gets eventually swamped with CSP reports
