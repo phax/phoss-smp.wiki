@@ -1,5 +1,8 @@
 # Releases
 
+v6.0.0 - work in progress
+* Added a configuration property that disables the display of the "Administration / Monitoring / Sessions" page
+
 v6.0.0-RC1 - 2022-08-26
 * Updated to Apache Http Client v5.x
 * Updated to ph-commmons 10.2.0
