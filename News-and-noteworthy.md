@@ -2,6 +2,8 @@
 
 v6.0.0 - work in progress
 * Added a configuration property that disables the display of the "Administration / Monitoring / Sessions" page
+* Extended the list of known DE4A trusted certificates
+* Changed the CEF contact email address from `CEF-EDELIVERY-SUPPORT@...` to `EC-EDELIVERY-SUPPORT@...`
 
 v6.0.0-RC1 - 2022-08-26
 * Updated to Apache Http Client v5.x
