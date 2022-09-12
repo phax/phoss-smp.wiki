@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 5.7.1 (2022-08-08)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 6.0.0 (2022-09-12)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -14,8 +14,9 @@ The endpoint URL depends on the participant identifier, the document type identi
 phoss SMP supports the following specifications (the differentiation happens in the [[Configuration]] file):
 * [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
+* [OASIS BDXR SMP specification 2.0](http://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/)
 
-Currently (March 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
+Currently (September 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
 
 Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
 
@@ -27,7 +28,7 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 * Thanks to [David / @dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
 * Thanks to Vladimiras Kovalkovas for helping me provide an Oracle backend
 
-# Screenshots
+# Screenshots (from v5.x)
 
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-public.png)

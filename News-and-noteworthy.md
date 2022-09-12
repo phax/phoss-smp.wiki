@@ -1,6 +1,6 @@
 # Releases
 
-v6.0.0 - work in progress
+v6.0.0 - 2022-09-12
 * Added a configuration property that disables the display of the "Administration / Monitoring / Sessions" page
 * Extended the list of known DE4A trusted certificates
 * Changed the CEF contact email address from `CEF-EDELIVERY-SUPPORT@...` to `EC-EDELIVERY-SUPPORT@...`
