@@ -1,5 +1,8 @@
 # Releases
 
+v6.0.1 - 2022-09-13
+* Added a configuration property that disables the usage of Markdown in system messages at "Administration / Monitoring / Sessions" page
+
 v6.0.0 - 2022-09-12
 * Added a configuration property that disables the display of the "Administration / Monitoring / Sessions" page
 * Extended the list of known DE4A trusted certificates
