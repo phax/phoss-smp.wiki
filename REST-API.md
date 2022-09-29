@@ -20,7 +20,7 @@ Note: all writing REST APIs can be disabled in the configuration file using the 
 To send an HTTP Basic Auth you must provide an HTTP header called 
 `Authorization` with a value like created by the following pseudo code:
 ```java
-"Basic " + Base64.encode (userName + ":" + password)
+"Basic " + Base64.encode (email + ":" + password)
 ```
 Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
 
