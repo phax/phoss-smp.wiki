@@ -1,5 +1,10 @@
 # Releases
 
+v6.0.2 - 2022-10-04
+* Updated to Log4J 2.19.0
+* Fixed an exception on login, when a non-existing user tries to login (regression since 6.0.0)
+* [SQL] Updated to Flyway 9.4.0
+
 v6.0.1 - 2022-09-13
 * Added a configuration property that disables the usage of Markdown in system messages at "Administration / Monitoring / Sessions" page
 
