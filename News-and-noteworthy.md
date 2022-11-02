@@ -1,5 +1,9 @@
 # Releases
 
+v6.0.3 - work in progress
+* Updated to peppol-commons 8.8.1
+* Deprecated SMP transport profiles `busdox-transport-as2-ver1p0` (Peppol AS2 v1) and `busdox-transport-as2-ver2p0` (Peppol AS2 v2)
+
 v6.0.2 - 2022-10-04
 * Updated to Log4J 2.19.0
 * Fixed an exception on login, when a non-existing user tries to login (regression since 6.0.0)
