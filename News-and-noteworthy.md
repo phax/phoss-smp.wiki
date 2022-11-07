@@ -1,5 +1,8 @@
 # Releases
 
+v6.0.4 - 2022-11-14
+* [SQL] Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
+
 v6.0.3 - 2022-11-07
 * Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
 * Updated to peppol-commons 8.8.1
