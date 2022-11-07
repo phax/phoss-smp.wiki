@@ -4,6 +4,7 @@ v6.0.3 - 2022-11-07
 * Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
 * Updated to peppol-commons 8.8.1
 * Deprecated SMP transport profiles `busdox-transport-as2-ver1p0` (Peppol AS2 v1) and `busdox-transport-as2-ver2p0` (Peppol AS2 v2)
+* [SQL] Updated to Flyway 9.7.0
 
 v6.0.2 - 2022-10-04
 * Updated to Log4J 2.19.0
