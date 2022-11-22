@@ -96,7 +96,7 @@ The following list describes all the possible configuration items related to the
 * **`smp.forceroot`**: It indicates, whether all internal paths should be forced to root ("/").
     This is a flag which may either have the value `true` or `false`.
     This is especially helpful, when the application runs in a Tomcat application context (e.g. "/smp") but is proxied to a different domain via a reverse proxy (like httpd or nginx).
-* **`smp.publicurl`**: this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd or nginx) to pass out the correct name in SMP responses that require absolute URLs.
+* **`smp.publicurl`**: this optional property allows you to define the absolute server URL by which the SMP is accessible from the outside. This is helpful when the SMP runs on an application server (like Tomcat) that is proxied by a web server (like httpd or nginx) to pass out the correct name in SMP responses that require absolute URLs. This URL should *NOT* end with `/public`.
 * **`smp.publicurl.mode`**: determine how the ServiceGroup domain names in the REST calls to `GET /{serviceGroup}` should be rendered. Possible values are:
     * `default` - uses the value of the `smp.publicurl` as the domain name
     * `dynamic-participant` - will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution)
