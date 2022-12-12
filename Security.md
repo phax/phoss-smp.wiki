@@ -15,10 +15,6 @@ readable by third-parties because of the underlying transport security.
 This is something that is currently technically not available but should be used as a convention 
 when running an SMP with this implementation.
 
-For a future release it may be of value when the modifying actions are presented with a separate 
-path prefix (e.g. `/secure`) which can than easily be used to forward all HTTP request 
-on `/secure/*` to HTTPS automatically.
-
 Currently the following predefined paths are available outside the minimum REST API:
 * /ajax
 * /error
