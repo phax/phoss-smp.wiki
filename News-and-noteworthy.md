@@ -1,5 +1,10 @@
 # Releases
 
+v6.0.5 - 2022-12-15
+* [SQL] Updated to Flyway 9.10.0
+* [SQL] Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
+* [SQL] Updated to Google ProtoBuf 3.21.12 for security reasons (CVE-2022-3509)
+
 v6.0.4 - 2022-11-14
 * [SQL] Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
 
