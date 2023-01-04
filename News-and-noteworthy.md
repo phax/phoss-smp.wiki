@@ -1,5 +1,9 @@
 # Releases
 
+v6.0.6 - work in progress
+* Migrated web.xml to use Servlet API 3.0 XSD
+* Fixed XSI schemalocation for Oracle XSD in weblogic.xml
+
 v6.0.5 - 2022-12-15
 * [SQL] Updated to Flyway 9.10.0
 * [SQL] Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
