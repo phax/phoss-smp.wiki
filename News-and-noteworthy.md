@@ -3,6 +3,7 @@
 v6.0.6 - work in progress
 * Migrated web.xml to use Servlet API 3.0 XSD
 * Fixed XSI schemalocation for Oracle XSD in weblogic.xml
+* Updated the known names to eDEC Code List v8.3
 
 v6.0.5 - 2022-12-15
 * [SQL] Updated to Flyway 9.10.0
