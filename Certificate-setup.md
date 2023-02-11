@@ -12,6 +12,8 @@ The following prerequisites must be fulfilled to create the certificate:
 
 1. Ensure Java 1.8 or later is installed
 1. Download KeyStore Explorer - see https://keystore-explorer.org/
+1. Since KeyStore Explorer v5.5.2 there is a new setting "PKCS#12 Encryption". Ensure to set this to "legacy".
+![Set PKCS#12 Encryption to Legacy](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-kse-pkcs12-legacy.png)
 1. Open your existing Peppol SMP certificate in KeyStore Explorer
 1. Double click on the single entry (alias) and verify, that the "Certificate Hierarchy" contains a tree of 2 certificates. If your certificates does not contain a hierarchy of 2, *don't* follow this guide.
 ![Certificate Hierarchy of 2](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-cert-chain2.png)
