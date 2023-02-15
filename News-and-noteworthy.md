@@ -1,9 +1,11 @@
 # Releases
 
-v6.0.6 - work in progress
+v6.0.6 - 2023-02-15
 * Migrated web.xml to use Servlet API 3.0 XSD
-* Fixed XSI schemalocation for Oracle XSD in weblogic.xml
-* Updated the known names to eDEC Code List v8.3
+* Fixed XSI schemaLocation for Oracle XSD in weblogic.xml
+* Updated the known names to eDEC Code List v8.3.1
+* Fixed an ArrayIndexOutOfBoundsException when a single $ character is contained in a configuration property with variable resolution enabled. See [issue #234](https://github.com/phax/phoss-smp/issues/234) - thanks @Kristieb
+* Beautified the Certificate Information page to spot errors quicker
 
 v6.0.5 - 2022-12-15
 * [SQL] Updated to Flyway 9.10.0
