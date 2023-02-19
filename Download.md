@@ -7,6 +7,8 @@ The HEAD revision is directly visible at [phoss-smp GitHub page](https://github.
 The last released version and old versions are available on the [GitHub releases](https://github.com/phax/phoss-smp/releases) page.
 See [[Building]] page for details on the source building process.
 
+phoss SMP is developed under Windows but should not be limited to it.
+
 ## Binary releases
 
 Binary releases of the SMP server are available on [GitHub releases](https://github.com/phax/phoss-smp/releases) page as well
@@ -19,5 +21,4 @@ The WAR file contains all relevant dependencies (JAR files) but requires [[Confi
 
 ## Docker images
 
-Since v5.0.2 default Docker images are available.
-Further information is available on the [[Docker]] page.
+Default Docker images are available. information is available on the [[Docker]] page.

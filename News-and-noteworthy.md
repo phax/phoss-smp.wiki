@@ -1,5 +1,7 @@
 # Releases
 
+v6.0.7 - work in progress
+
 v6.0.6 - 2023-02-15
 * Migrated web.xml to use Servlet API 3.0 XSD
 * Fixed XSI schemaLocation for Oracle XSD in weblogic.xml

@@ -16,9 +16,11 @@ phoss SMP supports the following specifications (the differentiation happens in 
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
 * [OASIS BDXR SMP specification 2.0](http://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/)
 
-Currently (September 2022), **more than 50% of all Peppol production SMPs run phoss SMP**
+Currently (February 2023), **more than 50% of all Peppol production SMPs run phoss SMP**
 
-Note: this Wiki only refers to the SMP Server version 5. Earlier versions are not touched and it is strongly recommended to update to the latest version!  
+For a quick start guide to setup an SMP for Peppol: see the step by step tutorial in https://github.com/phax/phoss-smp/tree/master/docs
+
+Note: this Wiki always refers to the latest SMP server only.  
 
 If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com).
 
