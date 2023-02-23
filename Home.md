@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 6.0.6 (2023-02-15)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 6.0.7 (2023-02-23)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -12,7 +12,7 @@ It is queried upon document exchange for the correct endpoint URL to deliver the
 The endpoint URL depends on the participant identifier, the document type identifier, the process identifier and the used transport protocol.
 
 phoss SMP supports the following specifications (the differentiation happens in the [[Configuration]] file):
-* [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/ICT-Transport-SMP_Service_Specification-110.pdf)
+* [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/smp/PEPPOL-EDN-Service-Metadata-Publishing-1.2.0-2021-02-24.pdf)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
 * [OASIS BDXR SMP specification 2.0](http://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/)
 
