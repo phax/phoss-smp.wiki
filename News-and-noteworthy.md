@@ -1,12 +1,15 @@
 # Releases
 
-v6.0.7 - work in progress
+v6.0.7 - 2023-02-23
+* Updated to Log4J 2.20.0
+* Support for "User Tokens" for authentication at the REST API were added. That can be used as a replacement for BasicAuth. That makes the usage of the REST API more secure. See [issue #196](https://github.com/phax/phoss-smp/issues/196) - thanks @sakasaka19
+* [SQL] Updated to Flyway 9.15.0
 
 v6.0.6 - 2023-02-15
 * Migrated web.xml to use Servlet API 3.0 XSD
 * Fixed XSI schemaLocation for Oracle XSD in weblogic.xml
 * Updated the known names to eDEC Code List v8.3.1
-* Fixed an ArrayIndexOutOfBoundsException when a single $ character is contained in a configuration property with variable resolution enabled. See [issue #234](https://github.com/phax/phoss-smp/issues/234) - thanks @Kristieb
+* Fixed an ArrayIndexOutOfBoundsException when a single `$` character is contained in a configuration property with variable resolution enabled. See [issue #234](https://github.com/phax/phoss-smp/issues/234) - thanks @Kristieb
 * Beautified the Certificate Information page to spot errors quicker
 
 v6.0.5 - 2022-12-15

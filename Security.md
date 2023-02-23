@@ -9,6 +9,8 @@ Even though HTTP BasicAuth is used this is not really added security, as the use
 are only Base64 encoded - which is easily decodable - and are therefore vulnerable to 
 Man in the Middle attacks.
 
+Since v6.0.7 also a Bearer token can be used to identify a user. That is deemed to be more secure, as this token can only be used for the API.
+
 The recommended scenario is to *additionally* configure the SMP to run on HTTPS (on any port other than 80), 
 and do the modifying actions only via HTTPS. BasicAuth is required anyway but the data is not 
 readable by third-parties because of the underlying transport security.

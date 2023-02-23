@@ -15,14 +15,33 @@ As the SMP itself running without transport security these modifying methods req
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
-### Basic Auth
+### Authorization
+
+#### Basic Auth
 
 To send an HTTP Basic Auth you must provide an HTTP header called 
 `Authorization` with a value like created by the following pseudo code:
+
 ```java
 "Basic " + Base64.encode (email + ":" + password)
 ```
+
 Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
+
+#### Bearer Token (since v6.0.7)
+
+As HTTP Basic Auth requires to send nearly a plain text password as part of the HTTP transmission the Bearer Token is an alternative.
+
+The Bearer Token to be used can be created in the Administration interface in the page "Administration | Security | User Tokens".
+Each User Token is uniquely assigned to a user and can hence be used to execute actions on this users behalf.
+The benefit of the User Token is, that it can ONLY be used for the API. The token can not be used to login to the user interface.
+Each token can easily be revoked or recreated in case a token got compromised.
+
+The HTTP header `Authorization` MUST be used with the `Bearer` scheme like shown in the following example:
+
+```
+Authorization: Bearer your-token-here
+```
 
 ## Service Group API
 
