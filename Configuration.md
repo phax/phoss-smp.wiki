@@ -73,6 +73,7 @@ This section contains the configuration properties that are focuses on the front
 * **`webapp.imprint.target`**: the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
 * **`webapp.imprint.cssclasses`**: an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
 * **`webapp.page.admin.monitoring.sessions.disabled`** (since 6.0.0): disables the availability of the "Administration | Monitoring | Sessions" page, that may be deemed insecure due to having session IDs in the URL. By default is is enabled.
+* **`webapp.page.admin.sysinfo.envvars.disabled`** (since 6.0.8): disables the availability of the "Administration | System Information | Environment Variables" page, that may be deemed insecure due to having secrets in env Vars. By default is is enabled.
 * **`webapp.systemmsg.usemarkdown`** (since 6.0.1): enables or disables the usage of Markdown (MD) for system messages. By default is is `true`.  
 * **`http.method.options.disabled`**: enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
 * **`csp.enabled`**: enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.

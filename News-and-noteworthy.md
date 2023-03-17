@@ -1,5 +1,8 @@
 # Releases
 
+v6.0.8 - work in progress
+* Added new configuration property to disable the display of the Environment Variable page (`webapp.page.admin.sysinfo.envvars.disabled`). See [issue #236](https://github.com/phax/phoss-smp/issues/236) - thanks @smahieu87
+
 v6.0.7 - 2023-02-23
 * Updated to Log4J 2.20.0
 * Support for "User Tokens" for authentication at the REST API were added. That can be used as a replacement for BasicAuth. That makes the usage of the REST API more secure. See [issue #196](https://github.com/phax/phoss-smp/issues/196) - thanks @sakasaka19
