@@ -2,6 +2,7 @@
 
 v6.0.8 - work in progress
 * Added new configuration property to disable the display of the Environment Variable page (`webapp.page.admin.sysinfo.envvars.disabled`). See [issue #236](https://github.com/phax/phoss-smp/issues/236) - thanks @smahieu87
+* Improved the consistency checks for the `smp.publicurl` configuration property. If this value is set but invalid, the SMP will refuse to start. Additionally, if the value is modified during runtime, a check on the "Problems / Tasks" page was added. See [issue #237](https://github.com/phax/phoss-smp/issues/237) - thanks @smahieu87
 
 v6.0.7 - 2023-02-23
 * Updated to Log4J 2.20.0
