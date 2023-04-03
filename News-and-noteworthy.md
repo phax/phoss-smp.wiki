@@ -1,5 +1,10 @@
 # Releases
 
+v7.0.0-rc1 - 2023-04-03
+* Using Java 11 as the baseline
+* Using **Servlet API 5.0.0** as the baseline: **JakartaEE 9, Java 11+, Apache Tomcat v10.0.x, Jetty 11.x**
+* Updated to ph-commons 11
+
 v6.0.8 - work in progress
 * Added new configuration property to disable the display of the Environment Variable page (`webapp.page.admin.sysinfo.envvars.disabled`). See [issue #236](https://github.com/phax/phoss-smp/issues/236) - thanks @smahieu87
 * Improved the consistency checks for the `smp.publicurl` configuration property. If this value is set but invalid, the SMP will refuse to start. Additionally, if the value is modified during runtime, a check on the "Problems / Tasks" page was added. See [issue #237](https://github.com/phax/phoss-smp/issues/237) - thanks @smahieu87

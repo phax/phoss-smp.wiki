@@ -1,5 +1,12 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 6.0 to 7.0
+
+The minimum requirement to run phoss SMP is Java 11.
+
+Also an update from JavaEE to JakartaEE 9 was performed which means, that at least
+**Apache Tomcat v10.0.x** or **Jetty 11.x** are required to run phoss SMP.
+
 # Upgrade from 5.7 to 6.0
 
 ## General
