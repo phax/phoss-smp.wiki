@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 6.0.7 (2023-02-23)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 7.0.0 (2023-04-29)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -30,7 +30,7 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 * Thanks to [David / @dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
 * Thanks to Vladimiras Kovalkovas for helping me provide an Oracle backend
 
-# Screenshots (from v5.x)
+# Screenshots (from a slightly older version)
 
 Public start page of the SMP:
 ![SMP public area example](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-public.png)
