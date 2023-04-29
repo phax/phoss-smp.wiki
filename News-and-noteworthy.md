@@ -1,6 +1,6 @@
 # Releases
 
-v7.0.0 - work in progress
+v7.0.0 - 2023-04-29
 * Updated to ph-commons 11.0.4
 * Fixed support for Surrogate characters for e.g. Japanese
 
