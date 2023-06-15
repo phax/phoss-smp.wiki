@@ -1,5 +1,8 @@
 # Releases
 
+v7.0.1 - work in progress
+* Fixed a potential exception when viewing BusinessCards with an unsupported country code
+
 v7.0.0 - 2023-04-29
 * Updated to ph-commons 11.0.4
 * Fixed support for Surrogate characters for e.g. Japanese
