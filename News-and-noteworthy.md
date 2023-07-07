@@ -1,7 +1,8 @@
 # Releases
 
 v7.0.1 - 2023-07-07
-* Updated to peppol-commons 11.0.6
+* Updated to peppol-commons 9.0.6
+* Updated to ph-commons 11.0.5, fixing CVE-2023-34612
 * Fixed a potential exception when viewing BusinessCards with an unsupported country code
 * [SQL] Updated to Flyway 9.20.0
 
