@@ -1,8 +1,12 @@
 # Releases
 
+v7.0.2 - 2023-07-26
+* Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
+* [SQL] Updated to Flyway 9.21.0
+
 v7.0.1 - 2023-07-07
 * Updated to peppol-commons 9.0.6
-* Updated to ph-commons 11.0.5, fixing CVE-2023-34612
+* Updated to ph-commons 11.0.5 for security reasons (CVE-2023-34612)
 * Fixed a potential exception when viewing BusinessCards with an unsupported country code
 * [SQL] Updated to Flyway 9.20.0
 
