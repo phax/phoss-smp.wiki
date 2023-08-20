@@ -1,5 +1,8 @@
 # Releases
 
+v7.0.3 - work in progress
+* Updated to ph-oton 9.2.0
+
 v7.0.2 - 2023-07-26
 * Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
 * [SQL] Updated to Flyway 9.21.0
