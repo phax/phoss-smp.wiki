@@ -188,6 +188,12 @@ When the **SQL** backend is used, the following properties are also available:
   <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
 * **`jdbc.execution-time-warning.enabled`**: enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
 * **`jdbc.execution-time-warning.ms`**: the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second). 
+* **`smp.flyway.jdbc.url`** (since 7.0.4): Specific configuration for Flyway: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`.
+  <br>If this property is not provided, the value of the property `jdbc.url` is used instead
+* **`smp.flyway.jdbc.user`** (since 7.0.4): Specific configuration for Flyway: The database user to be used when connecting to the database.
+  <br>If this property is not provided, the value of the property `jdbc.user` is used instead
+* **`smp.flyway.jdbc.password`** (since 7.0.4): Specific configuration for Flyway: The password of the JDBC user to be used when connecting to the DB
+  <br>If this property is not provided, the value of the property `jdbc.password` is used instead
 * **`smp.flyway.enabled`**: enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
 * **`smp.flyway.baseline.version`** (since 6.0.0): defines the baseline version to be used for Flyway. This is an advanced configuration property. Don't use it except instructed to do so.
   

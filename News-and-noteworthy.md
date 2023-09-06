@@ -1,5 +1,8 @@
 # Releases
 
+v7.0.4 - work in progress
+* [SQL] Added new configuration properties `smp.flyway.jdbc.*` that allow the usage of a different database configuration for Flyway only
+
 v7.0.3 - 2023-08-25
 * Updated to ph-oton 9.2.0
 * Updated to eDEC Code List v8.6 with the known names
