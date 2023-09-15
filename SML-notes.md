@@ -65,6 +65,8 @@ Sometimes the SML returns an HTTP 401 (Unauthorized) when deleting a ServiceGrou
 If you are sure that you own the Service Group, just try again.
 Especially when a Service Group was just created, it may take some time until everything works.
 
+Also if migration started on a participant, it cannot be deleted. You need to contact SML support.
+
 ### Special "soapAction" with blanks
 
 Due to historical reasons, the WSDL for the "manage businesses" interface contains a "soapAction" that contains 9 spaces.
