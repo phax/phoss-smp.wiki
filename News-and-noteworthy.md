@@ -1,6 +1,8 @@
 # Releases
 
 v7.0.4 - work in progress
+* Updated to peppol-commons 9.1.0
+* Updated to phoss-directory 0.13.x
 * [SQL] Added new configuration properties `smp.flyway.jdbc.*` that allow the usage of a different database configuration for Flyway only
 
 v7.0.3 - 2023-08-25
