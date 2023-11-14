@@ -12,7 +12,7 @@ Man in the Middle attacks.
 Since v6.0.7 also a Bearer token can be used to identify a user. That is deemed to be more secure, as this token can only be used for the API.
 
 The recommended scenario is to *additionally* configure the SMP to run on HTTPS (on any port other than 80), 
-and do the modifying actions only via HTTPS. BasicAuth is required anyway but the data is not 
+and do the modifying actions only via HTTPS. BasicAuth or Bearer Token is required anyway but the data is not 
 readable by third-parties because of the underlying transport security.
 This is something that is currently technically not available but should be used as a convention 
 when running an SMP with this implementation.
