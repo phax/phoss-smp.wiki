@@ -1,11 +1,12 @@
 # Releases
 
 v7.1.0 - work in progress
-* Updated to peppol-commons 9.1.0
+* Updated to peppol-commons 9.1.x
 * Updated to phoss-directory 0.13.x
 * Updated to eDEC Code List v8.7 with the known names
 * Updated to the Peppol SMP 1.3.0 specification -> replaced all SHA-1 with SHA-256 for the signature
 * The consistency checks for Peppol Identifiers were improved to avoid less invalid identifiers
+* Syntactically invalid Document Type and Process IDs are now marked with a respective "Invalid" badge
 * [SQL] Added new configuration properties `smp.flyway.jdbc.*` that allow the usage of a different database configuration for Flyway only
 
 v7.0.3 - 2023-08-25
