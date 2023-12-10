@@ -1,6 +1,6 @@
 # Releases
 
-v7.1.0 - work in progress
+v7.1.0 - 2023-12-10
 * Updated to peppol-commons 9.1.x
 * Updated to phoss-directory 0.13.x
 * Updated to eDEC Code List v8.7 with the known names
