@@ -217,6 +217,7 @@ v5.3.1 - 2020-11-03
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
 * Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
+* [SQL] Mind the changes to the DB layout
 
 v5.3.0 Release Candidate 6 - 2020-09-09
 * [SQL] Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
