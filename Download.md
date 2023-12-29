@@ -1,5 +1,15 @@
 This project is available both as Java sources as well as in binary form on Maven central.
 
+## Prerequisites
+
+phoss SMP 7.0 and later require:
+* Java 11 or later
+* As application server Tomcat 10.1.x or Jetty 11.x and later
+
+phoss SMP 5.x and 6.x require:
+* Java 1.8 or later
+* As application server Tomcat 8.5.x/9.x
+
 ## Source releases
 
 The sources of this project are completely hosted on GitHub.
