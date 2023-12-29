@@ -7,7 +7,7 @@ The HEAD revision is directly visible at [phoss-smp GitHub page](https://github.
 The last released version and old versions are available on the [GitHub releases](https://github.com/phax/phoss-smp/releases) page.
 See [[Building]] page for details on the source building process.
 
-phoss SMP is developed under Windows but should not be limited to it.
+phoss SMP is developed under Windows and run on Linux, Windows and Mac.
 
 ## Binary releases
 
