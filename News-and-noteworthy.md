@@ -1,5 +1,8 @@
 # Releases
 
+v7.1.1 - work in progress
+* Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
+
 v7.1.0 - 2023-12-10
 * Updated to peppol-commons 9.1.x
 * Updated to phoss-directory 0.13.x
