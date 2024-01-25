@@ -17,18 +17,7 @@ Note: all writing REST APIs can be disabled in the configuration file using the 
 
 ### Authorization
 
-#### Basic Auth
-
-To send an HTTP Basic Auth you must provide an HTTP header called 
-`Authorization` with a value like created by the following pseudo code:
-
-```java
-"Basic " + Base64.encode (email + ":" + password)
-```
-
-Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
-
-#### Bearer Token (since v6.0.7)
+#### Bearer Token [preferred] (since v6.0.7)
 
 As HTTP Basic Auth requires to send nearly a plain text password as part of the HTTP transmission the Bearer Token is an alternative.
 
@@ -42,6 +31,17 @@ The HTTP header `Authorization` MUST be used with the `Bearer` scheme like shown
 ```
 Authorization: Bearer your-token-here
 ```
+
+#### Basic Auth [old-style]
+
+To send an HTTP Basic Auth you must provide an HTTP header called 
+`Authorization` with a value like created by the following pseudo code:
+
+```java
+"Basic " + Base64.encode (email + ":" + password)
+```
+
+Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
 
 ## Service Group API
 
