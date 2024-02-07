@@ -159,7 +159,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Authentication*: none
   
 * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
-  <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://github.com/phax/phoss-directory/tree/master/phoss-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
+  <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://docs.peppol.eu/edelivery/ or https://github.com/phax/peppol-commons/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
   <br>*Description*: Create or update the business card of the specified service group
   <br>*Authentication*: this function requires Basic Auth
   
