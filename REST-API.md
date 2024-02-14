@@ -11,7 +11,7 @@ phoss SMP also supports the [Peppol Directory specification](https://docs.peppol
 Some of the APIs presented here require user credentials to work.
 All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
 
-As the SMP itself running without transport security these modifying methods require the use of HTTP **Basic Auth**.
+As the SMP itself running without transport security these modifying methods require the use of HTTP **Bearer Token** or **Basic Auth** - see [[Security]].
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
@@ -57,7 +57,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
   *Expected body*: A `ServiceGroupType` object as specified by the SMP XSD.
   <br>*Description*: create a new service group. **All endpoints** must be specified - this method does not *add* new endpoints, but overwrite all existing endpoints.
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   
   *Example body (Peppol style)*:
   ```xml
@@ -80,7 +80,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
   *Expected body*: none
   <br>*Description*: Delete the whole service group with the specified service group ID. Implicitly deletes all related elements as well.
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
 
 ## Service Metadata API
 
@@ -92,7 +92,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
   <br>*Description*: Define the AP endpoint URL etc. for a certain participant and a certain document type.
   <br>*Note*: This will overwrite all existing processes and endpoints for this participant and document type!
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   
   *Example body (Peppol style)*:
   ```xml
@@ -146,11 +146,11 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
 * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
   <br>*Expected body*: none.
   <br>*Description*: Delete all participant information for the specified document type
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
 * `DELETE /{ServiceGroupId}/services` (since v5.2.4)
   <br>*Expected body*: none.
   <br>*Description*: Delete all Endpoints and Redirects of the participant
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
 
 ## Business Card API - basis for Peppol Directory
 
@@ -161,7 +161,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
 * `PUT /businesscard/{ServiceGroupId}` (since v5.0.2)
   <br>*Expected body*: A business card in XML format as defined by the Peppol Directory Business Card XSD. See https://docs.peppol.eu/edelivery/ or https://github.com/phax/peppol-commons/tree/master/peppol-directory-businesscard/src/main/resources/schemas - currently all 3 versions are supported.
   <br>*Description*: Create or update the business card of the specified service group
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   
   *Example body*:
   ```xml
@@ -177,7 +177,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
 * `DELETE /businesscard/{ServiceGroupId}` (since v5.0.2)
   <br>*Expected body*: none.
   <br>*Description*: Delete the business card of the specified service group 
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
 
 ## Migration API - migrating participants from and to the SMP
 
@@ -185,7 +185,7 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
 * `PUT /migration/outbound/start/{ServiceGroupId}`
   <br>*Description*: Start the outbound migration of the provided Service Group ID
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   <br>*Output*: specific XML containing success and the created migration key. In case of error, an HTTP status error code is returned.
   <br>Example success XML message:
 ```xml
@@ -198,24 +198,24 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
 * `PUT /migration/outbound/cancel/{ServiceGroupId}`
   <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call. Cancel aborts the migration. See ".../finalize/..." for the successful finish.
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   <br>*Output*: none
   
 * `PUT /migration/outbound/finalize/{ServiceGroupId}`
   <br>*Description*: Finalize the outbound migration of the provided Migration ID - one of the results of the "start" call. Successfully finishes the migration. This API will delete the Service Group on this SMP. See ".../cancel/..." for the unsuccessful abortion.
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   <br>*Output*: none
   
 * `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   <br>*Output*: some rudimentary XML details on success
   
 * `PUT /migration/inbound`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
   <br>This function is specifically designed to ease the migration from phoss SMP to phoss SMP.
   <br>*Body*: the XML layout as created from `/migration/outbound/start/` 
-  <br>*Authentication*: this function requires Basic Auth
+  <br>*Authentication*: this function requires Authentication
   <br>*Output*: some rudimentary XML details on success
 
 ## Exchange API - import and export of data
@@ -228,7 +228,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
     
-    *Authentication*: this function requires Basic Auth
+    *Authentication*: this function requires Authentication
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `403` if the authentication header is missing or ill-formed
@@ -236,12 +236,12 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1.
     <br>*Path parameters:*
-      * `{UserId}` the login name of the user to export the data from. Must match the user name of the Basic Auth user name.
+      * `{UserId}` the login name of the user to export the data from. Must match the user name of the Authentication user name.
 
     *URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
-    *Authentication*: this function requires Basic Auth.
+    *Authentication*: this function requires Authentication.
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `403` if the authentication header is missing or ill-formed
@@ -255,7 +255,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     *URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
 
-    *Authentication*: this function requires Basic Auth.
+    *Authentication*: this function requires Authentication.
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `400` if `{ServiceGroupId}` is in an invalid format
@@ -267,7 +267,7 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     <br>*URL parameters:*
       * `include-business-cards` (type: `boolean`, default: `true` if Directory integration is enabled) - if enabled, the business cards will be part of the exported data.
     
-    *Authentication*: this function requires Basic Auth
+    *Authentication*: this function requires Authentication
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `403` if the authentication header is missing or ill-formed
@@ -276,12 +276,12 @@ This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
     <br>*Expected body*: The output of a previous SMP data export in XML format v1.
     <br>*Description*: Import all Service Groups and Business cards contained in the provided XML format v1.
     <br>*Path parameters:*
-      * `{UserId}` the login name of the user that becomes the owner of the new records. May differ from the one used in Basic Auth.
+      * `{UserId}` the login name of the user that becomes the owner of the new records. May differ from the one used in Authentication.
 
     *URL parameters:*
       * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all Service Groups already existing in the SMP will be overwritten. Service Group overwriting means, deletion of the old Service Group and creation of a new one.
 
-    *Authentication*: this function requires Basic Auth
+    *Authentication*: this function requires Authentication
     <br>*Output*: the action log of the import in an XML format
     <br>*Error codes*:
       * `400` if `{UserId}` refers to an unknown or deleted user
