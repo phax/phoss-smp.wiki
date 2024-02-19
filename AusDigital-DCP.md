@@ -21,7 +21,7 @@ Here's how the AusDigital standards are linked with the Peppol/OASIS Standards:
       * OASIS SMP data format differs from Peppol SMP data format.
   * Business Identifiers
     * AusDigital: Council policy on the use of business identifiers
-    * [Peppol Policy for the use of identifiers 3.0.0](https://joinup.ec.europa.eu/svn/peppol/TransportInfrastructure/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
+    * [Peppol Policy for the use of identifiers 3.0.0](https://raw.githubusercontent.com/OpenPEPPOL/edec-specifications/master/releases/policy-identifier/PEPPOL_Policy%20for%20use%20of%20identifiers-300.pdf)
   * Data Format
     * AusDigital: Council profile for OASIS UBL 2.1
     * Peppol: Profile of OASIS UBL 2.1
