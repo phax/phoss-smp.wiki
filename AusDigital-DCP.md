@@ -40,6 +40,8 @@ To use phoss SMP as a DCP consider the following steps:
 
 ## External links
 
+Update 2024-02: the domain `digitalbusinesscouncil.com.au` seems to be no longer maintained officially
+
   * Framework overview: http://digitalbusinesscouncil.com.au/interoperability-framework/
   * Framework overview (PDF): http://digitalbusinesscouncil.com.au/assets/Interoperability_Framework_v1.0.pdf
   * Policy on Business identifiers: http://digitalbusinesscouncil.com.au/business-identifiers/
