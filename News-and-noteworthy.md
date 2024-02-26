@@ -1,6 +1,8 @@
 # Releases
 
 v7.1.1 - work in progress
+* Updated to xmlsec 3.0.4 - fixing CVE-2023-44483
+* Updated the default Peppol Truststore to not contain the outdated trusted certificates
 * Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
 
 v7.1.0 - 2023-12-10
