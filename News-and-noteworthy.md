@@ -1,8 +1,9 @@
 # Releases
 
-v7.1.1 - work in progress
-* Updated to xmlsec 3.0.4 - fixing CVE-2023-44483
+v7.1.1 - 2024-02-26
+* Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
 * Updated the default Peppol Truststore to not contain the outdated trusted certificates
+* [SQL] Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
 * Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
 
 v7.1.0 - 2023-12-10
