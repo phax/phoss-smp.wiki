@@ -1,10 +1,11 @@
 # Releases
 
-v7.1.1 - 2024-02-26
+v7.1.1 - 2024-02-27
 * Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
 * Updated the default Peppol Truststore to not contain the outdated trusted certificates
 * [SQL] Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
 * Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
+* Removed the fields "Physical address" from "Register at SML" and "Update SML Registration" pages
 
 v7.1.0 - 2023-12-10
 * Updated to peppol-commons 9.1.x
