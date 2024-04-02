@@ -1,5 +1,8 @@
 # Releases
 
+v7.1.2 - work in progress
+* Ensured Java 21 compatibility
+
 v7.1.1 - 2024-02-27
 * Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
 * Updated the default Peppol Truststore to not contain the outdated trusted certificates
