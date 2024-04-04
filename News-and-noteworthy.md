@@ -2,6 +2,7 @@
 
 v7.1.2 - work in progress
 * Ensured Java 21 compatibility
+* Allowed the creation of identifiers with an empty identifier scheme (see [peppol-commons 9.3.4](https://github.com/phax/peppol-commons/releases/tag/peppol-commons-parent-pom-9.3.4))
 
 v7.1.1 - 2024-02-27
 * Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
