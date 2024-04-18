@@ -5,6 +5,7 @@ v7.1.2 - work in progress
 * Allowed the creation of identifiers with an empty identifier scheme (see [peppol-commons 9.3.4](https://github.com/phax/peppol-commons/releases/tag/peppol-commons-parent-pom-9.3.4))
 * Marked the DE4A PKIs as deprecated and no longer supported
 * Added the DBNA PKIs as known to the "Certificate information" page
+* [Docker] All Docker images from 7.1.1 on are optimized to remove unused web applications
 
 v7.1.1 - 2024-02-27
 * Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
