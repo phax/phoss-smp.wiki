@@ -7,6 +7,7 @@ v7.1.2 - 2024-04-24
 * Added the DBNA PKIs as known to the "Certificate information" page
 * [Docker] All Docker images from 7.1.1 on are optimized to remove unused web applications
 * Updated to eDEC Code Lists v8.8
+* Added new SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275) - thx @emilbokenstrand
 
 v7.1.1 - 2024-02-27
 * Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)

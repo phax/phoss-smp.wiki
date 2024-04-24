@@ -105,10 +105,12 @@ The following list describes all the possible configuration items related to the
 * **`smp.identifiertype`**: determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter Peppol rules for identifiers are applied
-    * `bdxr`   - the BDXR SMP identifier rules are applied
+    * `peppol-lax` - loosened (lax) Peppol rules for identifiers are applied (since v7.1.2)
+    * `bdxr1` - the OASIS BDXR SMP v1 identifier rules are applied (old value: `bdxr`)
+    * `bdxr2` - the OASIS BDXR SMP v2 identifier rules are applied
 * **`smp.rest.type`**: this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the Peppol SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
-    * `bdxr`   - the returned XML data corresponds to the OASIS BDXR SMP v1 specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
+    * `bdxr` - the returned XML data corresponds to the OASIS BDXR SMP v1 specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
     * `bdxr2` - the returned XML data corresponds to the OASIS BDXR SMP v2 specification (XML namespace URIs `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceGroup` and `http://docs.oasis-open.org/bdxr/ns/SMP/2/ServiceMetadata`)    
 * **`smp.rest.log.exceptions`**: this property enables or disables the detailed logging of exceptions that occur while processing REST calls. By default the logging is disabled.
 * **`smp.rest.payload.on.error`**: this property enables or disables the provision of HTTP response contents in case of errors from the REST API. By default this is enabled (for backwards compatibility), but for security reasons this might be disabled. 
