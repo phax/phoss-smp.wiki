@@ -1,5 +1,9 @@
 # Releases
 
+v7.1.3 - 2024-05-24
+* Updated to peppol-commons 9.4.x
+* Fixed the usage of non-Peppol compliant identifiers with the SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275)
+
 v7.1.2 - 2024-04-24
 * Ensured Java 21 compatibility
 * Allowed the creation of identifiers with an empty identifier scheme (see [peppol-commons 9.3.4](https://github.com/phax/peppol-commons/releases/tag/peppol-commons-parent-pom-9.3.4))
