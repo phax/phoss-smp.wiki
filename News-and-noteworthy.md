@@ -1,5 +1,11 @@
 # Releases
 
+v7.1.4 - 2024-07-30
+* Updated to peppol-commons 9.5.x
+* Updated to eDEC Code Lists v8.9
+* Updated to dnsjava 3.6.x fixing CVE-2024-25638
+* Improved the consistency of the SMP settings by falling back to configuration values. See [#267](https://github.com/phax/phoss-smp/pull/267) - thx @anakinj
+
 v7.1.3 - 2024-05-24
 * Updated to peppol-commons 9.4.x
 * Fixed the usage of non-Peppol compliant identifiers with the SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275)
