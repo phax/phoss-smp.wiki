@@ -1,5 +1,8 @@
 # Releases
 
+v7.1.5 - work in progress
+* Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
+
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x
 * Updated to eDEC Code Lists v8.9
