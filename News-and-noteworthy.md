@@ -2,6 +2,7 @@
 
 v7.1.5 - work in progress
 * Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
+* Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory. See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
 
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x

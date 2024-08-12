@@ -178,6 +178,10 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Expected body*: none.
   <br>*Description*: Delete the business card of the specified service group 
   <br>*Authentication*: this function requires Authentication
+* `POST /businesscard/{ServiceGroupId}/push` (since v7.1.5)
+  <br>*Expected body*: none.
+  <br>*Description*: explicitly push a business card to the configured Directory 
+  <br>*Authentication*: this function requires Authentication
 
 ## Migration API - migrating participants from and to the SMP
 
