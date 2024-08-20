@@ -1,9 +1,10 @@
 # Releases
 
-v7.1.5 - work in progress
+v7.1.5 - 2024-08-20
 * Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
 * Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory. See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
 * Tried to lower the memory consumption for "bulk change URL" and "bulk change certificate". See [#291](https://github.com/phax/phoss-smp/issues/291)
+* [Docker] Improved the memory assignment to Tomcat inside the Docker image (`-XX:InitialRAMPercentage=10 -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80`)
 
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x
