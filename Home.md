@@ -28,7 +28,6 @@ If you have specific questions, don't hesitate to contact me by email (philip[at
 
 * Thanks to [Jerry / @jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration
 * Thanks to [David / @dhixon](https://github.com/dhixon) for pointing me in the direction of Docker
-* Thanks to Vladimiras Kovalkovas for helping me provide an Oracle backend
 
 # Screenshots (from a slightly older version)
 
