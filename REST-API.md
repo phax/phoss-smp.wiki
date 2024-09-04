@@ -1,10 +1,10 @@
 ## REST API introduction
 
 The key element of the SMP is its predefined REST API.
-See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/smp/PEPPOL-EDN-Service-Metadata-Publishing-1.2.0-2021-02-24.pdf) for details on the intention of the REST URL paths.
+See the [Peppol SMP specification](https://docs.peppol.eu/edelivery/) for details on the intention of the REST URL paths.
 Only two reading REST API are specified, all others are implementation specific.
 
-phoss SMP also supports the [Peppol Directory specification](https://docs.peppol.eu/edelivery/directory/PEPPOL-EDN-Directory-1.1.1-2020-10-15.pdf) for providing Business Cards.
+phoss SMP also supports the [Peppol Directory specification](https://docs.peppol.eu/edelivery/) for providing Business Cards.
 
 ### Modifying calls
 
