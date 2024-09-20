@@ -1,7 +1,7 @@
 # Releases
 
 v7.1.6 - 2024-09-20
-* [Security] Updated to protbuf 4.28.2 fixing CVE-2024-7254
+* [Security] Updated to protobuf 4.28.2 fixing CVE-2024-7254
 
 v7.1.5 - 2024-08-20
 * Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
