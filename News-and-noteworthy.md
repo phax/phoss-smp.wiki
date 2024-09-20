@@ -1,5 +1,8 @@
 # Releases
 
+v7.1.6 - 2024-09-20
+* [Security] Updated to protbuf 4.28.2 fixing CVE-2024-7254
+
 v7.1.5 - 2024-08-20
 * Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
 * Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory. See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
@@ -9,7 +12,7 @@ v7.1.5 - 2024-08-20
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x
 * Updated to eDEC Code Lists v8.9
-* Updated to dnsjava 3.6.x fixing CVE-2024-25638
+* [Security] Updated to dnsjava 3.6.x fixing CVE-2024-25638
 * Improved the consistency of the SMP settings by falling back to configuration values. See [#267](https://github.com/phax/phoss-smp/pull/267) - thx @anakinj
 
 v7.1.3 - 2024-05-24
@@ -26,9 +29,9 @@ v7.1.2 - 2024-04-24
 * Added new SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275) - thx @emilbokenstrand
 
 v7.1.1 - 2024-02-27
-* Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
+* [Security] Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
 * Updated the default Peppol Truststore to not contain the outdated trusted certificates
-* [SQL] Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
+* [SQL] [Security] Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
 * Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
 * Removed the fields "Physical address" from "Register at SML" and "Update SML Registration" pages
 
@@ -47,12 +50,12 @@ v7.0.3 - 2023-08-25
 * Added an explicit optical highlight on peppol-doctype-wildcard identifiers in the endpoint list
 
 v7.0.2 - 2023-07-26
-* Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
+* [Security] Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
 * [SQL] Updated to Flyway 9.21.0
 
 v7.0.1 - 2023-07-07
 * Updated to peppol-commons 9.0.6
-* Updated to ph-commons 11.0.5 for security reasons (CVE-2023-34612)
+* [Security] Updated to ph-commons 11.0.5 for security reasons (CVE-2023-34612)
 * Fixed a potential exception when viewing BusinessCards with an unsupported country code
 * [SQL] Updated to Flyway 9.20.0
 
@@ -81,14 +84,14 @@ v6.0.6 - 2023-02-15
 
 v6.0.5 - 2022-12-15
 * [SQL] Updated to Flyway 9.10.0
-* [SQL] Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
-* [SQL] Updated to Google ProtoBuf 3.21.12 for security reasons (CVE-2022-3509)
+* [SQL] [Security] Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
+* [SQL] [Security] Updated to Google ProtoBuf 3.21.12 for security reasons (CVE-2022-3509)
 
 v6.0.4 - 2022-11-14
-* [SQL] Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
+* [SQL] [Security] Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
 
 v6.0.3 - 2022-11-07
-* Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
+* [Security] Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
 * Updated to peppol-commons 8.8.1
 * Deprecated SMP transport profiles `busdox-transport-as2-ver1p0` (Peppol AS2 v1) and `busdox-transport-as2-ver2p0` (Peppol AS2 v2)
 * [SQL] Updated to Flyway 9.7.0
