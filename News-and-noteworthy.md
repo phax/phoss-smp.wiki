@@ -1,5 +1,8 @@
 # Releases
 
+v7.1.7 - 2024-10-17
+* [XML] Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
+
 v7.1.6 - 2024-09-20
 * [Security] Updated to protobuf 4.28.2 fixing CVE-2024-7254
 
