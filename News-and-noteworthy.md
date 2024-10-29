@@ -2,6 +2,7 @@
 
 v7.1.8 - work in progress
 * [Docker] Fixed the handling of encoded slashes in Tomcat 10
+* Trimming all REST API path parameters before using them, similar to the UI
 
 v7.1.7 - 2024-10-17
 * [XML] Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
