@@ -1,10 +1,13 @@
 # Releases
 
-v7.1.8 - work in progress
+v7.2.0 - work in progress
+* Updated to Peppol eDEC Code Lists v9.0
 * [Docker] Fixed the handling of encoded slashes in Tomcat 10
 * Trimming all REST API path parameters before using them, similar to the UI
 * [SQL / MongoDB] The Service Group page displays quicker, because the owner name is not queried for each SG again
 * [SQL / MongoDB] The Service Endpoint list and tree page displays quicker, because the owning service group as well as the transport profile is not queried for each SG again
+* Internal APIs were altered to take IDs instead of the complete objects
+* Added new landing page, to make sure that the login is quick and not delayed by loading all service groups
 
 v7.1.7 - 2024-10-17
 * [XML] Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
