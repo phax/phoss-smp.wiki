@@ -3,6 +3,8 @@
 v7.1.8 - work in progress
 * [Docker] Fixed the handling of encoded slashes in Tomcat 10
 * Trimming all REST API path parameters before using them, similar to the UI
+* [SQL / MongoDB] The Service Group page displays quicker, because the owner name is not queried for each SG again
+* [SQL / MongoDB] The Service Endpoint list and tree page displays quicker, because the owning service group as well as the transport profile is not queried for each SG again
 
 v7.1.7 - 2024-10-17
 * [XML] Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
