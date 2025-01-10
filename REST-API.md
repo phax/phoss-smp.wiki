@@ -163,14 +163,14 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Description*: Create or update the business card of the specified service group
   <br>*Authentication*: this function requires Authentication
   
-  *Example body*:
+  *Example body* (incomplete):
   ```xml
   <BusinessCard xmlns="http://www.peppol.eu/schema/pd/businesscard/20180621/">
     <ParticipantIdentifier scheme="iso6523-actorid-upis">9876:participantid</ParticipantIdentifier>
     <BusinessEntity>
-      <Name language="en">Test entity</Name>
+      <Name language="en">Test entity name</Name>
       <CountryCode>AT</CountryCode>
-      <Identifier scheme="iso6523-actorid-upis">12345678912</Identifier>
+      <Identifier scheme="VAT">ATU12345678</Identifier>
     </BusinessEntity>
   </BusinessCard>
   ```
