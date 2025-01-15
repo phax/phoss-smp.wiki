@@ -33,7 +33,7 @@ This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend a
 The database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
 Since v6.0.0 the latest Flyway version (9.x at the time of writing) is used which e.g. does NOT support MySQL 5.7 anymore.
 
-Note: The MySQL database should be setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
+Note: Some tables of the MySQL database are setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
 
 # <a name="general"></a> General Configuration
 
