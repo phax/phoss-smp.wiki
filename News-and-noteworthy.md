@@ -2,6 +2,7 @@
 
 v7.2.1 - work in progress
 * Now the local deletion of Service Groups works as expected
+* Added a work around to make sure, deletion of Participants in the Peppol Directory will work
 
 v7.2.0 - 2025-01-09
 * Updated to Peppol eDEC Code Lists v9.0
