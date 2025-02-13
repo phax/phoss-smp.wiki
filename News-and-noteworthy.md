@@ -1,5 +1,8 @@
 # Releases
 
+v7.2.1 - work in progress
+* Now the local deletion of Service Groups works as expected
+
 v7.2.0 - 2025-01-09
 * Updated to Peppol eDEC Code Lists v9.0
 * [Docker] Fixed the handling of encoded slashes in Tomcat 10
