@@ -1,6 +1,8 @@
 # Releases
 
 v7.2.1 - 2025-02-27
+* Updated to ph-web 10.4.0
+* Updated to ph-oton 9.3.0
 * Now the local deletion of Service Groups works as expected
 * Added a work around to make sure, deletion of Participants in the Peppol Directory will work
 * Improved the Content Security Policy to not allow inline JS. [#312](https://github.com/phax/phoss-smp/issues/312) - thx @mirvnillith
