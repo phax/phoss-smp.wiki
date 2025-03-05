@@ -1,5 +1,12 @@
 # Releases
 
+v7.2.2 - 2025-03-05
+* Fixed a bug when editing Business Cards on the UI with CSP enabled. This was a regression from 7.2.1. See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
+* Fixed an internal error, when an Endpoint with an unknown transport profile is contained. This was a regression from 7.2.0.
+* Updated to Peppol eDEC Code Lists v9.1
+* The Identifier Mappings were updated to support the third state "removed" as well.
+* Document Type Identifiers and Process Identifiers that have the state "removed" get a red badge rendered.
+
 v7.2.1 - 2025-02-27
 * Updated to ph-web 10.4.0
 * Updated to ph-oton 9.3.0
