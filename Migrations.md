@@ -1,5 +1,9 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 7.1 to 7.2
+
+Nothing to do.
+
 # Upgrade from 7.0 to 7.1
 
 Nothing to do.
