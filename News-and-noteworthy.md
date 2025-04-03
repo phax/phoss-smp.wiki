@@ -1,5 +1,8 @@
 # Releases
 
+v7.2.3 - work in progress
+* [SQL] Database schema names are no longer checked with a regular expression.
+
 v7.2.2 - 2025-03-06
 * Fixed a bug when editing Business Cards on the UI with CSP enabled. This was a regression from 7.2.1. See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
 * Fixed an internal error, when an Endpoint with an unknown transport profile is contained. This was a regression from 7.2.0.
