@@ -2,6 +2,7 @@
 
 v7.2.3 - work in progress
 * [SQL] Database schema names are no longer checked with a regular expression.
+* [Security] Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
 
 v7.2.2 - 2025-03-06
 * Fixed a bug when editing Business Cards on the UI with CSP enabled. This was a regression from 7.2.1. See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
