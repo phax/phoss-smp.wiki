@@ -1,6 +1,6 @@
 # Releases
 
-v7.2.3 - work in progress
+v7.2.3 - 2025-04-10
 * [SQL] Database schema names are no longer checked with a regular expression.
 * [Security] Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
 
