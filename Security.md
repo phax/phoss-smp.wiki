@@ -22,6 +22,7 @@ Currently the following predefined paths are available outside the minimum REST 
 * /error
 * /favicon.ico
 * /logout
+* /ping (since 7.2.4)
 * /public
 * /resbundle
 * /robots.txt

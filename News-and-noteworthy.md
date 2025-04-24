@@ -1,5 +1,8 @@
 # Releases
 
+v7.2.4 - work in progress
+* Added new `/ping` API endpoint to SMP web applications for an efficient aliveness check
+
 v7.2.3 - 2025-04-10
 * [SQL] Database schema names are no longer checked with a regular expression.
 * [Security] Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
