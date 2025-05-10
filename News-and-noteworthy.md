@@ -1,8 +1,10 @@
 # Releases
 
 v7.2.4 - work in progress
+* Updated to peppol-commons 10.4.0
 * Added new `/ping` API endpoint to SMP web applications for an efficient aliveness check
 * The configuration files `webapp.properties` and `smp-server.properties` are no longer read. That was supposed to be done in v7.0.0 already.
+* The consistency checks for Peppol Participant IDs using the `iso6523-actorid-upis` schemes were strengthened
 
 v7.2.3 - 2025-04-10
 * [SQL] Database schema names are no longer checked with a regular expression.
