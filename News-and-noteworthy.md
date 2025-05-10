@@ -2,6 +2,7 @@
 
 v7.2.4 - work in progress
 * Added new `/ping` API endpoint to SMP web applications for an efficient aliveness check
+* The configuration files `webapp.properties` and `smp-server.properties` are no longer read. That was supposed to be done in v7.0.0 already.
 
 v7.2.3 - 2025-04-10
 * [SQL] Database schema names are no longer checked with a regular expression.
