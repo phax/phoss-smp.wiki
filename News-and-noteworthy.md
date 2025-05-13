@@ -7,6 +7,7 @@ v7.2.4 - work in progress
 * The consistency checks for Peppol Participant IDs using the `iso6523-actorid-upis` schemes were strengthened
 * Fixed a regression, that the "Certificate Information" page did not correctly show what went wrong
 * Made sure that all SMP Redirects are listed in the `/{participantID}` API response
+* Not showing field "Minimum Authentication Level" when create a new Endpoint in Peppol mode
 
 v7.2.3 - 2025-04-10
 * [SQL] Database schema names are no longer checked with a regular expression.
