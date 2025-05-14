@@ -1,5 +1,8 @@
 # Releases
 
+v7.2.5 - work in progress
+* SMP Redirect URLs may have be incorrect when containing special characters like `#`. This was solved by correctly escaping the data.
+
 v7.2.4 - 2025-05-14
 * Updated to peppol-commons 10.4.0
 * Added new `/ping` API endpoint to SMP web applications for an efficient aliveness check
