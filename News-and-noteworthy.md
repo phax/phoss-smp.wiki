@@ -1,5 +1,8 @@
 # Releases
 
+v7.2.6 - work in progress
+* SMP Redirect URLs escaping became a bit more resillient
+
 v7.2.5 - 2025-05-14
 * SMP Redirect URLs may have be incorrect when containing special characters like `#`. This was solved by correctly escaping the data.
 
