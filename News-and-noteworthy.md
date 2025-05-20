@@ -1,7 +1,8 @@
 # Releases
 
-v7.2.6 - work in progress
+v7.2.6 - 2025-05-20
 * SMP Redirect URLs escaping became a bit more resillient
+* Fixed a regression that may create issues when reading the password from configuration file (via update to ph-commons 11.2.5)
 
 v7.2.5 - 2025-05-14
 * SMP Redirect URLs may have be incorrect when containing special characters like `#`. This was solved by correctly escaping the data.
