@@ -101,7 +101,7 @@ The following list describes all the possible configuration items related to the
     <br>**Note:** since v6.0.8 it is checked, that this value is a valid URL. If not, the server refuses to start up. Of course, this value is still optional. 
 * **`smp.publicurl.mode`**: determine how the ServiceGroup domain names in the REST calls to `GET /{serviceGroup}` should be rendered. Possible values are:
     * `default` - uses the value of the `smp.publicurl` as the domain name
-    * `dynamic-participant` - will use the dynamically created hostname (Note: this may be slow when used with BDXR mode, because this will perform a NAPTR resolution)
+    * `dynamic-participant` (**deprecated** since v7.2.7) - will use the dynamically created hostname (Note: this only works with the old Peppol CNAME based resolution)
 * **`smp.identifiertype`**: determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter Peppol rules for identifiers are applied
