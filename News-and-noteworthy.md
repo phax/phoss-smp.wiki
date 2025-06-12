@@ -2,6 +2,7 @@
 
 v7.2.7 - work in progress
 * When using the configuration property `smp.publicurl.mode` with value `dynamic-participant` is used, a warning is emitted because this does not work with the NAPTR lookup
+* [Security] Updated Postgres driver to mitigate CVE-2025-49146
 
 v7.2.6 - 2025-05-20
 * SMP Redirect URLs escaping became a bit more resillient
