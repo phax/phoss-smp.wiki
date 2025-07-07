@@ -58,7 +58,7 @@ This section contains the configuration properties that are focuses on the front
 * **`webapp.directory.name`**: set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
 * **`webapp.servicegroups.extensions.show`**: `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
 * **`webapp.security.login.errordetails`**: enable or disable the display of error details on failed logins via the UI. The default value is `true` for backwards compatibility reasons.
-* **`webapp.public.login.enabled`**: `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
+* **`webapp.public.login.enabled`** (until v7.2.6): `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
 * **`webapp.public.showappname`**: `true` to show application name, application version and supported API on the public page, `false` to hide it. Default is `true`. The information is always shown in the administration part.
 * **`webapp.public.showsource`**: `true` to show the link to the GitHub project on the public page, `false` to hide it. Default is `true`. The link to the source is always shown in the administration part.
 * **`webapp.public.showauthor`**: `true` to show authorship on the public page, `false` to hide it. Default is `true`. The authorship is always shown in the administration part.
