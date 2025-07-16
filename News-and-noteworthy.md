@@ -5,6 +5,7 @@ v7.2.7 - work in progress
 * [Security] Updated Postgres driver to mitigate CVE-2025-49146
 * [Peppol] The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
 * The login possibility from `/public` was removed. This also means, that the configuration property `webapp.public.login.enabled` has no effect anymore
+* The Peppol PKI G3 (2025) is now a know PKI in the "Certificate Information" page
 
 v7.2.6 - 2025-05-20
 * SMP Redirect URLs escaping became a bit more resillient
