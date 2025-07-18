@@ -1,12 +1,15 @@
 # Releases
 
-v7.2.7 - work in progress
+v7.2.7 - 2025-07-18
+* Updated to peppol-commons 11.0.3
 * When using the configuration property `smp.publicurl.mode` with value `dynamic-participant` is used, a warning is emitted because this does not work with the NAPTR lookup
 * [Security] Updated Postgres driver to mitigate CVE-2025-49146
 * [Peppol] The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
 * The login possibility from `/public` was removed. This also means, that the configuration property `webapp.public.login.enabled` has no effect anymore
 * The Peppol PKI G3 (2025) is now a know PKI in the "Certificate Information" page
 * Performance improvement when using the UI through reduction of database queries checking if a user is assigned to a user group
+* Extended the participant identifier value maximum length to 135 to comply to the Peppol PFUOI 4.4.0
+* [SQL] The Flyway migration V22 was added to extend the participant identifier value maximum length 
 
 v7.2.6 - 2025-05-20
 * SMP Redirect URLs escaping became a bit more resillient
