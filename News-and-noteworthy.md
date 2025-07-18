@@ -2,6 +2,7 @@
 
 v7.2.7 - 2025-07-18
 * Updated to peppol-commons 11.0.3
+* Updated to Peppol eDEC Code Lists v9.3
 * When using the configuration property `smp.publicurl.mode` with value `dynamic-participant` is used, a warning is emitted because this does not work with the NAPTR lookup
 * [Security] Updated Postgres driver to mitigate CVE-2025-49146
 * [Peppol] The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
