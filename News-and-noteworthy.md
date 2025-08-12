@@ -3,6 +3,7 @@
 v7.2.8 - work in progress
 * Updated to Peppol eDEC Code Lists v9.3
 * The default truststores were changed to the new G2 + G3 combined onces
+* [SQL] Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser 
 
 v7.2.7 - 2025-07-18
 * Updated to peppol-commons 11.0.3
