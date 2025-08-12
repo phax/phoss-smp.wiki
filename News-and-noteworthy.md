@@ -1,12 +1,12 @@
 # Releases
 
-v7.2.8 - work in progress
+v7.2.8 - 2025-08-13
 * Updated to Peppol eDEC Code Lists v9.3
 * The default truststores were changed to the new G2 + G3 combined onces
 * [SQL] Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
 * New Service Groups can now also be created only locally (and not in the SML) - to match the functionality of the API
 * The "Check DNS State" user interface was improved so that non-clickable URLs are not displayed as links
-* Added support for the public URL mode `x-forwarded-request`. See [#369](https://github.com/phax/phoss-smp/issues/369) - thx @tramperdk
+* Added support for the public URL modes `x-forwarded-header` and `forwarded-header`. See [#369](https://github.com/phax/phoss-smp/issues/369) - thx @tramperdk
 
 v7.2.7 - 2025-07-18
 * Updated to peppol-commons 11.0.3
