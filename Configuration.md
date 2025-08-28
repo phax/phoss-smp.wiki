@@ -104,7 +104,6 @@ The following list describes all the possible configuration items related to the
     * `request` - uses the protocol and hostname of the current request as the domain name
     * `x-forwarded-header` (since v7.2.8) - uses the HTTP headers `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` to build the base server name
     * `forwarded-header` (since v7.2.8) - uses the HTTP header `Forwarded` to build the base server name
-    * `dynamic-participant` (**deprecated** since v7.2.7) - will use the dynamically created hostname (Note: this only works with the old Peppol CNAME based resolution)
 * **`smp.identifiertype`**: determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted
     * `peppol` - the special stricter Peppol rules for identifiers are applied

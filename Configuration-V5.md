@@ -1,3 +1,5 @@
+# This page is out of date!
+
 This page explains the configuration options for the SMP server.
 It ships with the following configuration files:
   * `webapp.properties` for user interface properties

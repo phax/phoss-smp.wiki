@@ -1,5 +1,14 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 7.2 to 8.0
+
+The minimum requirement to run phoss SMP is Java 17. It runs with Java 21 as well.
+
+Also an update from JakartaEE 9 to JakartaEE 10 was performed which means, that at least
+**Apache Tomcat v10.1.x** or **Jetty 12.x** are required to run phoss SMP.
+
+* Removed support for the configuration property `smp.publicurl.mode` value `dynamic-participant`
+
 # Upgrade from 7.1 to 7.2
 
 Nothing to do.
