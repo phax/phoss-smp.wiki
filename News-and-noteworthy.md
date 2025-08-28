@@ -1,5 +1,13 @@
 # Releases
 
+v8.0.0 - 2025-08-28
+* Requires Java 17 as the minimum version
+* Updated to ph-commons 12.0.0
+* Updated to Flyway 11.11.2
+* Removed all deprecated methods marked for removal
+* Made constructor of `SMPSettings` private
+* Removed support for the configuration property `smp.publicurl.mode` value `dynamic-participant`
+
 v7.2.8 - 2025-08-13
 * Updated to Peppol eDEC Code Lists v9.3
 * The default truststores were changed to the new G2 + G3 combined onces
