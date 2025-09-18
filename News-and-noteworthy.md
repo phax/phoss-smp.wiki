@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.1 - work in progress
+* [SQL] Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
+
 v8.0.0 - 2025-08-28
 * Requires Java 17 as the minimum version
 * Updated to ph-commons 12.0.0
