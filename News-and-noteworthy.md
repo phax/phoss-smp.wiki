@@ -4,6 +4,7 @@ v8.0.1 - work in progress
 * Updated to ph-db 8.0.1
 * [SQL] Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
 * [SQL] Replaced internal enum `EDatabaseType` with `EDatabaseSystemType` from ph-db
+* Outbound participant migrations can now be "cancelled" by performing an inbound participant migrations on them
 
 v8.0.0 - 2025-08-28
 * Requires Java 17 as the minimum version
