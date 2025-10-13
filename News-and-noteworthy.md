@@ -1,6 +1,6 @@
 # Releases
 
-v8.0.1 - work in progress
+v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
 * Updated to ph-web 11.1.1
 * [SQL] Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
