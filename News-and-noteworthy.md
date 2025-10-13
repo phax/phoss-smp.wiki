@@ -8,6 +8,7 @@ v8.0.1 - work in progress
 * Outbound participant migrations can now be "cancelled" by performing an inbound participant migrations on them
 * Fixed exception when using the API with a non-existing participant ID. See [#381](https://github.com/phax/phoss-smp/issues/381) - thx @janwytze
 * Fixed invalid certificate validity period display text in edge case. See [#383](https://github.com/phax/phoss-smp/issues/381) - thx @wartab
++ Updated to Peppol eDEC Code Lists v9.4
 
 v8.0.0 - 2025-08-28
 * Requires Java 17 as the minimum version
