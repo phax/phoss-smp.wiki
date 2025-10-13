@@ -133,7 +133,8 @@ The following list describes all the possible configuration items related to the
 * **`sml.connection.timeout.ms`**: if this property is present it sets the connect timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`. 
+    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
+* **`hredelivery.xml.root.no.nsprefix`** (since v8.0.1): if set to `true` the mandatory default REST APIs will return an XML using an empty namespace prefix instead of the default `bdxr`. Default is `false`.
 
 ## <a name="gui"></a> GUI managable settings
 
