@@ -135,6 +135,9 @@ The following list describes all the possible configuration items related to the
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
 * **`hredelivery.xml.root.no.nsprefix`** (since v8.0.1): if set to `true` the mandatory default REST APIs will return an XML using an empty namespace prefix instead of the default `bdxr`. Default is `false`.
+    <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
+* **`hredelivery.sg.extension.on.si`** (since v8.0.1): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`.
+    <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
 
 ## <a name="gui"></a> GUI managable settings
 

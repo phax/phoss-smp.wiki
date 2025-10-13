@@ -9,7 +9,8 @@ v8.0.1 - work in progress
 * Fixed exception when using the API with a non-existing participant ID. See [#381](https://github.com/phax/phoss-smp/issues/381) - thx @janwytze
 * Fixed invalid certificate validity period display text in edge case. See [#383](https://github.com/phax/phoss-smp/issues/381) - thx @wartab
 * Updated to Peppol eDEC Code Lists v9.4
-* Added new configuration property `hredelivery.xml.root.no.nsprefix` to use an empty XML namespace prefix for the root element
+* Added new configuration property `hredelivery.xml.root.no.nsprefix` to use an empty XML namespace prefix for the root element. See [#382](https://github.com/phax/phoss-smp/discussions/382) - thx @tnakir
+* Added new configuration property `hredelivery.sg.extension.on.si` to copy the ServiceGroup extension over to the ServiceInformation element. See [#376](https://github.com/phax/phoss-smp/issues/376) - thx @horacis
 
 v8.0.0 - 2025-08-28
 * Requires Java 17 as the minimum version
