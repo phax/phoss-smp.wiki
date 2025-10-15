@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.2 - work in progress
+* Deprecated the configuration property `hredelivery.xml.root.no.nsprefix` again, because the problem was resolved on HR side
+
 v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
 * Updated to ph-web 11.1.1
