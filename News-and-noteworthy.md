@@ -2,6 +2,8 @@
 
 v8.0.2 - work in progress
 * Deprecated the configuration property `hredelivery.xml.root.no.nsprefix` again, because the problem was resolved on HR side
+* Updated to ph-commons 12.0.4 to fix a bug with a potential `NullPointerException` in an internal cache. See [#391](https://github.com/phax/phoss-smp/issues/391)
+* When using phoss SMP with BDXR1 or BDXR2 API type, the internal JSON representation of the extensions can now be edited to allow for all fields. See [#393](https://github.com/phax/phoss-smp/issues/393) 
 
 v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
