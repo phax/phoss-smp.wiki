@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.3 - 2025-10-23
+* Fixed a regression, that `smp.publicurl` values with a trailing slash lead to a startup error
+
 v8.0.2 - 2025-10-23
 * Removed the configuration property `hredelivery.xml.root.no.nsprefix` again, because the problem was resolved on HR side
 * Updated to ph-commons 12.0.4 to fix a bug with a potential `NullPointerException` in an internal cache. See [#391](https://github.com/phax/phoss-smp/issues/391)
