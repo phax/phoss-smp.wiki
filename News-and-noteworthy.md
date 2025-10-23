@@ -6,7 +6,8 @@ v8.0.2 - 2025-10-23
 * When using phoss SMP with BDXR1 or BDXR2 API type, the internal JSON representation of the extensions can now be edited to allow for all fields. See [#393](https://github.com/phax/phoss-smp/issues/393)
 * Added the configuration property `smp.publicurl.mode` to the status information
 * Added a consistency check that `smp.forceroot=true` in combination with an `smp.publicurl` value containing a path is not allowed
-* Made sure, that a context path contained in `smp.publicurl` is handled correctly even if the application is deployed in a different context path 
+* Made sure, that a context path contained in `smp.publicurl` is handled correctly even if the application is deployed in a different context path
+* Added new Wiki page on [[SMP Extensions]] 
 
 v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
