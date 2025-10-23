@@ -14,6 +14,7 @@
   * [[Peppol AS4]]
 * [[Running]]
   * [[Peppol initialization]]
+  * [[SMP Extensions]]
   * [[Security]]
   * [[Apache httpd]]
   * [[nginx]]
