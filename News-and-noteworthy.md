@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.4 - 2025-10-28
+* Fixed a regression, that `smp.publicurl` values without a trailing slash lead to a startup error - *sigh* - sorry guys
+
 v8.0.3 - 2025-10-23
 * Fixed a regression, that `smp.publicurl` values with a trailing slash lead to a startup error
 
