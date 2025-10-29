@@ -1,5 +1,9 @@
 # Releases
 
+v8.0.5 - work in progress
+* Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants". The default values are the ones suitable for Peppol 
+* The "Update all Participants in Directory" functionality is now running in the background
+
 v8.0.4 - 2025-10-28
 * Fixed a regression, that `smp.publicurl` values without a trailing slash lead to a startup error - *sigh* - sorry guys
 
