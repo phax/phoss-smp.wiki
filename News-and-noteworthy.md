@@ -1,6 +1,6 @@
 # Releases
 
-v8.0.5 - work in progress
+v8.0.5 - 2025-11-04
 * Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants". The default values are the ones suitable for Peppol
 * The "Business Cards" page got a "Refresh" button 
 * The "Update all Participants in Directory" functionality is now running in the background
