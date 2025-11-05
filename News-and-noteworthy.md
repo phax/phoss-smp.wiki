@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.6 - work in progress
+* Extended the SMP status to include field `smp.rest-remote-query-api.enabled` containing the configuration property on remote query API
+
 v8.0.5 - 2025-11-04
 * Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants". The default values are the ones suitable for Peppol
 * The "Business Cards" page got a "Refresh" button 
