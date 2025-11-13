@@ -134,8 +134,11 @@ The following list describes all the possible configuration items related to the
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
-* **`hredelivery.sg.extension.on.si`** (since v8.0.1): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`.
+* **`hredelivery.sg.extension.on.si`** (since v8.0.1; deprecated in v8.0.6): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`.
     <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
+* **`smp.hredelivery.extension`** (since v8.0.6): if set to `true`, it will create the necessary SMP Extension element with ID `eRacunParticipantData`. Default is `false`.
+    <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`.
+* **`smp.hredelivery.accesspointoib`** (since v8.0.6): This must be the Croatian OIB number of the Access Point operator. This must be an 11-digit number. This value is only evaluated, if `smp.hredelivery.extension` is set to `true`.
 
 ## <a name="gui"></a> GUI managable settings
 

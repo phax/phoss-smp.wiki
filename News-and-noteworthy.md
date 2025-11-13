@@ -1,7 +1,9 @@
 # Releases
 
-v8.0.6 - work in progress
+v8.0.6 - 2025-11-13
 * Extended the SMP status to include field `smp.rest-remote-query-api.enabled` containing the configuration property on remote query API
+* Deprecated the configuration property `hredelivery.sg.extension.on.si` in favour of the new `smp.hredelivery.*` properties
+* Introduced new configuration properties `smp.hredelivery.extension` and `smp.hredelivery.accesspointoib` for support of the HR eDelivery implementation. If they are used, the deprecated property must be removed. 
 
 v8.0.5 - 2025-11-04
 * Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants". The default values are the ones suitable for Peppol
