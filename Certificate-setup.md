@@ -1,12 +1,16 @@
-This page explains how to create a valid Java keystore (JKS) for usage with **OpenPeppol SMP**.
+This page explains how to create a valid keystore (PKCS12 or JKS) for usage with **OpenPeppol SMP**.
 This is surely not the only way, but one that worked for me.
 
 The following prerequisites must be fulfilled to create the certificate:
 * Install the necessary tool (see below)
-* Install JDK 8 latest (for `keytool`)
+* Install JDK 1.8 or later
 * You received the Peppol certificates (pilot and or production, AP and/or SMP).
 
-## Peppol PKI v3 (starting 2018)
+## Peppol PKI v4 (G3) (starting 2025)
+
+The modifications from the previous PKI generation are no longer needed, as by default, the key contains the full chain :)
+
+## Peppol PKI v3 (G2) (starting 2018)
 
 ### UI version
 
