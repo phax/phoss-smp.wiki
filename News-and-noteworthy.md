@@ -1,5 +1,10 @@
 # Releases
 
+v8.0.7 - work in progress
+* When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
+* Fixed loading of SML configuration objects that used empty strings as URL suffixes
+* The pages with SMP to SML configuration show a warning when running in HR eDelivery extension mode
+
 v8.0.6 - 2025-11-13
 * Extended the SMP status to include field `smp.rest-remote-query-api.enabled` containing the configuration property on remote query API
 * Deprecated the configuration property `hredelivery.sg.extension.on.si` in favour of the new `smp.hredelivery.*` properties
