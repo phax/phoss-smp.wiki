@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 8.0.6 (2025-11-13)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 8.0.7 (2025-11-14)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
@@ -14,9 +14,10 @@ The endpoint URL depends on the participant identifier, the document type identi
 phoss SMP supports the following specifications (the differentiation happens in the [[Configuration]] file):
 * [Peppol SMP specification 1.x](https://docs.peppol.eu/edelivery/)
 * [OASIS BDXR SMP specification 1.0](http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/)
+    * Including the special case for Croatia (aka HR eDelivery)
 * [OASIS BDXR SMP specification 2.0](http://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/)
 
-Per January 2025, **more than 50% of all Peppol production SMPs run phoss SMP**
+Per October 2025, **more than 50% of all Peppol production SMPs run phoss SMP**
 
 For a quick start guide to setup an SMP for Peppol: see the step by step tutorial in https://github.com/phax/phoss-smp/tree/master/docs
 
