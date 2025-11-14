@@ -2,7 +2,7 @@
 
 v8.0.7 - 2025-11-14
 * When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
-* Fixed loading of SML configuration objects that used empty strings as URL suffixes
+* Fixed loading of SML configuration objects from XML that used empty strings as URL suffixes
 * The pages with SMP to SML configuration show a warning when running in HR eDelivery extension mode
 
 v8.0.6 - 2025-11-13
