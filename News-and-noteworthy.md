@@ -1,5 +1,9 @@
 # Releases
 
+v8.0.8 - work in progress
+* Updated to ph-commons 12.1.0
+* Using JSpecify annotations
+
 v8.0.7 - 2025-11-14
 * When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
 * Fixed loading of SML configuration objects from XML that used empty strings as URL suffixes
