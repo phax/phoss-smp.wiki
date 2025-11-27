@@ -23,7 +23,3 @@ Assuming you want to proxy the SMP from a local Tomcat (with active AJP connecto
 ```
 
 **Note**: You can also proxy to http instead of ajp. In that case replace `ajp://127.0.0.1:8009/smp/` with `http://127.0.0.1:8080/smp/` (assuming Tomcat running on port 8080)
-
-**Important**: This must be the very first `VirtualHost` element in your configuration to handle arbitrary names. See the last comment of https://github.com/phax/peppol-smp-server/issues/5 on this.
-
-**Note**: For test SMPs (registering participants to the SMK) you might want to add `ServerAlias *.acc.edelivery.tech.ec.europa.eu` and for production SMPs (registering to SML) you could add `ServerAlias *.edelivery.tech.ec.europa.eu`. If both SMPs are on one server, make sure the test VirtualHost is before the production VirtualHost so that the `.acc.` entries are surely handled by the test system.
