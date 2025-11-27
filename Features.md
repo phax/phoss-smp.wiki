@@ -1,4 +1,5 @@
-The SMP server provides the following features
+The phoss SMP server provides the following features:
+
 * REST interface
     * as defined by the Peppol SMP or by the OASIS BDXR SMP specification
     * Support for the Peppol Directory is contained

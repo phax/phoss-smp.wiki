@@ -29,7 +29,8 @@
   * [[Extensions]]
 * Other information  
   * [[AusDigital DCP]]
-  * [[Difference between Peppol and OASIS BDXR]]  
+  * [[Difference between Peppol and OASIS BDXR]]
+  * [[Usage in Croatia]]
 * [[Future plans]]
 * [[License]]
 * [[Release Tasks]]
