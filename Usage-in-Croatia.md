@@ -1,6 +1,10 @@
 It is possible to use phoss SMP for the Croatian eInvoicing mandate starting in 2026.
 
 To match the Croatian requirements, make sure you comply to the following requirements:
+
+* The following preconditions must be made
+    * You have a respective certificate from FINA that you configure as a keystore - see https://github.com/phax/phoss-smp/wiki/Configuration#-smp-backend-configuration for keystore configuration details
+
 * The following properties need to be set:
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
     * `smp.hredelivery.extension` - required to turn on Croation specific extensions
@@ -12,5 +16,10 @@ To match the Croatian requirements, make sure you comply to the following requir
     * `smpclient.truststore.path     = truststore-fina-complete.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery
     * `smpclient.truststore.password = ${smp.truststore.password}` - this is an internal variable reference to the other SMP configuration property
 
-* Additionally, the following preconditions must be made
-    * You have a respective certificate from FINA that you configure as a keystore - see https://github.com/phax/phoss-smp/wiki/Configuration#-smp-backend-configuration for keystore configuration details
+* Make sure to configure the SML according to the following images:
+
+**FINA Demo Configuration:**
+![FINA Demo Configuration](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-sml-croatia-demo.png)
+
+**FINA Production Configuration:**
+![FINA Production Configuration](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-sml-croatia-prod.png)
