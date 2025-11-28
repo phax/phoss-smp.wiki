@@ -9,12 +9,12 @@ To match the Croatian requirements, make sure you comply to the following requir
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
     * `smp.hredelivery.extension` - required to turn on Croation specific extensions
     * `smp.hredelivery.accesspointoib` - this must be the 11-digit OIB number that your company received from the Croatian government
-    * `smp.truststore.type     = pkcs12` - the truststore type. PKCS12 is recommended, but may also be JKS if absolutely needed
-    * `smp.truststore.path     = truststore-fina-demo.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery - for production, choose the production truststore from the same folder
-    * `smp.truststore.password = hredelivery` - this is the default password for the truststore
-    * `smpclient.truststore.type     = ${smp.truststore.type}` - this is an internal variable reference to the other SMP configuration property
-    * `smpclient.truststore.path     = truststore-fina-complete.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery
-    * `smpclient.truststore.password = ${smp.truststore.password}` - this is an internal variable reference to the other SMP configuration property
+    * `smp.truststore.type=pkcs12` - the truststore type. PKCS12 is recommended, but may also be JKS if absolutely needed
+    * `smp.truststore.path=truststore-fina-demo.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery - for production, choose the production truststore from the same folder
+    * `smp.truststore.password=hredelivery` - this is the default password for the truststore
+    * `smpclient.truststore.type=${smp.truststore.type}` - this is an internal variable reference to the other SMP configuration property
+    * `smpclient.truststore.path=truststore-fina-complete.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery
+    * `smpclient.truststore.password=${smp.truststore.password}` - this is an internal variable reference to the other SMP configuration property
 
 * Make sure to configure the SML according to the following images:
 
