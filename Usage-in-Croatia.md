@@ -7,6 +7,7 @@ To match the Croatian requirements, make sure you comply to the following requir
     * FINA has separate Test and Production certificates
         * Request Test Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-demo-aplikacijskog-certifikata-za-fiskalizaciju
         * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
+    * You run at least phoss SMP 8.0.7
 
 * The following properties need to be set:
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
