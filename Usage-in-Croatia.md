@@ -4,6 +4,9 @@ To match the Croatian requirements, make sure you comply to the following requir
 
 * The following preconditions must be made
     * You have a respective certificate from FINA that you configure as a keystore - see https://github.com/phax/phoss-smp/wiki/Configuration#-smp-backend-configuration for keystore configuration details
+    * FINA has separate Test and Production certificates
+        * Request Test Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-demo-aplikacijskog-certifikata-za-fiskalizaciju
+        * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
 
 * The following properties need to be set:
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
