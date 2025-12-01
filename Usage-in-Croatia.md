@@ -6,7 +6,9 @@ To match the Croatian requirements, make sure you comply to the following requir
     * You have a respective certificate from FINA that you configure as a keystore - see https://github.com/phax/phoss-smp/wiki/Configuration#-smp-backend-configuration for keystore configuration details
     * FINA has separate Test and Production certificates
         * Request Test Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-demo-aplikacijskog-certifikata-za-fiskalizaciju
+            * Demo CAs: https://www.fina.hr/finadigicert/certifikati-za-testiranje-i-demonstraciju/fina-demo-ca-certifikati
         * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
+            * Production CAs: [HR] https://www.fina.hr/finadigicert/fina-ca-root-certifikati or [EN] https://www.fina.hr/eng/finadigicert/ca-certificates
     * Make sure that the certificate contains the full chain including the root certificate - similar to https://github.com/phax/phoss-smp/wiki/Certificate-setup
     * You run at least phoss SMP 8.0.7
 
