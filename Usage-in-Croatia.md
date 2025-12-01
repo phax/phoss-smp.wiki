@@ -7,6 +7,7 @@ To match the Croatian requirements, make sure you comply to the following requir
     * FINA has separate Test and Production certificates
         * Request Test Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-demo-aplikacijskog-certifikata-za-fiskalizaciju
         * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
+    * Make sure that the certificate contains the full chain including the root certificate - similar to https://github.com/phax/phoss-smp/wiki/Certificate-setup
     * You run at least phoss SMP 8.0.7
 
 * The following properties need to be set:
