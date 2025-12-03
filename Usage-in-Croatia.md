@@ -22,6 +22,7 @@ To match the Croatian requirements, make sure you comply to the following requir
     * `smpclient.truststore.type=${smp.truststore.type}` - this is an internal variable reference to the other SMP configuration property
     * `smpclient.truststore.path=truststore-fina-complete.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery
     * `smpclient.truststore.password=${smp.truststore.password}` - this is an internal variable reference to the other SMP configuration property
+    * `sml.smpid` - contains the MPS ID and must follow the pattern `"MPS" + 11-digit-OIB number`
 
 * Make sure to configure the SML according to the following images:
 
