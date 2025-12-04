@@ -11,6 +11,7 @@ To match the Croatian requirements, make sure you comply to the following requir
             * Production CAs: [HR] https://www.fina.hr/finadigicert/fina-ca-root-certifikati or [EN] https://www.fina.hr/eng/finadigicert/ca-certificates
     * Make sure that the certificate contains the full chain including the root certificate - similar to https://github.com/phax/phoss-smp/wiki/Certificate-setup
     * You run at least phoss SMP 8.0.7
+    * Make sure that you pick a URL that does **not** use any path at the end
 
 * The following properties need to be set:
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
