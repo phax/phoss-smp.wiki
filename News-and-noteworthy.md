@@ -3,6 +3,7 @@
 v8.0.8 - work in progress
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
+* [HR] Disabled TLS hostname verification on the SMP Query API for Croatia if the `smp.hredelivery.extension` are enabled
 
 v8.0.7 - 2025-11-14
 * When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
