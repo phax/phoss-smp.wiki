@@ -1,6 +1,6 @@
 # Releases
 
-v8.0.8 - work in progress
+v8.0.8 - 2025-12-09
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
 * [HR] Disabled TLS hostname verification on the SMP Query API for Croatia if the `smp.hredelivery.extension` are enabled
