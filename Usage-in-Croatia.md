@@ -6,7 +6,12 @@ To match the Croatian requirements, make sure you comply to the following requir
     * You have a respective certificate from FINA that you configure as a keystore - see https://github.com/phax/phoss-smp/wiki/Configuration#-smp-backend-configuration for keystore configuration details
     * FINA has separate Test and Production certificates
         * Request Test Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-demo-aplikacijskog-certifikata-za-fiskalizaciju
+            * Demo CAs: https://www.fina.hr/finadigicert/certifikati-za-testiranje-i-demonstraciju/fina-demo-ca-certifikati
         * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
+            * Production CAs: [HR] https://www.fina.hr/finadigicert/fina-ca-root-certifikati or [EN] https://www.fina.hr/eng/finadigicert/ca-certificates
+    * Make sure that the certificate contains the full chain including the root certificate - similar to https://github.com/phax/phoss-smp/wiki/Certificate-setup
+    * You run at least phoss SMP 8.0.7
+    * Make sure that you pick a URL that does **not** use any path at the end
 
 * The following properties need to be set:
     * `smp.rest.type=bdxr` - required to choose the right type of XML messages
@@ -18,6 +23,7 @@ To match the Croatian requirements, make sure you comply to the following requir
     * `smpclient.truststore.type=${smp.truststore.type}` - this is an internal variable reference to the other SMP configuration property
     * `smpclient.truststore.path=truststore-fina-complete.p12` - the file is to be copied from https://github.com/phax/peppol-commons/tree/master/hredelivery-commons/src/main/resources/truststore-hredelivery
     * `smpclient.truststore.password=${smp.truststore.password}` - this is an internal variable reference to the other SMP configuration property
+    * `sml.smpid` - contains the MPS ID and must follow the pattern `"MPS" + 11-digit-OIB number`
 
 * Make sure to configure the SML according to the following images:
 
