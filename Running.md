@@ -20,16 +20,16 @@ The OASIS SMP specification in combination with the OASIS BDXL specification all
 ## Reverse Proxy Server specifics
 
 Please see the special requirements for different application servers before deploying:
-  * [[Apache httpd]]
-  * [[nginx]]
-  * [[IIS]]
+* [[Apache httpd]]
+* [[nginx]]
+* [[IIS]]
 
 ## Application Server specifics
 
 Please see the special requirements for different application servers before deploying:
-  * [[Apache Tomcat]]
-  * [[WildFly]]
-  * [[Oracle WebLogic]]
+* [[Apache Tomcat]]
+* [[WildFly]]
+* [[Oracle WebLogic]]
 
 # Production configuration
 

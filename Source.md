@@ -1,7 +1,7 @@
-All projects of the `peppol-smp-server` require at least Java 1.8 (since version 5). The dependent libraries also require Java 1.8 so no way to use this with lower Java versions.
+All projects of the `phoss-smp` require at least Java 17 (since version 8).
+The dependent libraries also require Java 17 so no way to use this with lower Java versions.
 
-To work with the source code Eclipse is the preferred way to do so. Together with the sources, Eclipse 4.6 project files are provided.
-It is suggested to use the J2EE Version of Eclipse as it ships with the Maven integration (m2e) which is recommended to be used.
+To work with the source code, Eclipse is the preferred IDE to do so.
 
 See [[Building]] for more details on building the sources.
 
@@ -41,10 +41,16 @@ This feature is meant to easily separate production properties from development 
 
 # Running locally
 
-The `peppol-smp-server-webapp-xml` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
-You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration. Instead run the class `com.helger.peppol.smpserver.standalone.RunInJettySMPSERVER_XML` which spawns an embedded Jetty and launches the application. By default the SMP listens on `http://localhost:90`. In case port 90 is already used on your machine, simple edit the line `setPort (90)` in the `RunInJettySMPSERVER_XML` class. To stop the running Jetty gracefully you may execute `com.helger.peppol.smpserver.standalone.JettyStopSMPSERVER_XML` from within Eclipse. Alternatively you may simply kill the running application and restart it.
+The `phoss-smp-webapp-xml` project is your entry to the SMP. It contains the required REST interface as well as the user interface (UI).
+You can even run the SMP from within Eclipse without some cumbersome Tomcat configuration.
+Instead run the class `com.helger.phoss.smp.standalonee.RunInJettySMPSERVER_XML` which spawns an embedded Jetty and launches the application.
+By default the SMP listens on `http://localhost:90`. 
+In case port 90 is already used on your machine, simple edit the line `setPort (90)` in the `RunInJettySMPSERVER_XML` class.
+To stop the running Jetty gracefully you may execute `com.helger.phoss.smp.standalonee.JettyStopSMPSERVER_XML` from within Eclipse.
+Alternatively you may simply kill the running application and restart it.
 
 *Note*: for the SQL backend the class names end with `_SQL` instead of `_XML`.
 
 # User interface
-The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 3](http://getbootstrap.com/) as the default user interface. Bootstrap was designed mobile first so the SMP GUI also works on tablets and even smartphones.
+The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 4](http://getbootstrap.com/) as the default user interface.
+Bootstrap was designed mobile first so the SMP GUI also works on tablets and even smartphones.
