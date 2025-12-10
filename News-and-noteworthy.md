@@ -1,9 +1,11 @@
 # Releases
 
-v8.0.8 - 2025-12-09
+v8.0.8 - 2025-12-10
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
-* [HR] Disabled TLS hostname verification on the SMP Query API for Croatia if the `smp.hredelivery.extension` are enabled
+* Disabled TLS hostname verification on the SMP Query API for Croatia if the `smp.hredelivery.extension` are enabled
+* [SQL] The Flyway scripts have been verified with Oracle Enterprise 19
+* [SQL] A bug in the Participant Migration page when using Oracle was fixed (Timestamp conversion)
 
 v8.0.7 - 2025-11-14
 * When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
