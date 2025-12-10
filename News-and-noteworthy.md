@@ -1,7 +1,7 @@
 # Releases
 
 v8.0.9 - 2025-12-10
-* Allow the "." in SMP IDs. This means the SMP ID was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
+* Allow the "." in SMP IDs. This means the SMP ID regular expression was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
 
 v8.0.8 - 2025-12-10
 * Updated to ph-commons 12.1.0
