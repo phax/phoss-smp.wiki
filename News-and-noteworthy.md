@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.10 - 2025-12-12
+* [SQL] Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
+
 v8.0.9 - 2025-12-10
 * Allow the "." in SMP IDs. This means the SMP ID regular expression was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
 
