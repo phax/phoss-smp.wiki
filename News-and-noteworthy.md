@@ -1,7 +1,7 @@
 # Releases
 
 v8.0.10 - 2025-12-12
-* [SQL] Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
+* (SQL) Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
 
 v8.0.9 - 2025-12-10
 * Allow the "." in SMP IDs. This means the SMP ID regular expression was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
@@ -10,8 +10,8 @@ v8.0.8 - 2025-12-10
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
 * Disabled TLS hostname verification on the SMP Query API for Croatia if the `smp.hredelivery.extension` are enabled
-* [SQL] The Flyway scripts have been verified with Oracle Enterprise 19
-* [SQL] A bug in the Participant Migration page when using Oracle was fixed (Timestamp conversion)
+* (SQL) The Flyway scripts have been verified with Oracle Enterprise 19
+* (SQL) A bug in the Participant Migration page when using Oracle was fixed (Timestamp conversion)
 
 v8.0.7 - 2025-11-14
 * When the HR eDelivery extension mode is enabled, the Extension is also serialized for Participant IDs starting with `0088:385` (HR GLNs)
@@ -46,8 +46,8 @@ v8.0.2 - 2025-10-23
 v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
 * Updated to ph-web 11.1.1
-* [SQL] Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
-* [SQL] Replaced internal enum `EDatabaseType` with `EDatabaseSystemType` from ph-db
+* (SQL) Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
+* (SQL) Replaced internal enum `EDatabaseType` with `EDatabaseSystemType` from ph-db
 * Outbound participant migrations can now be "cancelled" by performing an inbound participant migrations on them
 * Fixed exception when using the API with a non-existing participant ID. See [#381](https://github.com/phax/phoss-smp/issues/381) - thx @janwytze
 * Fixed invalid certificate validity period display text in edge case. See [#383](https://github.com/phax/phoss-smp/issues/381) - thx @wartab
@@ -66,7 +66,7 @@ v8.0.0 - 2025-08-28
 v7.2.8 - 2025-08-13
 * Updated to Peppol eDEC Code Lists v9.3
 * The default truststores were changed to the new G2 + G3 combined onces
-* [SQL] Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
+* (SQL) Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
 * New Service Groups can now also be created only locally (and not in the SML) - to match the functionality of the API
 * The "Check DNS State" user interface was improved so that non-clickable URLs are not displayed as links
 * Added support for the public URL modes `x-forwarded-header` and `forwarded-header`. See [#369](https://github.com/phax/phoss-smp/issues/369) - thx @tramperdk
@@ -74,13 +74,13 @@ v7.2.8 - 2025-08-13
 v7.2.7 - 2025-07-18
 * Updated to peppol-commons 11.0.3
 * When using the configuration property `smp.publicurl.mode` with value `dynamic-participant` is used, a warning is emitted because this does not work with the NAPTR lookup
-* [Security] Updated Postgres driver to mitigate CVE-2025-49146
-* [Peppol] The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
+* (Security) Updated Postgres driver to mitigate CVE-2025-49146
+* (Peppol) The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
 * The login possibility from `/public` was removed. This also means, that the configuration property `webapp.public.login.enabled` has no effect anymore
 * The Peppol PKI G3 (2025) is now a know PKI in the "Certificate Information" page
 * Performance improvement when using the UI through reduction of database queries checking if a user is assigned to a user group
 * Extended the participant identifier value maximum length to 135 to comply to the Peppol PFUOI 4.4.0
-* [SQL] The Flyway migration V22 was added to extend the participant identifier value maximum length 
+* (SQL) The Flyway migration V22 was added to extend the participant identifier value maximum length 
 
 v7.2.6 - 2025-05-20
 * SMP Redirect URLs escaping became a bit more resillient
@@ -99,8 +99,8 @@ v7.2.4 - 2025-05-14
 * Not showing fields "Requires Business Level Signature" and "Minimum Authentication Level" when creating a new Endpoint in Peppol mode
 
 v7.2.3 - 2025-04-10
-* [SQL] Database schema names are no longer checked with a regular expression.
-* [Security] Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
+* (SQL) Database schema names are no longer checked with a regular expression.
+* (Security) Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
 
 v7.2.2 - 2025-03-06
 * Fixed a bug when editing Business Cards on the UI with CSP enabled. This was a regression from 7.2.1. See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
@@ -118,30 +118,30 @@ v7.2.1 - 2025-02-27
 
 v7.2.0 - 2025-01-09
 * Updated to Peppol eDEC Code Lists v9.0
-* [Docker] Fixed the handling of encoded slashes in Tomcat 10
+* (Docker) Fixed the handling of encoded slashes in Tomcat 10
 * Trimming all REST API path parameters before using them, similar to the UI
-* [SQL / MongoDB] The Service Group page displays quicker, because the owner name is not queried for each SG again
-* [SQL / MongoDB] The Service Endpoint list and tree page displays quicker, because the owning service group as well as the transport profile is not queried for each SG again
+* (SQL / MongoDB) The Service Group page displays quicker, because the owner name is not queried for each SG again
+* (SQL / MongoDB) The Service Endpoint list and tree page displays quicker, because the owning service group as well as the transport profile is not queried for each SG again
 * Internal APIs were altered to take IDs instead of the complete objects
 * Added new landing page, to make sure that the login is quick and not delayed by loading all service groups
 * It is now possible to delete Service Groups only locally (so not in the SML). This can be beneficial to resolve inconsistencies
 
 v7.1.7 - 2024-10-17
-* [XML] Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
+* (XML) Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
 
 v7.1.6 - 2024-09-20
-* [Security] Updated to protobuf 4.28.2 fixing CVE-2024-7254
+* (Security) Updated to protobuf 4.28.2 fixing CVE-2024-7254
 
 v7.1.5 - 2024-08-20
 * Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
 * Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory. See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
 * Tried to lower the memory consumption for "bulk change URL" and "bulk change certificate". See [#291](https://github.com/phax/phoss-smp/issues/291)
-* [Docker] Improved the memory assignment to Tomcat inside the Docker image (`-XX:InitialRAMPercentage=10 -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80`)
+* (Docker) Improved the memory assignment to Tomcat inside the Docker image (`-XX:InitialRAMPercentage=10 -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80`)
 
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x
 * Updated to eDEC Code Lists v8.9
-* [Security] Updated to dnsjava 3.6.x fixing CVE-2024-25638
+* (Security) Updated to dnsjava 3.6.x fixing CVE-2024-25638
 * Improved the consistency of the SMP settings by falling back to configuration values. See [#267](https://github.com/phax/phoss-smp/pull/267) - thx @anakinj
 
 v7.1.3 - 2024-05-24
@@ -153,14 +153,14 @@ v7.1.2 - 2024-04-24
 * Allowed the creation of identifiers with an empty identifier scheme (see [peppol-commons 9.3.4](https://github.com/phax/peppol-commons/releases/tag/peppol-commons-parent-pom-9.3.4))
 * Marked the DE4A PKIs as deprecated and no longer supported
 * Added the DBNA PKIs as known to the "Certificate information" page
-* [Docker] All Docker images from 7.1.1 on are optimized to remove unused web applications
+* (Docker) All Docker images from 7.1.1 on are optimized to remove unused web applications
 * Updated to eDEC Code Lists v8.8
 * Added new SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275) - thx @emilbokenstrand
 
 v7.1.1 - 2024-02-27
-* [Security] Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
+* (Security) Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
 * Updated the default Peppol Truststore to not contain the outdated trusted certificates
-* [SQL] [Security] Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
+* (SQL) (Security) Updated to PostgreSQL JDBC driver to 42.7.2 for security reasons (CVE-2024-1597)
 * Improved the error handling on invalid Directory hostnames in the "SMP Settings" page
 * Removed the fields "Physical address" from "Register at SML" and "Update SML Registration" pages
 
@@ -171,7 +171,7 @@ v7.1.0 - 2023-12-10
 * Updated to the Peppol SMP 1.3.0 specification -> replaced all SHA-1 with SHA-256 for the signature
 * The consistency checks for Peppol Identifiers were improved to avoid less invalid identifiers
 * Syntactically invalid Document Type and Process IDs are now marked with a respective "Invalid" badge
-* [SQL] Added new configuration properties `smp.flyway.jdbc.*` that allow the usage of a different database configuration for Flyway only
+* (SQL) Added new configuration properties `smp.flyway.jdbc.*` that allow the usage of a different database configuration for Flyway only
 
 v7.0.3 - 2023-08-25
 * Updated to ph-oton 9.2.0
@@ -179,14 +179,14 @@ v7.0.3 - 2023-08-25
 * Added an explicit optical highlight on peppol-doctype-wildcard identifiers in the endpoint list
 
 v7.0.2 - 2023-07-26
-* [Security] Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
-* [SQL] Updated to Flyway 9.21.0
+* (Security) Updated to BouncyCastle 1.75 for security reasons (CVE-2023-33201)
+* (SQL) Updated to Flyway 9.21.0
 
 v7.0.1 - 2023-07-07
 * Updated to peppol-commons 9.0.6
-* [Security] Updated to ph-commons 11.0.5 for security reasons (CVE-2023-34612)
+* (Security) Updated to ph-commons 11.0.5 for security reasons (CVE-2023-34612)
 * Fixed a potential exception when viewing BusinessCards with an unsupported country code
-* [SQL] Updated to Flyway 9.20.0
+* (SQL) Updated to Flyway 9.20.0
 
 v7.0.0 - 2023-04-29
 * Updated to ph-commons 11.0.4
@@ -202,7 +202,7 @@ v7.0.0-rc1 - 2023-04-03
 v6.0.7 - 2023-02-23
 * Updated to Log4J 2.20.0
 * Support for "User Tokens" for authentication at the REST API were added. That can be used as a replacement for BasicAuth. That makes the usage of the REST API more secure. See [issue #196](https://github.com/phax/phoss-smp/issues/196) - thanks @sakasaka19
-* [SQL] Updated to Flyway 9.15.0
+* (SQL) Updated to Flyway 9.15.0
 
 v6.0.6 - 2023-02-15
 * Migrated web.xml to use Servlet API 3.0 XSD
@@ -212,23 +212,23 @@ v6.0.6 - 2023-02-15
 * Beautified the Certificate Information page to spot errors quicker
 
 v6.0.5 - 2022-12-15
-* [SQL] Updated to Flyway 9.10.0
-* [SQL] [Security] Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
-* [SQL] [Security] Updated to Google ProtoBuf 3.21.12 for security reasons (CVE-2022-3509)
+* (SQL) Updated to Flyway 9.10.0
+* (SQL) (Security) Updated the PostgreSQL JDBC driver 42.5.1 (CVE-2022-41946)
+* (SQL) (Security) Updated to Google ProtoBuf 3.21.12 for security reasons (CVE-2022-3509)
 
 v6.0.4 - 2022-11-14
-* [SQL] [Security] Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
+* (SQL) (Security) Updated to Jackson 2.14.0 for security reasons (CVE-2022-42003)
 
 v6.0.3 - 2022-11-07
-* [Security] Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
+* (Security) Updated to Woodstox Core 6.4.0 for security reasons (CVE-2022-40151, CVE-2022-40152, CVE-2022-40153, CVE-2022-40154, CVE-2022-40155, CVE-2022-40156)
 * Updated to peppol-commons 8.8.1
 * Deprecated SMP transport profiles `busdox-transport-as2-ver1p0` (Peppol AS2 v1) and `busdox-transport-as2-ver2p0` (Peppol AS2 v2)
-* [SQL] Updated to Flyway 9.7.0
+* (SQL) Updated to Flyway 9.7.0
 
 v6.0.2 - 2022-10-04
 * Updated to Log4J 2.19.0
 * Fixed an exception on login, when a non-existing user tries to login (regression since 6.0.0)
-* [SQL] Updated to Flyway 9.4.0
+* (SQL) Updated to Flyway 9.4.0
 
 v6.0.1 - 2022-09-13
 * Added a configuration property that disables the usage of Markdown in system messages at "Administration / Monitoring / Sessions" page
@@ -244,8 +244,8 @@ v6.0.0-RC1 - 2022-08-26
 * Updated to ph-oton 8.4.1
 * Updated to ph-web 9.7.1
 * Removed support for Vagrant
-* [SQL] Updated to Flyway 9.x dropping support for MySQL 5.7
-* [SQL] Added a new configuration property to define the Flyway baseline version (`smp.flyway.baseline.version`)
+* (SQL) Updated to Flyway 9.x dropping support for MySQL 5.7
+* (SQL) Added a new configuration property to define the Flyway baseline version (`smp.flyway.baseline.version`)
 * In case of failed logins the response is artificially delayed to complicate brute force attacks
 * Added a configuration property that can be used to turn off the details about login errors (`webapp.security.login.errordetails`)
 * Added configuration properties to replace the logo image in the public part
@@ -263,8 +263,8 @@ v6.0.0-RC1 - 2022-08-26
 v5.7.1 - 2022-08-08
 * Update the name mapping for predefined document type and process IDs
 * Updated to peppol-commons 8.7.6 for Peppol Code Lists v8.2
-* [SQL] Fixed a DB2 issue in the V19 migration code
-* [SQL] Updated the PostgreSQL JDBC driver 42.4.1 to fix CVE-2022-31197
+* (SQL) Fixed a DB2 issue in the V19 migration code
+* (SQL) Updated the PostgreSQL JDBC driver 42.4.1 to fix CVE-2022-31197
 
 v5.7.0 - 2022-05-17
 * Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys). See [[Migrations]] page.
@@ -275,28 +275,28 @@ v5.7.0 - 2022-05-17
 * The check in "Tasks/problems" to see if the SMP is already registered to the SML was limited to the Peppol mode
 * Participants previously migrated to another SMP can be migrated again, if necessary. See [issue #209](https://github.com/phax/phoss-smp/issues/209) - thanks @sakasaka19
 * If an outbound proxy server is configured, that is displayed on the left hand side under the menu in the UI
-* [SQL] Fixed a syntax error in Oracle migration V15
-* [SQL] Improved the SQL syntax support for Oracle
-* [SQL] Started adding support for DB2 as an SQL backend. **The DB2 support is still considered experimental, so handle with care** - thanks @gilescp for providing all the input
-* [SQL] Added support for multilingual names in Business Cards if created via the import. See [issue #210](https://github.com/phax/phoss-smp/issues/210) - thanks @tmhide
-* [SQL] Removed the length constraint from `smp_service_metadata_red.redirectionUrl`. See [issue #206](https://github.com/phax/phoss-smp/issues/206) - thanks @tmhide
+* (SQL) Fixed a syntax error in Oracle migration V15
+* (SQL) Improved the SQL syntax support for Oracle
+* (SQL) Started adding support for DB2 as an SQL backend. **The DB2 support is still considered experimental, so handle with care** - thanks @gilescp for providing all the input
+* (SQL) Added support for multilingual names in Business Cards if created via the import. See [issue #210](https://github.com/phax/phoss-smp/issues/210) - thanks @tmhide
+* (SQL) Removed the length constraint from `smp_service_metadata_red.redirectionUrl`. See [issue #206](https://github.com/phax/phoss-smp/issues/206) - thanks @tmhide
 
 v5.6.2 - 2022-03-18
 * SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
 
 v5.6.1 - 2022-02-24
-* [SQL] Fixed a syntax error in PostgreSQL migration V17. See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
+* (SQL) Fixed a syntax error in PostgreSQL migration V17. See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
 
 v5.6.0 - 2022-02-22
-* [SQL] Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
+* (SQL) Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol CEF-based configurations
 * Extended the REST API to support export and import of data
 * Extended the REST API to support migration of participants
 * Import with "overwrite" enabled, does no longer delete the Service Group in the SML but only locally
-* [SQL] Changed a table name for Oracle (Flyway v16). See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
-* [SQL] Fixed an error, that by accident the owners of other ServiceGroups were changed. See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
-* [SQL] Changed two columns in table `smp_secuser` from `clob` to `varchar(200)` for Oracle (Flyway v17)
+* (SQL) Changed a table name for Oracle (Flyway v16). See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
+* (SQL) Fixed an error, that by accident the owners of other ServiceGroups were changed. See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
+* (SQL) Changed two columns in table `smp_secuser` from `clob` to `varchar(200)` for Oracle (Flyway v17)
 * The participants migrations pages are now shown, even if the preconditions are not fulfilled. This can be used to view historic data.
 * Participant migrations can now be deleted from the UI
 * The participant migrations pages now have a "Refresh" button
@@ -304,31 +304,31 @@ v5.6.0 - 2022-02-22
 v5.5.4 - 2022-02-18
 * Updated the predefined names to Peppol Code List v8.0
 * Improved the security check for Basic Auth users
-* [SQL] Updated to PostgreSQL 42.3.3 for security reasons
+* (SQL) Updated to PostgreSQL 42.3.3 for security reasons
 
 v5.5.3 - 2022-01-12
-* [SQL] Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
+* (SQL) Updated to Google ProtoBuf 3.19.2 for security reasons (CVE-2021-22569)
 
 v5.5.2 - 2022-01-11
-* [SQL] Fixed an error in the MySQL DDL V1 - changing the collation from `utf8` to `latin` to avoid "too long key" issue
-* [SQL] Fixed an initialization order issue when migrating DB users from the old scheme to the new scheme (Flyway version V15)
+* (SQL) Fixed an error in the MySQL DDL V1 - changing the collation from `utf8` to `latin` to avoid "too long key" issue
+* (SQL) Fixed an initialization order issue when migrating DB users from the old scheme to the new scheme (Flyway version V15)
 
 v5.5.1 - 2022-01-10
-* [XML] Fixed an error in web.xml of the XML version (duplicate servlet mapping)
+* (XML) Fixed an error in web.xml of the XML version (duplicate servlet mapping)
 * Improved resilience of internal path handling
 
 v5.5.0 - 2022-01-10
 * Updated to Log4J 2.17.1 for security reasons (CVE-2021-44832)
 * Updated to ph-commons 10.1.5
 * Updated to ph-oton 8.3.6
-* [SQL] The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
+* (SQL) The transport profiles are now managed in the database when using the SQL Backend (table `smp_tprofile`)
     * All the existing transport profiles are automatically migrated into the database
-* [SQL] The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`) - existing entries are NOT migrated
-* [SQL] The security roles are now managed in the database when using the SQL Backend (table `smp_secrole`)
-* [SQL] The users are now managed in the database when using the SQL Backend (table `smp_secuser`)
-* [SQL] The user groups are now managed in the database when using the SQL Backend (table `smp_secusergroup`)
+* (SQL) The audit items are now also written directly to the database when using the SQL Backend (table `smp_audit`) - existing entries are NOT migrated
+* (SQL) The security roles are now managed in the database when using the SQL Backend (table `smp_secrole`)
+* (SQL) The users are now managed in the database when using the SQL Backend (table `smp_secuser`)
+* (SQL) The user groups are now managed in the database when using the SQL Backend (table `smp_secusergroup`)
     * All existing roles, users and user groups are automatically migrated from the XML based file to the DB
-* [SQL] All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
+* (SQL) All the SMP settings as well as the ID maintenance are now managed in the database when using the SQL Backend (table `smp_settings`)
     * All the existing SMP settings are automatically migrated into the database
 * Added new property in `webapp.properties` called `webapp.public.showappname` to disable the display of the application name in the `/public` part
 * Added new property in `webapp.properties` called `webapp.public.showsource` to disable the display of the application source in the `/public` part
@@ -344,7 +344,7 @@ v5.4.3 - 2021-12-10
 * Updated to Log4J 2.15.0 for security reasons (CVE-2021-44228) - see https://www.lunasec.io/docs/blog/log4j-zero-day/
 
 v5.4.2 - 2021-11-30
-* [SQL] Switching back to Flyway v7 for compatibility with MySQL v5.7.
+* (SQL) Switching back to Flyway v7 for compatibility with MySQL v5.7.
 
 v5.4.1 - 2021-10-30
 * Fixed a regression in 5.4.0, that the parsing of date time values without a timezone failed.
@@ -357,7 +357,7 @@ v5.4.0 - 2021-09-19
 * The return code of the `PUT` and `DELETE` APIs changed from 404 to 412 if the writable REST API is disabled
 * Extended the REST API to create and delete ServiceGroups without SML interaction (see [issue #163](https://github.com/phax/phoss-smp/issues/163))
 * Added a new status item `smp.sql.db.connection-possible` when using the SQL backend
-* [SQL] Added a new configuration property `smp.status.sql.enabled` to disable the new status item
+* (SQL) Added a new configuration property `smp.status.sql.enabled` to disable the new status item
 * Added a new configuration property `smp.timezone` to configure the global SMP time zone (see [issue #167](https://github.com/phax/phoss-smp/issues/167))
 
 v5.3.3 - 2021-08-20
@@ -368,47 +368,47 @@ v5.3.3 - 2021-08-20
 * The page "SML certificate update" received additional checks regarding the certificate layout
 * Removed superfluous `pd-client.properties` file
 * Added new status item `startup.datetime`
-* [SQL] The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
+* (SQL) The new configuration item `smp.flyway.enabled` allows to disable the usage of Flyway
 * When listing certificates, the alias is also shown if it is available
 
 v5.3.2 - 2021-01-15
 * [MongoDB] Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
 
 v5.3.1 - 2020-11-03
-* [SQL] If the DB connection is lost during a run, it can now be re-established via the GUI
-* [SQL] Fixed a concurrency issue when using the SQL backend
+* (SQL) If the DB connection is lost during a run, it can now be re-established via the GUI
+* (SQL) Fixed a concurrency issue when using the SQL backend
 
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
 * Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
-* [SQL] Mind the changes to the DB layout
+* (SQL) Mind the changes to the DB layout
 
 v5.3.0 Release Candidate 6 - 2020-09-09
-* [SQL] Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
+* (SQL) Added new configuration item `jdbc.schema-create` to customize whether the DB schema should be automatically created for an empty database or not
 
 v5.3.0 Release Candidate 5 - 2020-08-30
 * Fixed a bug in the Bulk Certificate Change functionality regarding the formatting of certificates
 * Changed the JAXB generated classes to use Java 8 date time classes
-* [SQL] Added new Status item `smp.sql.target-database` for SQL backends
-* [SQL] Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
+* (SQL) Added new Status item `smp.sql.target-database` for SQL backends
+* (SQL) Added new configuration item `jdbc.schema` to make the JDBC Schema name customizable
 
 v5.3.0 Release Candidate 4 - 2020-08-26
-* [SQL] Removed a wrong "UNIQUE" SQL statement from the PostgreSQL init script
+* (SQL) Removed a wrong "UNIQUE" SQL statement from the PostgreSQL init script
 
 v5.3.0 Release Candidate 3 - 2020-08-25
-* [SQL] Fixed a bug in a "DELETE" SQL statement for endpoints
+* (SQL) Fixed a bug in a "DELETE" SQL statement for endpoints
 
 v5.3.0 Release Candidate 2 - 2020-08-25
-* [SQL] Added the possibility to initially setup the database using Flyway
+* (SQL) Added the possibility to initially setup the database using Flyway
 * Changed the license of the `phoss-smp-backend-sql` module to Apache 2.0 because nothing of the original source code is left
-* [SQL] Dropped the support for the specific DB user management - only the build-in user management can be used
+* (SQL) Dropped the support for the specific DB user management - only the build-in user management can be used
 * Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145)). To use this functionality, the new configuration item `smp.rest.remote.queryapi.disabled` must be set to `false`.
 
 v5.3.0 Release Candidate 1 - 2020-08-20
 * Updated the list of known identifiers to Peppol Code list 7.2
-* [SQL] The SQL backend was changed to use JPA to JDBC
-* [SQL] The SQL backend now supports FlyWay for easy DB migrations
-* [SQL] For the SQL backend the special table "smp_user" is migrated to internal users and the ownership is updated.
+* (SQL) The SQL backend was changed to use JPA to JDBC
+* (SQL) The SQL backend now supports FlyWay for easy DB migrations
+* (SQL) For the SQL backend the special table "smp_user" is migrated to internal users and the ownership is updated.
 
 v5.2.6 - 2020-08-20
 * The initialization of the UTC timezone upon startup is now more consistent
