@@ -10,7 +10,7 @@ To match the Croatian requirements, make sure you comply to the following requir
         * Request Production Certificates: https://www.fina.hr/poslovni-digitalni-certifikati/poslovni-certifikati-za-fiskalizaciju/izdavanje-certifikata-za-fiskalizaciju
             * Production CAs: [HR] https://www.fina.hr/finadigicert/fina-ca-root-certifikati or [EN] https://www.fina.hr/eng/finadigicert/ca-certificates
     * Make sure that the certificate contains the full chain including the root certificate - similar to https://github.com/phax/phoss-smp/wiki/Certificate-setup
-    * You run at least phoss SMP 8.0.7
+    * You run at least phoss SMP 8.0.7 - the latest version is always recommended
     * Make sure that you pick a URL that does **not** use any path at the end
 
 * The following properties need to be set:
