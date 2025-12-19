@@ -17,7 +17,7 @@ phoss SMP supports the following specifications (the differentiation happens in 
     * Including the special case for Croatia (aka HR eDelivery)
 * [OASIS BDXR SMP specification 2.0](http://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/)
 
-Per October 2025, **more than 50% of all Peppol production SMPs run phoss SMP**
+Per December 2025, **more than 60% of all Peppol production SMPs run phoss SMP**
 
 For a quick start guide to setup an SMP for Peppol: see the step by step tutorial in https://github.com/phax/phoss-smp/tree/master/docs
 
