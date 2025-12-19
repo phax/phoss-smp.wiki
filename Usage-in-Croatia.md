@@ -27,8 +27,10 @@ To match the Croatian requirements, make sure you comply to the following requir
 
 * Make sure to configure the SML according to the following images:
 
-**FINA Demo Configuration:**
+## FINA Demo Configuration
+Mind the **trailing dot** in the DNS zone name!!!
 > ![FINA Demo Configuration](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-sml-croatia-demo.png)
 
-**FINA Production Configuration:**
+## FINA Production Configuration
+Mind the **trailing dot** in the DNS zone name!!!
 > ![FINA Production Configuration](https://raw.githubusercontent.com/wiki/phax/phoss-smp/images/smp-sml-croatia-prod.png)
