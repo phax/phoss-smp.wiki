@@ -3,6 +3,7 @@
 v8.0.11 - work in progress
 * Updated to ph-commons 12.1.1
 * Fixing an exception for certain query APIs if no SML was selected in the SMP Settings. See [#414](https://github.com/phax/phoss-smp/issues/414)  
+* Form editing pages now have sticky button bars
 
 v8.0.10 - 2025-12-12
 * (SQL) Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
