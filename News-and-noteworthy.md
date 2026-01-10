@@ -5,6 +5,9 @@ v8.0.11 - work in progress
 * Fixing an exception for certain query APIs if no SML was selected in the SMP Settings. See [#414](https://github.com/phax/phoss-smp/issues/414)  
 * Form editing pages now have sticky button bars
 * Updated to Peppol eDEC Code Lists v9.5
+* (SQL) Made sure that each manager call only uses a single DB connection (some used 2 in certain cases)
+* (SQL) Made some DB connection pooling settings configurable - see [[Configuration]]
+* (SQL) Applied more speedy DB connection pooling defaults 
 
 v8.0.10 - 2025-12-12
 * (SQL) Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
