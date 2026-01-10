@@ -1,5 +1,4 @@
-This page explains the configuration options for the **SMP server version 6.x**.
-If you need information for **phoss SMP version 5.x** please see the legacy page [[Configuration V5]].
+This page explains the configuration options for the **SMP server version 8.x**.
 
 All properties are supposed to be located in the file `application.properties` which resides by default in the `src/main/resources` folder of the `phoss-smp-webapp-(mongodb|sql|xml)` project (which is `WEB-INF/classes` in the compiled version).
 The configuration file uses UTF-8 as their default encoding.
