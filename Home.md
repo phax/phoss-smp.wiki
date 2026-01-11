@@ -23,7 +23,7 @@ For a quick start guide to setup an SMP for Peppol: see the step by step tutoria
 
 Note: this Wiki always refers to the latest SMP server only.  
 
-If you have specific questions, don't hesitate to contact me by email (philip[at]helger.com).
+If you have specific questions or need commercial support, don't hesitate to contact me by email (philip[at]helger.com).
 
 # Kudos
 
