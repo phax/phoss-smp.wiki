@@ -1,5 +1,9 @@
 # Releases
 
+v8.0.12 - work in progress
+* (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
+* (SQL) The default value for `jdbc.pooling.between-evictions-runs.millis` was changed from `-1` to `300000` (5 minutes)
+
 v8.0.11 - 2026-01-10
 * Updated to ph-commons 12.1.1
 * Fixing an exception for certain query APIs if no SML was selected in the SMP Settings. See [#414](https://github.com/phax/phoss-smp/issues/414)  

@@ -200,9 +200,11 @@ When the **SQL** backend is used, the following properties are also available:
 * **`jdbc.pooling.max-connections`** (since 8.0.11): The maximum number of active connections that can be allocated from the pool at the same time, or negative for no limit. Default is `8`.
 * **`jdbc.pooling.max-wait.millis`** (since 8.0.11): The maximum number of milliseconds that the pool will wait (when there are no available connections) for a connection to be returned before throwing an exception, or `-1` to wait indefinitely. Default is `10000` (10 seconds).
   <br>Prior to v8.0.11 the default waiting time default value was `-1` meaning indefinite waiting.
-* **`jdbc.pooling.between-evictions-runs.millis`** (since 8.0.11): The number of milliseconds to sleep between runs of the idle object evictor thread. When non-positive, no idle objects are evicted. Default is `-1`.
+* **`jdbc.pooling.between-evictions-runs.millis`** (since 8.0.11): The number of milliseconds to sleep between runs of the idle object evictor thread. When non-positive, no idle objects are evicted. `300000` (5 minutes).
+  <br>In v8.0.11 the default was `-1`.
 * **`jdbc.pooling.min-evictable-idle.millis`** (since 8.0.11): The minimum amount of milliseconds an object may sit idle in the pool before it is eligible for eviction by the idle object evictor (if any). Default is `1800000` (30 minutes).
 * **`jdbc.pooling.remove-abandoned-timeout.millis`** (since 8.0.11): Timeout in milliseconds before an abandoned connection can be removed. Default is `300000` (5 minutes).
+* **`jdbc.pooling.test-on-borrow`** (since 8.0.12): Whether or not the pool will validate objects before they are borrowed from the pool. Default is `false`. 
 
 * **`smp.flyway.jdbc.url`** (since 7.0.4): Specific configuration for Flyway: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`.
   <br>If this property is not provided, the value of the property `jdbc.url` is used instead
