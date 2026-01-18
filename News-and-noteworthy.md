@@ -1,8 +1,9 @@
 # Releases
 
-v8.0.12 - work in progress
+v8.0.12 - 2026-01-18
 * (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
 * (SQL) The default value for `jdbc.pooling.between-evictions-runs.millis` was changed from `-1` to `300000` (5 minutes)
+* (SQL) Added a table `tomcat_sessions` that is capable of storing Tomcat session information. See [#424](https://github.com/phax/phoss-smp/issues/424) - thx @mySupply-JEB
 
 v8.0.11 - 2026-01-10
 * Updated to ph-commons 12.1.1
