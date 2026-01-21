@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.13 - work in progress
+* (SQL) Reduced the number of SQL queries for "Bulk Change Certificate" and "Bulk Change Endpoint URL" pages
+
 v8.0.12 - 2026-01-18
 * (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
 * (SQL) The default value for `jdbc.pooling.between-evictions-runs.millis` was changed from `-1` to `300000` (5 minutes)
