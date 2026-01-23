@@ -2,6 +2,7 @@
 
 v8.0.13 - work in progress
 * (SQL) Reduced the number of SQL queries for "Bulk Change Certificate" and "Bulk Change Endpoint URL" pages
+* The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
 
 v8.0.12 - 2026-01-18
 * (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
