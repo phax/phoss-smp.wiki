@@ -4,6 +4,7 @@ v8.0.13 - work in progress
 * (SQL) Reduced the number of SQL queries for "Bulk Change Certificate" and "Bulk Change Endpoint URL" pages
 * The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
 * Service Group Import got some performance improvements
+* Made the CRL download more resilient (via ph-commons 12.1.2 update)
 
 v8.0.12 - 2026-01-18
 * (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
@@ -84,7 +85,7 @@ v8.0.0 - 2025-08-28
 
 v7.2.8 - 2025-08-13
 * Updated to Peppol eDEC Code Lists v9.3
-* The default truststores were changed to the new G2 + G3 combined onces
+* The default truststores in the provided `application.properties` files were changed to the new G2 + G3 combined ones
 * (SQL) Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
 * New Service Groups can now also be created only locally (and not in the SML) - to match the functionality of the API
 * The "Check DNS State" user interface was improved so that non-clickable URLs are not displayed as links
