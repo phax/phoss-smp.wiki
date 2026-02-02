@@ -7,6 +7,7 @@ v8.0.13 - work in progress
 * Service Group Import does less Peppol Directory interactions (no duplicates)
 * Made the CRL download more resilient (via ph-commons 12.1.2 update)
 * The default revocation check was changed from "only CRL" to "CRL before OCSP" (via ph-commons 12.1.2 update)
+* Made sure that the configuration property `` starts with `http://` or `https://`. See [#432](https://github.com/phax/phoss-smp/issues/432) - thx @AnthonyL1996
 
 v8.0.12 - 2026-01-18
 * (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
