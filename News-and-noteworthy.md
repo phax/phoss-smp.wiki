@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.14 - 2026-02-05
+* Fixed potential issues in the optimized parallel import when overwrite is enabled
+
 v8.0.13 - 2026-02-04
 * (SQL) Reduced the number of SQL queries for "Bulk Change Certificate" and "Bulk Change Endpoint URL" pages
 * The verification of Peppol Participant Identifier Values became more strict to be 100% aligned with the Peppol Policy for use of Identifiers 4.4.0
