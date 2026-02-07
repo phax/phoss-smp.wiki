@@ -1,5 +1,8 @@
 # Releases
 
+v8.0.15 - work in progress
+* (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB. See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
+
 v8.0.14 - 2026-02-05
 * Fixed potential issues in the optimized parallel import when overwrite is enabled
 
