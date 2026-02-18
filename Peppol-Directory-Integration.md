@@ -9,6 +9,5 @@ The details on the phoss Directory specific API are on the [[REST API]] page.
 ## SMP Configuration
 
 All the Directory related properties in the SMP server can be configured directly via the SMP UI.
-See the [Configuration](Configuration.md#ui) section for details.
   
 Additionally the [Configuration](Configuration.md#directory) section contains configuration properties for the Directory client itself.
