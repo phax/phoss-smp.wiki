@@ -2,6 +2,7 @@
 
 v8.0.16 - work in progress
 * Disabled the "Check DNS state" button when more then 10K service groups are present
+* (SQL) Moved the "SML Configuration" data from XML file into the DB. See [#403](https://github.com/phax/phoss-smp/issues/403)
 
 v8.0.15 - 2026-02-08
 * (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB. See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
