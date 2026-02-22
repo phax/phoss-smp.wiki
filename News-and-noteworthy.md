@@ -1,7 +1,7 @@
 # Releases
 
-v8.0.17 - work in progress
-* (SQL) Start experimental support for MS SQL Server as a storage engine
+v8.0.17 - 2026-02-22
+* (SQL) Started experimental support for MS SQL Server as a storage engine
 
 v8.0.16 - 2026-02-22
 * Disabled the "Check DNS state" button when more then 10K service groups are present

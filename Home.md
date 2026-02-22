@@ -2,7 +2,7 @@
 
 Welcome to the "phoss SMP" wiki!
 
-**Latest release: 8.0.16 (2026-02-22)** - See [[Migrations]] to read on specific upgrade requirements.
+**Latest release: 8.0.17 (2026-02-22)** - See [[Migrations]] to read on specific upgrade requirements.
 
 Goto the [[Download]] page to see how and where to grab the latest version.
 
