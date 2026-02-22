@@ -6,6 +6,7 @@ v8.0.16 - work in progress
 * (SQL) Moved the "System Migrations" data from XML file into the DB. See [#307](https://github.com/phax/phoss-smp/issues/307)
 * (SQL) Also the "Long running jobs" data as well as the "System message" are now stored in the DB instead of an XML file
 * (MongoDB) Moved the "System Migrations", "Long running jobs" as well as the "System Message" now into the MongoDB
+* (SQL) The performance of the "Bulk change URL" and "Bulk change certificate" operations was heavily improved
 
 v8.0.15 - 2026-02-08
 * (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB. See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
