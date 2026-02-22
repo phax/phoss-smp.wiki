@@ -1,6 +1,6 @@
 # Releases
 
-v8.0.16 - work in progress
+v8.0.16 - 2026-02-22
 * Disabled the "Check DNS state" button when more then 10K service groups are present
 * (SQL) Moved the "SML Configuration" data from XML file into the DB. See [#403](https://github.com/phax/phoss-smp/issues/403)
 * (SQL) Moved the "System Migrations" data from XML file into the DB. See [#307](https://github.com/phax/phoss-smp/issues/307)
