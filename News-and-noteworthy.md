@@ -9,6 +9,7 @@ v8.1.0 - work in progress
 * Added new REST API `/servicegroupids/all` to list all service group IDs. See [#429](https://github.com/phax/phoss-smp/issues/429) - thx @ottyanna
 * All Service Group select boxes now enable filtering. See [#55](https://github.com/phax/phoss-smp/issues/55)
 * (SQL) The "Create new Business Card" page now shows up way quicker
+* Added support for idempotent REST API DELETE calls. See [#392](https://github.com/phax/phoss-smp/discussions/392) - thx @mirvnillith
 
 v8.0.17 - 2026-02-22
 * (SQL) Started experimental support for MS SQL Server as a storage engine

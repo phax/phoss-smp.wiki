@@ -15,6 +15,9 @@ As the SMP itself running without transport security these modifying methods req
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 
+Note: by default, HTTP DELETE on a non-existing entity returns HTTP 404 (Not Found).
+If you prefer idempotent DELETE behavior (returning HTTP 204 instead of 404), set the configuration property `smp.rest.delete.notfound.as.ok` to `true`. See [[Configuration]] for details. (since v8.1.0)
+
 ### Authorization
 
 #### Bearer Token [preferred] (since v6.0.7)
