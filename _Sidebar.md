@@ -7,6 +7,7 @@
 * [[Features]]
   * [[REST API]]
   * [[Status API]]
+  * [[Custom Properties]]
 * [[Configuration]]
   * [[Certificate setup]]
   * [[Custom Nice Names]]
