@@ -125,7 +125,7 @@ The following list describes all the possible configuration items related to the
 * **`smp.bdxr2.certificate.typecode`**: this property defines the value of the Endpoint Certificate `TypeCode` element. The default value is `bdxr-as4-signing-encryption`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
 * **`sml.smpid`**: The SMP ID to use when using the SML interface.
     <br>**Note:** it must be the same ID that was used for the initial registration of the SMP to the SML.
-    <br>**Note:** is only required if the entry `sml.active` is set to `true`.
+    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
 * **`sml.smp.ip`**: this property defines the default value for the field *physical address* in the SMP to SML registration process and must contain the public IP address of the SMP server (e.g. like `1.2.3.4`). If this property is not set the field must explicitly entered during the registration process.
     <br>**Note:** has only effect if the entry `sml.enabled` is set to `true`.
 * **`sml.smp.hostname`**: this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
@@ -134,7 +134,7 @@ The following list describes all the possible configuration items related to the
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
-* **`hredelivery.sg.extension.on.si`** (since v8.0.1; deprecated in v8.0.6): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`.
+* **`hredelivery.sg.extension.on.si`** (since v8.0.1; deprecated in v8.0.6; removed in v8.1.0): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`. Use the `smp.hredelivery.extension` property instead.
     <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
 * **`smp.hredelivery.extension`** (since v8.0.6): if set to `true`, it will create the necessary SMP Extension element with ID `eRacunParticipantData`. Default is `false`.
     <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`.
@@ -147,7 +147,7 @@ The configuration properties are only read initially as the default values.
 Afterwards changes to the configuration properties have no impact on the settings.
 
 * **`smp.rest.writableapi.disabled`** (since 4.0.2): this property can be used to programmatically disable the non-standard writable REST APIs. If they are invoked an HTTP 404 is returned if this flag is set to `true`. This property may have only the values `true` or `false`. If not specified, the default value is `false` meaning that the writable REST API is enabled (as it always was).
-* **`sml.required`** (since 6.0.0; previously `sml.needed`): This fields indicates, if an SML connection is expected and triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.active` field is `false` warnings are displayed on the UI.
+* **`sml.required`** (since 6.0.0; previously `sml.needed`): This fields indicates, if an SML connection is expected and triggers the display of warnings if the SML connection is disabled. If this field is `true` and `sml.enabled` field is `false` warnings are displayed on the UI.
 * **`sml.enabled`** (since 6.0.0; previously `sml.active`): This field indicates, whether connection to the SML is active or not.
     This is a flag which may either have the value `true` or `false`.
     For testing purposes you may set it to `false` to disable the communication with the SML. For production the value must be `true` so that all relevant creations, updates or deletions of participants are communicated to the SML which will create/modify/delete the respective DNS entries.
