@@ -43,6 +43,21 @@ To send an HTTP Basic Auth you must provide an HTTP header called
 
 Please see the page on [[Security]] how to handle BasicAuth in a proper and secure way.
 
+## Service Group IDs API
+
+* `GET /servicegroupids/all` (since v8.1.0)
+  <br>*Description*: Get a list of all participant identifier strings registered on this SMP. Returns a lightweight XML response containing only the IDs, not the full service group details.
+  <br>*Authentication*: this function requires Authentication
+
+  *Example response*:
+  ```xml
+  <?xml version="1.0" encoding="UTF-8"?>
+  <servicegroupids count="2">
+    <servicegroupid>iso6523-actorid-upis::0007:5412345678901</servicegroupid>
+    <servicegroupid>iso6523-actorid-upis::9915:test</servicegroupid>
+  </servicegroupids>
+  ```
+
 ## Service Group API
 
 * `GET /{ServiceGroupId}` or `GET /bdxr-smp-2/{ServiceGroupId}` (only when using the REST Type `bdxr2`)
