@@ -3,8 +3,9 @@
 v8.1.0 - work in progress
 * Added support for Service Group custom properties. See [#423](https://github.com/phax/phoss-smp/issues/423)
 * Added new REST APIs to support ServiceGroup custom properties. They follow the pattern `/{ServiceGroupId}/customproperties`
-* Defined the possibility to handle "predefined custom properties" with special value rules. See [#418](https://github.com/phax/phoss-smp/issues/418)
+* Defined the possibility to handle "predefined custom properties" with special value rules.
 * Removed support for the configuration property `hredelivery.sg.extension.on.si`
+* If the HR eDelivery extension mode is enabled, the custom property `hr.oib` is place in the HR specific extension. See [#418](https://github.com/phax/phoss-smp/issues/418)
 
 v8.0.17 - 2026-02-22
 * (SQL) Started experimental support for MS SQL Server as a storage engine
