@@ -189,7 +189,7 @@ Custom Properties allow attaching arbitrary key-value metadata to Service Groups
 Properties can be either *public* (visible without authentication) or *private* (visible only to the authenticated owner).
 
 Property names must be 1-256 characters long and may only contain alphanumeric characters, dots, hyphens, and underscores (`[a-zA-Z0-9.\-_]`).
-Property values may be 0-256 characters long with no character restrictions.
+Property values may be 0-256 characters long but must not contain newline characters (`\r`, `\n`) or the null character (`\0`).
 
 * `GET /{ServiceGroupId}/customproperties`
   <br>*Description*: Get all custom properties of the specified Service Group. If the caller is authenticated as the owner, all properties (public and private) are returned. If the caller is unauthenticated, only public properties are returned.
