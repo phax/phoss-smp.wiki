@@ -10,6 +10,7 @@ v8.1.0 - work in progress
 * All Service Group select boxes now enable filtering. See [#55](https://github.com/phax/phoss-smp/issues/55)
 * (SQL) The "Create new Business Card" page now shows up way quicker
 * Added support for idempotent REST API DELETE calls. See [#392](https://github.com/phax/phoss-smp/discussions/392) - thx @mirvnillith
+* Less Peppol Directory interactions on Service Group import. See [#292](https://github.com/phax/phoss-smp/issues/292) - thx @JonasZal
 
 v8.0.17 - 2026-02-22
 * (SQL) Started experimental support for MS SQL Server as a storage engine
