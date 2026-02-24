@@ -49,7 +49,6 @@ This section contains the configuration properties that are focuses on the front
 * **`webapp.datapath`**: the path where all relevant data and settings are stored. This can e.g. be a relative path (like `conf` - relative to the web application directory) for development purposes but should be an absolute path (e.g. `/var/www/smp/data`) in production. Make sure the user running the SMP has write access to this folder.
 * **`webapp.checkfileaccess`**: a flag that determines whether the directory of the web application should be checked for read and write access. This is only required if the data path inside the web application and should therefore always be `false`.
 * **`webapp.testversion`**: a special indicator for the web application whether the version should be highlighted as a "test" version. Set to `true` in debug mode and `false` in production mode.
-* **`webapp.version`**: the version number indicating the SMP server software version number
 * **`webapp.statistics.persist`**: `true` to enable the persistence of usage statistics when shutting down, `false` to not store the statistics. The default value is `true`.
 * **`webapp.startpage.dynamictable`**: make the public start page a dynamic page with searching, paging etc. This is slower than the static version because additional requests need to be performed. This property is mainly present to restore the default behaviour for versions up to 5.0.1. The default value is `false`.
 * **`webapp.startpage.participants.none`**: set this property to `true` to disable the listing of all maintained participants of the SMP on the public start page. The default value is `false`.
@@ -57,13 +56,12 @@ This section contains the configuration properties that are focuses on the front
 * **`webapp.directory.name`**: set this property to change the name of the Directory implementation on the user interface. By default "Peppol Directory" is used, but it maybe "TOOP Directory" for TOOP etc. - there are no limits on the name. This configuration item has no functional implications.
 * **`webapp.servicegroups.extensions.show`**: `true` to show the content of the extensions in the service group list in the administrative area. Default is `false`.
 * **`webapp.security.login.errordetails`**: enable or disable the display of error details on failed logins via the UI. The default value is `true` for backwards compatibility reasons.
-* **`webapp.public.login.enabled`** (until v7.2.6): `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
 * **`webapp.public.showappname`**: `true` to show application name, application version and supported API on the public page, `false` to hide it. Default is `true`. The information is always shown in the administration part.
 * **`webapp.public.showsource`**: `true` to show the link to the GitHub project on the public page, `false` to hide it. Default is `true`. The link to the source is always shown in the administration part.
 * **`webapp.public.showauthor`**: `true` to show authorship on the public page, `false` to hide it. Default is `true`. The authorship is always shown in the administration part.
-* **`webapp.logo.inline`** (since 6.0.0): an optional [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) that contains an image that will be used as the application logo.
-* **`webapp.logo.externalurl`** (since 6.0.0): an optional absolute external URL (starting with `http` or `https`) that references an image that will be used as the application logo. If this is used, make sure the CORS HTTP headers are set correctly.
-* **`webapp.logo.internalurl`** (since 6.0.0): an optional relative internal URL (starting with `/`) that references an image that will be used as the application logo. If this is used, make sure it is resolved correctly on the application host.
+* **`webapp.logo.inline`** (since v6.0.0): an optional [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) that contains an image that will be used as the application logo.
+* **`webapp.logo.externalurl`** (since v6.0.0): an optional absolute external URL (starting with `http` or `https`) that references an image that will be used as the application logo. If this is used, make sure the CORS HTTP headers are set correctly.
+* **`webapp.logo.internalurl`** (since v6.0.0): an optional relative internal URL (starting with `/`) that references an image that will be used as the application logo. If this is used, make sure it is resolved correctly on the application host.
 * **`webapp.nicename.doctypes.path`**: the file system path to an XML file that contains a mapping from document type identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file. See also [[Custom Nice Names]].
 * **`webapp.nicename.processes.path`**: the file system path to an XML file that contains a mapping from process identifiers to nice display names. By default an internal list is loaded. See below for the layout of the XML file. See also [[Custom Nice Names]].
 * **`webapp.imprint.enabled`**: `true` to enable the printing of a custom imprint in the footer of every page 
@@ -71,13 +69,17 @@ This section contains the configuration properties that are focuses on the front
 * **`webapp.imprint.href`**: an optional link target for the imprint. This must be a valid URL using the "http" or "https" scheme. The imprint text is shown even if no href is provided. Example value: `https://www.google.com`
 * **`webapp.imprint.target`**: the optional link target for the imprint. This is only evaluated if `webapp.imprint.href` is present. By default the link opens in the current window. Example value: `_blank`.
 * **`webapp.imprint.cssclasses`**: an optional whitespace separated list of CSS classes that are applied on the imprint HTML node (`<span>` for text only or `<a>` if a link href is present). Only existing CSS classes from Bootstrap 4 can be used. Example value: `mx-3 badge badge-primary`.
-* **`webapp.page.admin.monitoring.sessions.disabled`** (since 6.0.0): disables the availability of the "Administration | Monitoring | Sessions" page, that may be deemed insecure due to having session IDs in the URL. By default is is enabled.
-* **`webapp.page.admin.sysinfo.envvars.disabled`** (since 6.0.8): disables the availability of the "Administration | System Information | Environment Variables" page, that may be deemed insecure due to having secrets in env Vars. By default is is enabled.
-* **`webapp.systemmsg.usemarkdown`** (since 6.0.1): enables or disables the usage of Markdown (MD) for system messages. By default is is `true`.  
+* **`webapp.page.admin.monitoring.sessions.disabled`** (since v6.0.0): disables the availability of the "Administration | Monitoring | Sessions" page, that may be deemed insecure due to having session IDs in the URL. By default is is enabled.
+* **`webapp.page.admin.sysinfo.envvars.disabled`** (since v6.0.8): disables the availability of the "Administration | System Information | Environment Variables" page, that may be deemed insecure due to having secrets in env Vars. By default is is enabled.
+* **`webapp.systemmsg.usemarkdown`** (since v6.0.1): enables or disables the usage of Markdown (MD) for system messages. By default is is `true`.  
 * **`http.method.options.disabled`**: enable or disable support for the HTTP OPTIONS verb. By default it is enabled.
 * **`csp.enabled`**: enable or disable the output of the "Content Security Policy" HTTP headers. By default this is enabled.
 * **`csp.reporting.only`**: enable or disable the reporting of CSP issues only. So no content will be blocked if CSP is enabled but a CSP violation is found. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
 * **`csp.reporting.enabled`**: enable or disable the reporting of CSP issues if something is blocked. This only has an effect, if `csp.enabled` is `true` and `csp.reporting.only` is `false`. By default this is disabled. The reporting URI inside the SMP is always `/smp-cspreporting`.
+
+## Previous configuration properties
+
+* **`webapp.public.login.enabled`** (removed in v7.2.6): `true` to show a login UI element on the `/public` application part, `false` to not show it. The default value is `true`.
 
 # <a name="backend"></a> SMP Backend Configuration
 
@@ -134,11 +136,14 @@ The following list describes all the possible configuration items related to the
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
 * **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
-* **`hredelivery.sg.extension.on.si`** (since v8.0.1; deprecated in v8.0.6; removed in v8.1.0): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`. Use the `smp.hredelivery.extension` property instead.
-    <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
 * **`smp.hredelivery.extension`** (since v8.0.6): if set to `true`, it will create the necessary SMP Extension element with ID `eRacunParticipantData`. Default is `false`.
     <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`.
 * **`smp.hredelivery.accesspointoib`** (since v8.0.6): This must be the Croatian OIB number of the Access Point operator. This must be an 11-digit number. This value is only evaluated, if `smp.hredelivery.extension` is set to `true`.
+
+## Previous configuration properties
+
+* **`hredelivery.sg.extension.on.si`** (since v8.0.1; deprecated in v8.0.6; removed in v8.1.0): if set to `true`, any eventually present Extension on a Service Group will be used as the extension on the Service Information REST API. Default is `false`. Use the `smp.hredelivery.extension` property instead.
+    <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`
 
 ## <a name="gui"></a> GUI managable settings
 
