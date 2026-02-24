@@ -7,6 +7,8 @@ v8.1.0 - work in progress
 * Removed support for the configuration property `hredelivery.sg.extension.on.si`
 * If the HR eDelivery extension mode is enabled, the custom property `hr.oib` is place in the HR specific extension. See [#418](https://github.com/phax/phoss-smp/issues/418) - thx @magdakw
 * Added new REST API `/servicegroupids/all` to list all service group IDs. See [#429](https://github.com/phax/phoss-smp/issues/429) - thx @ottyanna
+* All Service Group select boxes now enable filtering. See [#55](https://github.com/phax/phoss-smp/issues/55)
+* (SQL) The "Create new Business Card" page now shows up way quicker
 
 v8.0.17 - 2026-02-22
 * (SQL) Started experimental support for MS SQL Server as a storage engine
