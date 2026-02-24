@@ -183,6 +183,95 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Description*: explicitly push a business card to the configured Directory 
   <br>*Authentication*: this function requires Authentication
 
+## Custom Properties API (since v8.1.0)
+
+Custom Properties allow attaching arbitrary key-value metadata to Service Groups.
+Properties can be either *public* (visible without authentication) or *private* (visible only to the authenticated owner).
+
+Property names must be 1-256 characters long and may only contain alphanumeric characters, dots, hyphens, and underscores (`[a-zA-Z0-9.\-_]`).
+Property values may be 0-256 characters long with no character restrictions.
+
+* `GET /{ServiceGroupId}/customproperties`
+  <br>*Description*: Get all custom properties of the specified Service Group. If the caller is authenticated as the owner, all properties (public and private) are returned. If the caller is unauthenticated, only public properties are returned.
+  <br>*Authentication*: optional - determines visibility of private properties
+  <br>*Output*: XML representation of the custom property list, even if it is empty
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+
+  *Example response*:
+  ```xml
+  <?xml version="1.0" encoding="UTF-8"?>
+  <customproperties>
+    <customproperty type="public" name="website" value="https://example.org"/>
+    <customproperty type="private" name="internal-note" value="Test participant"/>
+  </customproperties>
+  ```
+
+* `GET /{ServiceGroupId}/customproperties/{PropertyName}`
+  <br>*Description*: Get the value of a single custom property by name. Same authentication/visibility rules as the list endpoint.
+  <br>*Authentication*: optional - determines visibility of private properties
+  <br>*Output*: Plain text value of the property
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+    * `400` if the Property Name is invalid
+    * `404` if the Property does not exist or is not visible to the caller
+
+* `PUT /{ServiceGroupId}/customproperties`
+  <br>*Expected body*: An XML document containing the custom properties to set (same format as the GET response).
+  <br>*Description*: Replace all custom properties of the specified Service Group with the provided list. The caller must be the owner of the Service Group.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Output*: HTTP 204 No Content on success
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+    * `400` if the provided XML could not be parsed
+
+  *Example body*:
+  ```xml
+  <customproperties>
+    <customproperty type="public" name="website" value="https://example.org"/>
+    <customproperty type="private" name="internal-note" value="Test participant"/>
+  </customproperties>
+  ```
+
+* `PUT /{ServiceGroupId}/customproperties/{PropertyType}/{PropertyName}`
+  <br>*Expected body*: The property value as plain UTF-8 text.
+  <br>*Path parameters:*
+    * `{PropertyType}` the type of the property: `public` for public or `private` for private (case sensitive).
+    * `{PropertyName}` the name of the property to set
+
+  *Description*: Set a single custom property. If a property with the same name already exists, it is replaced. The caller must be the owner of the Service Group.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Output*: HTTP 204 No Content on success
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+    * `400` if the Property Type is invalid
+    * `400` if the Property Name is invalid
+    * `400` if the Property Value is invalid
+
+* `DELETE /{ServiceGroupId}/customproperties`
+  <br>*Expected body*: none.
+  <br>*Description*: Delete all custom properties of the specified Service Group. The caller must be the owner of the Service Group.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Output*: Plain text number of deleted properties
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+
+* `DELETE /{ServiceGroupId}/customproperties/{PropertyName}`
+  <br>*Expected body*: none.
+  <br>*Description*: Delete a single custom property by name. The caller must be the owner of the Service Group.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Output*: HTTP 204 No Content on success
+  <br>*Error codes*:
+    * `400` if the Service Group ID is invalid
+    * `404` if the Service Group ID does not exist
+    * `400` if the Property Name is invalid
+    * `404` if the Property does not exist
+
 ## Migration API - migrating participants from and to the SMP
 
 This set of REST APIs was introduced in v5.6.0 to ease migrations.
