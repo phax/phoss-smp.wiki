@@ -1,5 +1,9 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.0 to 8.1
+
+* Some database migrations via Flyway are performed. Some tables are created without a primary key because they don't need on.
+
 # Upgrade from 7.2 to 8.0
 
 The minimum requirement to run phoss SMP is Java 17. It runs with Java 21 as well.
