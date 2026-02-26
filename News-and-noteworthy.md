@@ -1,5 +1,8 @@
 # Releases
 
+v8.1.1 - 2026-02-26
+* Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results. See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
+
 v8.1.0 - 2026-02-24
 * Added support for Service Group custom properties. See [#423](https://github.com/phax/phoss-smp/issues/423)
 * Added new REST APIs to support ServiceGroup custom properties. They follow the pattern `/{ServiceGroupId}/customproperties`
