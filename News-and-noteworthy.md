@@ -3,6 +3,10 @@
 v8.1.2 - work in progress
 * The old `X-Content-Security-Policy*` headers are no longer emitted
 * If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
+* The default time for the `Strict-Transport-Security` header is now 2 years
+* The CSP HTTP headers starting with `X-` are no longer emitted
+* Fixed some errors in the DB2 Flyway scripts
+* Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created.
 
 v8.1.1 - 2026-02-26
 * Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results. See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
