@@ -1,16 +1,19 @@
 # Releases
 
-v8.1.2 - work in progress
+v8.1.2 - 2026-03-03
 * The old `X-Content-Security-Policy*` headers are no longer emitted
-* If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
-* The default time for the `Strict-Transport-Security` header is now 2 years
+* (Security) If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
+* (Security) The default time for the `Strict-Transport-Security` header is now 2 years
 * (SQL) Fixed some errors in the DB2 Flyway scripts
-* Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created.
+* Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created, as long as they have non-overlapping validity periods. See [#454](https://github.com/phax/phoss-smp/issues/454) - thx @wartab
+* SMP Endpoints created via the API are now also checked for overlapping validity periods and eventually rejected
 * The `ISMPEndpoint` now has an ID.
 * The Endpoint List and the Endpoint Tree now also shows the endpoint validity separately
 * Removed `ISMPServiceInformationManager.findServiceInformation` and added `.getAllSMPEndpoints()` instead
 * (SQL) Flyway migrates up to version 33
-* The Service Group export now contains a new attribute `smp-version` at the root, indicating the SMP version used to export the data 
+* The Service Group export now contains a new attribute `smp-version` at the root, indicating the SMP version used to export the data
+* (XML) Fixed a bug that if an SMP endpoint had only a Service Activation Date but no Expiration Date, that the Activation Date was not persisted
+* (Security) The HTTP session ID is now refreshed on login, avoiding session fixation attacks
 
 v8.1.1 - 2026-02-26
 * Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results. See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
