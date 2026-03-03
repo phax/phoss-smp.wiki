@@ -4,9 +4,13 @@ v8.1.2 - work in progress
 * The old `X-Content-Security-Policy*` headers are no longer emitted
 * If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
 * The default time for the `Strict-Transport-Security` header is now 2 years
-* The CSP HTTP headers starting with `X-` are no longer emitted
-* Fixed some errors in the DB2 Flyway scripts
+* (SQL) Fixed some errors in the DB2 Flyway scripts
 * Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created.
+* The `ISMPEndpoint` now has an ID.
+* The Endpoint List and the Endpoint Tree now also shows the endpoint validity separately
+* Removed `ISMPServiceInformationManager.findServiceInformation` and added `.getAllSMPEndpoints()` instead
+* (SQL) Flyway migrates up to version 33
+* The Service Group export now contains a new attribute `smp-version` at the root, indicating the SMP version used to export the data 
 
 v8.1.1 - 2026-02-26
 * Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results. See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
@@ -22,6 +26,7 @@ v8.1.0 - 2026-02-24
 * (SQL) The "Create new Business Card" page now shows up way quicker
 * Added support for idempotent REST API DELETE calls. See [#392](https://github.com/phax/phoss-smp/discussions/392) - thx @mirvnillith
 * Less Peppol Directory interactions on Service Group import. See [#292](https://github.com/phax/phoss-smp/issues/292) - thx @JonasZal
+* (SQL) Flyway migrates up to version 32
 
 v8.0.17 - 2026-02-22
 * (SQL) Started experimental support for MS SQL Server as a storage engine
@@ -33,6 +38,7 @@ v8.0.16 - 2026-02-22
 * (SQL) Also the "Long running jobs" data as well as the "System message" are now stored in the DB instead of an XML file
 * (MongoDB) Moved the "System Migrations", "Long running jobs" as well as the "System Message" now into the MongoDB
 * (SQL) The performance of the "Bulk change URL" and "Bulk change certificate" operations was heavily improved
+* (SQL) Flyway migrates up to version 31
 
 v8.0.15 - 2026-02-08
 * (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB. See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
