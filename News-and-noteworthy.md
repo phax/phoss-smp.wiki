@@ -1,5 +1,8 @@
 # Releases
 
+v8.1.3 - work in progress
+* Aligned the regular expression for SMP ID checking with the one from the SML 
+
 v8.1.2 - 2026-03-03
 * The old `X-Content-Security-Policy*` headers are no longer emitted
 * (Security) If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
