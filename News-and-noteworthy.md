@@ -3,7 +3,7 @@
 v8.1.3 - work in progress
 * Aligned the regular expression for SMP ID checking with the one from the SML
 * New GUI page "SMP Configuration" lets you reload the configuration files from within the application without restarting the application
-* (SQL) The Flyway migration V25 (move XML based SML configurations into the DB) now also correctly takes over the ID of the source object
+* (SQL) The Flyway migration V25 (move XML based SML configurations into the DB) now also correctly takes over the ID of the source object (migration introduced in 8.0.16)
 
 v8.1.2 - 2026-03-03
 * The old `X-Content-Security-Policy*` headers are no longer emitted
