@@ -2,7 +2,7 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
 
 # Upgrade from 8.0 to 8.1
 
-* Some database migrations via Flyway are performed. Some tables are created without a primary key because they don't need on.
+* Some SQL database migrations via Flyway are performed. Some tables are created *without* a primary key because they don't need one.
 
 # Upgrade from 8.0.x to 8.0.16 or higher
 
