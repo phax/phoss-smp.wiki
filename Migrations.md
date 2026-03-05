@@ -4,6 +4,10 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
 
 * Some database migrations via Flyway are performed. Some tables are created without a primary key because they don't need on.
 
+# Upgrade from 8.0.x to 8.0.16 or higher
+
+* When using the SQL backend, it is possible that the selected SML from the "SMP settings" is lost. To resolve this, simply re-select the proper SML on the "SMP Settings" page and press "Save" again.
+
 # Upgrade from 7.2 to 8.0
 
 The minimum requirement to run phoss SMP is Java 17. It runs with Java 21 as well.
