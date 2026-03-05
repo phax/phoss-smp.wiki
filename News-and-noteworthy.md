@@ -5,6 +5,7 @@ v8.1.3 - work in progress
 * New GUI page "SMP Configuration" lets you reload the configuration files from within the application without restarting the application
 * (SQL) The Flyway migration V25 (move XML based SML configurations into the DB) now also correctly takes over the ID of the source object (migration introduced in 8.0.16)
 * (SQL) Improved the MySQL Flyway migration V31 to deal with the existing foreign key properly
+* Removed all references to the publisher DNS CNAME record, as these records will get deleted soon
 
 v8.1.2 - 2026-03-03
 * The old `X-Content-Security-Policy*` headers are no longer emitted
