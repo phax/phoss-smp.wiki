@@ -9,6 +9,7 @@ v8.1.4 - work in progress
 * (SQL) Replaced the static `SMPJDBCConfiguration` utility class with the instance-based `SMPJdbcConfiguration` extending `JdbcConfigurationConfig` from ph-db
 * (SQL) Replaced `SMPFlywayConfiguration` with `SMPFlywayConfigurationBuilder` extending `FlywayConfigurationBuilderConfig` from ph-db
 * (SQL) Replaced `SMPDataSourceProvider` with the generic `DataSourceProviderFromJdbcConfiguration` from ph-db
+* Fixed UI problem, that sticky button bar was above date and time select. See [#467](https://github.com/phax/phoss-smp/issues/467) - thx @RohiNof
 
 v8.1.3 - 2026-03-06
 * Aligned the regular expression for SMP ID checking with the one from the SML
