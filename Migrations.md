@@ -1,5 +1,11 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.1.x to 8.1.4 or higher
+
+* The configuration property `target-database` is now deprecated. The preferred key is `jdbc.database-type`. The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
+* The configuration property `jdbc.schema-create` is now deprecated. The preferred key is `smp.flyway.jdbc.schema-create`. The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
+* New optional Flyway configuration properties are available: `smp.flyway.history-table`, `smp.flyway.debug-mode`, and `smp.flyway.repair-mode`. See the [Configuration](Configuration#sql) page for details.
+
 # Upgrade from 8.0 to 8.1
 
 * Some SQL database migrations via Flyway are performed. Some tables are created *without* a primary key because they don't need one.

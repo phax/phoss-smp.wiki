@@ -1,5 +1,15 @@
 # Releases
 
+v8.1.4 - work in progress
+* Updated to ph-db 8.2.x
+* (SQL) Refactored the Flyway migration to use the shared `FlywayMigrationRunner` from ph-db
+* (SQL) The configuration property `target-database` is now deprecated. The new canonical key is `jdbc.database-type`. The old key is still supported as a fallback.
+* (SQL) The configuration property `jdbc.schema-create` is now deprecated. The new canonical key is `smp.flyway.jdbc.schema-create`. The old key is still supported as a fallback.
+* (SQL) New optional Flyway configuration properties: `smp.flyway.history-table`, `smp.flyway.debug-mode`, `smp.flyway.repair-mode`
+* (SQL) Replaced the static `SMPJDBCConfiguration` utility class with the instance-based `SMPJdbcConfiguration` extending `JdbcConfigurationConfig` from ph-db
+* (SQL) Replaced `SMPFlywayConfiguration` with `SMPFlywayConfigurationBuilder` extending `FlywayConfigurationBuilderConfig` from ph-db
+* (SQL) Replaced `SMPDataSourceProvider` with the generic `DataSourceProviderFromJdbcConfiguration` from ph-db
+
 v8.1.3 - 2026-03-06
 * Aligned the regular expression for SMP ID checking with the one from the SML
 * New GUI page "SMP Configuration" lets you reload the configuration files from within the application without restarting the application

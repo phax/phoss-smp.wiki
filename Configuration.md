@@ -193,13 +193,15 @@ When the **SQL** backend is used, the following properties are also available:
 * **`jdbc.user`**: The database user to be used when connecting to the database.
 * **`jdbc.password`**: The password of the JDBC user to be used when connecting to the DB
 * **`jdbc.schema`**: The database schema to be used when connecting to the DB. The default value is `smp`.
-* **`jdbc.schema-create`**: Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
-* **`target-database`**: The target database type to be used.
+* **`jdbc.schema-create`**: **Deprecated since 8.1.4** - prefer using `smp.flyway.jdbc.schema-create` instead. This key is still supported as a fallback.
+* **`jdbc.database-type`** (since 8.1.4): The target database type to be used.
   <br>For MySQL this should be `MySQL`.
   <br>For PostgreSQL this should be `PostgreSQL`
   <br>For Oracle this should be `Oracle`
   <br>For DB2 this should be `DB2`
+  <br>For MS SQLServer this should be `SQLServer`
   <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
+* **`target-database`**: **Deprecated since 8.1.4** - prefer using `jdbc.database-type` instead. This key is still supported as a fallback.
 * **`jdbc.execution-time-warning.enabled`**: enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
 * **`jdbc.execution-time-warning.ms`**: the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second).
 
@@ -212,19 +214,24 @@ When the **SQL** backend is used, the following properties are also available:
 * **`jdbc.pooling.remove-abandoned-timeout.millis`** (since 8.0.11): Timeout in milliseconds before an abandoned connection can be removed. Default is `300000` (5 minutes).
 * **`jdbc.pooling.test-on-borrow`** (since 8.0.12): Whether or not the pool will validate objects before they are borrowed from the pool. Default is `false`. 
 
+* **`smp.flyway.enabled`**: enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
 * **`smp.flyway.jdbc.url`** (since 7.0.4): Specific configuration for Flyway: The JDBC URL of the database to connect to. For a local MySQL database called "smp" the string would look like this: `jdbc:mysql://localhost:3306/smp?autoReconnect=true`.
   <br>If this property is not provided, the value of the property `jdbc.url` is used instead
 * **`smp.flyway.jdbc.user`** (since 7.0.4): Specific configuration for Flyway: The database user to be used when connecting to the database.
   <br>If this property is not provided, the value of the property `jdbc.user` is used instead
 * **`smp.flyway.jdbc.password`** (since 7.0.4): Specific configuration for Flyway: The password of the JDBC user to be used when connecting to the DB
   <br>If this property is not provided, the value of the property `jdbc.password` is used instead
-* **`smp.flyway.enabled`**: enable or disable the usage of Flyway. It is highly recommended to NOT use this configuration item except you got instructions to do so. Allowed values are `true` (=enabled) and `false` (disabled). The default value is `true`.
+* **`smp.flyway.jdbc.schema-create`** (since 8.1.4): Should Flyway try to create the database schema (value `true`) or not (value `false`). The default value is `false`.
+  <br>This is the preferred key for schema creation configuration. If not set, the old key `jdbc.schema-create` is used as a fallback.
 * **`smp.flyway.baseline.version`** (since 6.0.0): defines the baseline version to be used for Flyway. This is an advanced configuration property. Don't use it except instructed to do so.
+* **`smp.flyway.history-table`** (since 8.1.4): The name of the Flyway history table. The default value is `flyway_schema_history`.
+* **`smp.flyway.debug-mode`** (since 8.1.4): Enable or disable Flyway debug mode for more verbose logging. Allowed values are `true` and `false`. The default value is `false`.
+* **`smp.flyway.repair-mode`** (since 8.1.4): Enable or disable Flyway repair mode. When enabled, Flyway runs a repair before each migration to fix failed migration entries. Allowed values are `true` and `false`. The default value is `false`.
   
 ### <a name="postgresql"></a> PostgreSQL Specific Configuration
 
 For usage with the SMP you need to create a Database manually as well as a Login (matching the configuration items `jdbc.user` and `jdbc.password`) that needs the privilege "Can login" on that Database.
-If the configuration `jdbc.schema-create` is set to `false` you also need to create the Schema (matching the configuration item `jdbc.schema`) inside the Database before you can start.
+If the configuration `smp.flyway.jdbc.schema-create` (or the old key `jdbc.schema-create`) is set to `false` you also need to create the Schema (matching the configuration item `jdbc.schema`) inside the Database before you can start.
 
 ## <a name="xml"></a> XML Backend Specific Configuration
 
