@@ -2,6 +2,7 @@
 
 v8.1.4 - work in progress
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
+* Updated to ph-commons 12.2.x
 * Updated to ph-db 8.2.x
 * (SQL) Refactored the Flyway migration to use the shared `FlywayMigrationRunner` from ph-db
 * (SQL) The configuration property `target-database` is now deprecated. The new canonical key is `jdbc.database-type`. The old key is still supported as a fallback.
