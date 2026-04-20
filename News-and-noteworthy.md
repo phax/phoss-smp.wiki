@@ -12,6 +12,9 @@ v8.1.4 - 2026-04-20
 * (SQL) Replaced `SMPFlywayConfiguration` with `SMPFlywayConfigurationBuilder` extending `FlywayConfigurationBuilderConfig` from ph-db
 * (SQL) Replaced `SMPDataSourceProvider` with the generic `DataSourceProviderFromJdbcConfiguration` from ph-db
 * Fixed UI problem, that sticky button bar was above date and time select. See [#467](https://github.com/phax/phoss-smp/issues/467) - thx @RohiNof
+* Added hints in the UI for the new Peppol SML URLs (SML Insourcing 2026) on the SML Configuration and SMP Settings pages
+* (MongoDB) Ensured ID uniqueness checks in security managers (Role, User, UserGroup, UserToken)
+* (MongoDB) Improved MongoDB client provider to wait for MongoDB to be writable before proceeding
 
 v8.1.3 - 2026-03-06
 * Aligned the regular expression for SMP ID checking with the one from the SML
