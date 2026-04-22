@@ -1,5 +1,9 @@
 # Releases
 
+v8.1.5 - work in progress
+* (MongoDB) Fixed a potential NPE when migrating users without a desired locale
+* (MongoDB) Made the locale handling for "User" objects more robust
+
 v8.1.4 - 2026-04-20
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
 * Updated to ph-commons 12.2.x
