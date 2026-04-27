@@ -3,6 +3,8 @@
 v8.1.5 - work in progress
 * (MongoDB) Fixed a potential NPE when migrating users without a desired locale
 * (MongoDB) Made the locale handling for "User" objects more robust
+* Added the new Peppol SML TLS certificates in the default truststore (via peppol-commons 12.4.2)
+* (MongoDB) Fixed an error that predefined User Group IDs are not stored correctly. See [#476](https://github.com/phax/phoss-smp/issues/476) - thx @shubham-complyance
 
 v8.1.4 - 2026-04-20
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
