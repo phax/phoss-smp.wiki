@@ -1,5 +1,9 @@
 # Releases
 
+v8.1.7 - work in progress
+* Updated to peppol-commons 12.5.2
+* Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2). It behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme.
+
 v8.1.6 - 2026-05-29
 * Updated to peppol-commons 12.5.0
 * Updated to ph-schedule 6.1.1 - the internal scheduler thread no longer dies silently on `Error`s like `OutOfMemoryError`, and a previously possible 100% CPU busy spin on external interruption was fixed

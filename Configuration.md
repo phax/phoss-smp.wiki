@@ -111,6 +111,7 @@ The following list describes all the possible configuration items related to the
     * `peppol-lax` - loosened (lax) Peppol rules for identifiers are applied (since v7.1.2)
     * `bdxr1` - the OASIS BDXR SMP v1 identifier rules are applied (old value: `bdxr`)
     * `bdxr2` - the OASIS BDXR SMP v2 identifier rules are applied
+    * `dbnalliance` - the DBNAlliance identifier rules are applied (since v8.1.7). Behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme, matching the DBNAlliance interpretation of the OASIS BDXR SMP v2.0 specification
 * **`smp.rest.type`**: this property determines the layout of the REST responses. Possible values are (the default is `peppol`):
     * `peppol` - the returned XML data corresponds to the Peppol SMP specification (XML namespace URI `http://busdox.org/serviceMetadata/publishing/1.0/`)
     * `bdxr` - the returned XML data corresponds to the OASIS BDXR SMP v1 specification (XML namespace URI `http://docs.oasis-open.org/bdxr/ns/SMP/2016/05`)
