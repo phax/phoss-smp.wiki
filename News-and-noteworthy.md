@@ -1,8 +1,15 @@
 # Releases
 
-v8.1.7 - work in progress
-* Updated to peppol-commons 12.5.2
-* Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2). It behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme.
+v8.1.7 - 2026-06-25
+* Updated to peppol-commons 12.5.3
+* Updated to ph-commons 12.3.0
+* Updated to Flyway 12.9.0
+* Updated to Jackson 3.2.0
+* Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2). 
+  It behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme.
+* (SQL) Replaced the third-party `net.jodah:expiringmap` dependency with the `ManualCache` from ph-commons for the internal Service Group cache
+* Switched the internal UI caches (Owner Name and Transport Profile) to the new ph-commons `ProviderCache` API
+* (MongoDB) An auto-generated SMP endpoint ID (created on read for endpoints stored before 8.1.2, which had no endpoint ID) is now persisted back to the database, so it is stable across reads instead of being regenerated on each access
 
 v8.1.6 - 2026-05-29
 * Updated to peppol-commons 12.5.0
