@@ -2,7 +2,13 @@
 
 v8.1.7 - work in progress
 * Updated to peppol-commons 12.5.2
+* Updated to ph-commons 12.3.0 - the cache layer now supports time-based expiration via a `Duration` TTL, and `CertificateRevocationCheckerDefaults` gained `freezeDefaults()` to lock down the process-wide revocation defaults at startup
+* Updated to Flyway 12.8.1
+* Updated to Jackson 3.2.0
 * Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2). It behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme.
+* (SQL) Removed the `net.jodah:expiringmap` runtime dependency. The in-memory Service Group cache now uses the new `ManualCache` from ph-commons 12.3.0 instead.
+* Migrated the in-memory UI caches `SMPOwnerNameCache` and `SMPTransportProfileCache` to the new `ProviderCache` API (via ph-commons 12.3.0)
+* (MongoDB) Endpoint IDs that the soft migration synthesizes for older Service Information records are now persisted back on the first read, so subsequent reads observe stable endpoint IDs
 
 v8.1.6 - 2026-05-29
 * Updated to peppol-commons 12.5.0
