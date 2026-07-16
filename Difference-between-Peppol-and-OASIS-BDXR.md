@@ -1,7 +1,7 @@
 # Source specifications
 
 * OpenPeppol SMP specification
-  * https://docs.peppol.eu/edelivery/smp/PEPPOL-EDN-Service-Metadata-Publishing-1.2.0-2021-02-24.pdf
+  * https://docs.peppol.eu/edelivery/smp/Peppol-EDN-Service-Metadata-Publishing-1.4.0-2025-02-06.pdf
 
 * OASIS BDXR SMP 1.0 specification
   * http://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/bdx-smp-v1.0-os.pdf
@@ -15,7 +15,7 @@ This section lists the major differences between the OpenPeppol SMP specificatio
 * Data type of endpoint URI
 * Changed cardinalities
 
-Previous to the OpenPeppol SMP specification 1.2.0 the used Canonicalization algorithms was different. In the meantime the algorithm is `http://www.w3.org/2006/12/xml-c14n11` for both.
+Previous to the OpenPeppol SMP specification 1.2.0 the used Canonicalization algorithms was different. In the meantime the algorithm is `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` (Canonical XML 1.0, inclusive) for both - as mandated by the Peppol SMP specification chapter 5.5.1.
 
 ## Namespace URI
 

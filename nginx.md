@@ -9,6 +9,7 @@ By default nginx uses HTTP 1.0 so it is important to add the proxy-statement to 
 The name `peppolXX` is just a placeholder that you can change. The `XX` is just added to clearly identify where the placeholder is used. 
   The following configuration assumes that the SMNP software is running on Tomcat on the same host on port 8080 in the context `/smp`. 
   The public DNS name of the server in the below configuration is `smp.example.org`.
+  Note: according to the Peppol SMP specification 1.4.0 the SMP must be publicly reachable via TLS on port 443, so nginx terminates TLS as shown below. Adjust the certificate paths to your setup.
 
 ```
 upstream peppolXX {
@@ -16,8 +17,11 @@ upstream peppolXX {
 }
 
 server {
-  listen 80;
+  listen 443 ssl;
   server_name smp.example.org;
+
+  ssl_certificate     /etc/ssl/certs/smp.example.org.crt;
+  ssl_certificate_key /etc/ssl/private/smp.example.org.key;
 
   location / {
     proxy_set_header X-Forwarded-Host $host;

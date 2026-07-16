@@ -11,7 +11,8 @@ phoss SMP also supports the [Peppol Directory specification](https://docs.peppol
 Some of the APIs presented here require user credentials to work.
 All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
 
-As the SMP itself running without transport security these modifying methods require the use of HTTP **Bearer Token** or **Basic Auth** - see [below](#authorization).
+These modifying methods require the use of HTTP **Bearer Token** or **Basic Auth** - see [below](#authorization).
+Note that the Peppol SMP specification 1.4.0 mandates TLS on port 443 (see [[Security]]), so these credentials are always transmitted over a secured transport.
 
 Note: all writing REST APIs can be disabled in the configuration file using the `smp.rest.writableapi.disabled` property (since 4.0.2). See [[Configuration]] for details. Since version 5 the writable API can also be enabled or disabled in the settings of the GUI.
 

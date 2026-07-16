@@ -1,6 +1,6 @@
 # Running a phoss SMP
 
-After starting up the SMP and navigating to the respective address in your browser (e.g. `http://localhost:8080/smp` or `http://localhost:80` or `http://smp.example.org` - whatever address and port you are using) you will see an overview of all service groups managed on this server.
+After starting up the SMP and navigating to the respective address in your browser (e.g. `http://localhost:8080/smp` or `http://localhost:80` for local testing, or `https://smp.example.org` for a public Peppol production server - whatever address and port you are using) you will see an overview of all service groups managed on this server.
 
 ## Default login
 
@@ -10,8 +10,9 @@ To login to the management area use the username `admin@helger.com` and the pass
 
 ## Peppol SMP specification
 
-According to the Peppol specification an SMP **MUST** run in the root of a domain (like `http://smp.example.org`) and must use port 80. Additionally https **MUST NOT** be used for the GET requests defined by the SMP specification (because the responses are electronically signed anyway).
-See the [latest Peppol SMP Specification](https://docs.peppol.eu/edelivery/) for confirmation.
+According to the Peppol SMP specification (since version 1.4.0 from 2025-02-06, chapter 5.1 "The use of HTTPS") an SMP **MUST** run in the root of a domain (like `https://smp.example.org`), **MUST** use TLS (HTTPS) and **MUST** be operated on **port 443**.
+Note: previous versions of the specification required plain HTTP on port 80 and even forbade HTTPS for the GET requests - this was reversed with version 1.4.0, where TLS became mandatory.
+See the [latest Peppol SMP Specification](https://docs.peppol.eu/edelivery/) for confirmation and the [[Security]] page for details.
 
 ## OASIS SMP specification
 
