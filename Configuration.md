@@ -133,10 +133,12 @@ The following list describes all the possible configuration items related to the
     <br>**Note:** has only effect if the entry `sml.enabled` is set to `true`.
 * **`sml.smp.hostname`**: this property defines the default value for the field *logical address* in the SMP to SML registration process and must contain the public hostname of the SMP server (e.g. like `smp.example.org` or `http://smp.example.org`). If this property is not set the field must explicitly entered during the registration process.
     <br>**Note:** has only effect if the entry `sml.enabled` is set to `true`.
-* **`sml.connection.timeout.ms`**: if this property is present it sets the connect timeout in milliseconds to the configured SML.
-    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.  
-* **`sml.request.timeout.ms`**: if this property is present it sets the response timeout in milliseconds to the configured SML.
+* **`sml.connection.timeout`** (since v8.1.8): if this property is present it sets the connect timeout to the configured SML. Accepts the duration grammar (e.g. `5s`, `1m 30s`). Default is unset (the system default timeout is used).
     <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
+    <br>**Note:** the legacy millisecond-typed key `sml.connection.timeout.ms` is still honored but deprecated for removal; a deprecation warning is logged (once) when it is used.
+* **`sml.request.timeout`** (since v8.1.8): if this property is present it sets the response timeout to the configured SML. Accepts the duration grammar (e.g. `20s`, `1m 30s`). Default is `30s`.
+    <br>**Note:** is only required if the entry `sml.enabled` is set to `true`.
+    <br>**Note:** the legacy millisecond-typed key `sml.request.timeout.ms` is still honored but deprecated for removal; a deprecation warning is logged (once) when it is used.
 * **`smp.hredelivery.extension`** (since v8.0.6): if set to `true`, it will create the necessary SMP Extension element with ID `eRacunParticipantData`. Default is `false`.
     <br>**Note:** this only works, if the `smp.rest.type` is set to `bdxr`.
 * **`smp.hredelivery.accesspointoib`** (since v8.0.6): This must be the Croatian OIB number of the Access Point operator. This must be an 11-digit number. This value is only evaluated, if `smp.hredelivery.extension` is set to `true`.
@@ -204,7 +206,8 @@ When the **SQL** backend is used, the following properties are also available:
   <br>**Note:** this is not the name of the database schema. That name is part of the `jdbc.url`.
 * **`target-database`**: **Deprecated since 8.1.4** - prefer using `jdbc.database-type` instead. This key is still supported as a fallback.
 * **`jdbc.execution-time-warning.enabled`**: enable or disable the logging of long running JDBC transactions. Set this value to `true` to enable logging of long running JDBC transactions and `false` to disable it. By default these warnings are enabled.
-* **`jdbc.execution-time-warning.ms`**: the milliseconds after which a warning will be emitted if a JDBC transaction takes longer. This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1000` (1 second).
+* **`jdbc.execution-time-warning`**: the duration after which a warning will be emitted if a JDBC transaction takes longer. Accepts the duration grammar (e.g. `5s`, `1m 30s`). This only has an effect if the configuration item `jdbc.execution-time-warning.enabled` evaluates to `true`. The default value is `1s`.
+    <br>**Note:** the legacy millisecond-typed key `jdbc.execution-time-warning.ms` is still honored but deprecated for removal (via ph-db); a deprecation warning is logged (once) when it is used. See [#492](https://github.com/phax/phoss-smp/issues/492).
 
 * **`jdbc.pooling.max-connections`** (since 8.0.11): The maximum number of active connections that can be allocated from the pool at the same time, or negative for no limit. Default is `8`.
 * **`jdbc.pooling.max-wait.millis`** (since 8.0.11): The maximum number of milliseconds that the pool will wait (when there are no available connections) for a connection to be returned before throwing an exception, or `-1` to wait indefinitely. Default is `10000` (10 seconds).
