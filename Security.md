@@ -1,8 +1,20 @@
 ## Security considerations
 
+### Mandatory TLS on port 443
+
+Since version 1.4.0 of the Peppol SMP specification (chapter 5.1 "The use of HTTPS"), TLS is mandatory:
+
+> A service implementing the REST profile MUST use TLS (Transport Layer Security) and MUST be operated on port 443.
+
+That means for a Peppol production SMP:
+* HTTPS (TLS) is **required** for all access - plain HTTP is no longer allowed.
+* The service **MUST** be operated on **port 443** only. Running on any other port (including the previously used port 80) is not conformant.
+
+TLS is typically terminated on a reverse proxy in front of this SMP implementation (see below), so it is the reverse proxy that must listen on port 443 and forward the requests to the SMP.
+
 ### Reverse Proxy Configuration
 
-As the SMP is publicly available on HTTP port 80 and does not require a client certificate 
+As the SMP is publicly available and does not require a client certificate 
 or anything the like it especially the modifying actions (HTTP `PUT`, `POST` and `DELETE`)
 must be handled with special care to avoid man in the middle attacks.
 Even though HTTP BasicAuth is used this is not really added security, as the username and password 
@@ -11,11 +23,9 @@ Man in the Middle attacks.
 
 Since v6.0.7 also a Bearer token can be used to identify a user. That is deemed to be more secure, as this token can only be used for the API.
 
-The recommended scenario is to *additionally* configure the SMP to run on HTTPS (on any port other than 80), 
-and do the modifying actions only via HTTPS. BasicAuth or Bearer Token is required anyway but the data is not 
+Because TLS on port 443 is mandatory (see above), all actions - and especially the modifying ones - 
+must be served via HTTPS. BasicAuth or Bearer Token is required anyway but the data is additionally not 
 readable by third-parties because of the underlying transport security.
-This is something that is currently technically not available but should be used as a convention 
-when running an SMP with this implementation.
 
 Currently the following predefined paths are available outside the minimum REST API:
 * /ajax
