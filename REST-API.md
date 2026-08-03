@@ -170,6 +170,16 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Expected body*: none.
   <br>*Description*: Delete all Endpoints and Redirects of the participant
   <br>*Authentication*: this function requires Authentication
+* `DELETE /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` (since v8.1.8)
+  <br>*Expected body*: none.
+  <br>*Path parameters:*
+    * `{ProcessId}` the fully qualified Process Identifier (scheme and value) to delete, encoded the same way as `{DocumentTypeId}`.
+
+  *Description*: Delete a single Process (with all its Endpoints) from the Service Metadata of the specified participant and document type. In contrast to `DELETE /{ServiceGroupId}/services/{DocumentTypeId}` this does not remove the whole Service Metadata but only the one referenced Process, so the remaining Processes are kept. This avoids the need to read-modify-`PUT` the whole Service Metadata just to remove one Process. Redirects are not touched by this call.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Error codes*:
+    * `400` if the Service Group ID, Document Type ID or Process ID is invalid
+    * `404` if the Service Group, the Service Metadata (Document Type) or the Process does not exist
 
 ## Business Card API - basis for Peppol Directory
 

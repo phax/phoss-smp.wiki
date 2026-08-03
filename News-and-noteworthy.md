@@ -1,9 +1,13 @@
 # Releases
 
 v8.1.8 - work in progress
+* Added a new REST API endpoint `DELETE /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` to delete a single Process (with all its Endpoints) from a Service Metadata, without having to read-modify-PUT the whole Service Metadata.
+  It is available for all three REST types (Peppol, BDXR v1, BDXR v2).
+  See [#491](https://github.com/phax/phoss-smp/discussions/491)
 * The SML timeout configuration properties now accept the duration grammar (e.g. `5s`, `1m 30s`) via the new keys `sml.connection.timeout` and `sml.request.timeout`.
   The legacy millisecond-typed keys `sml.connection.timeout.ms` and `sml.request.timeout.ms` remain supported for backwards compatibility but are deprecated for removal; a deprecation warning is now logged only once per key when they are used.
-* Changed the bundled default configuration to use `jdbc.execution-time-warning = 5s` instead of the deprecated `jdbc.execution-time-warning.ms = 5000`, so the SQL backend no longer logs a deprecation warning on every request. See [#492](https://github.com/phax/phoss-smp/issues/492)
+* Changed the bundled default configuration to use `jdbc.execution-time-warning = 5s` instead of the deprecated `jdbc.execution-time-warning.ms = 5000`, so the SQL backend no longer logs a deprecation warning on every request.
+  See [#492](https://github.com/phax/phoss-smp/issues/492)
 
 v8.1.7 - 2026-06-25
 * Updated to peppol-commons 12.5.3
