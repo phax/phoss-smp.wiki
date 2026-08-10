@@ -1,5 +1,18 @@
 # Releases
 
+v8.1.9 - work in progress
+* Fixed that `ISMPProcess.getEndpointCount ()` returned the number of used Transport Profiles instead of the total number of contained Endpoints.
+  If a Process contained multiple Endpoints with the same Transport Profile, the returned count was too low.
+  See [#498](https://github.com/phax/phoss-smp/issues/498) - thx @gregjotau
+* Fixed that `ISMPProcess.getAllEndpointsOfTransportProfile (...)` returned `null` instead of an empty list, if the provided Transport Profile ID was `null` or empty, violating the non-null contract of the method.
+  See [#499](https://github.com/phax/phoss-smp/issues/499) - thx @gregjotau
+* (Docker) All maintained Docker images now use `tomcat:10.1-jdk25` as the runtime baseline (was JDK 21). The Java source and target compatibility remains at Java 17.
+  See [#496](https://github.com/phax/phoss-smp/issues/496) - thx @gregjotau
+* (Docker) Fixed the build stage of `Dockerfile-release-from-source-xml` that still used an obsolete Java 11 based toolchain - it now uses `maven:3.9-eclipse-temurin-17`.
+  See [#497](https://github.com/phax/phoss-smp/issues/497) - thx @gregjotau
+* (Docker) Fixed that `CATALINA_OPTS` was appended to before it was initialized, leading to a build warning and to the loss of the entropy option when the memory options were added.
+  See [#500](https://github.com/phax/phoss-smp/issues/500) - thx @gregjotau
+
 v8.1.8 - 2026-08-06
 * Added a new REST API endpoint `DELETE /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` to delete a single Process (with all its Endpoints) from a Service Metadata, without having to read-modify-PUT the whole Service Metadata.
   It is available for all three REST types (Peppol, BDXR v1, BDXR v2).
