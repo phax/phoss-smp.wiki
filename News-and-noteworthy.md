@@ -1,6 +1,11 @@
 # Releases
 
-v8.1.9 - work in progress
+v8.2.0 - 2026-08-20
+* The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8), using the new `ph-oton-bootstrap5` 0.9.2 library instead of `ph-oton-bootstrap4` 10.2.0.
+  This is a change of the UI layer only - neither the REST API, nor the data models, nor the semantics of any configuration property were changed by it.
+  Note: if you use the configuration property `webapp.imprint.cssclasses`, the values must now be Bootstrap 5 CSS class names - e.g. `badge text-bg-primary` instead of the Bootstrap 4 `badge badge-primary`. See [[Configuration]] for details.
+  See [#511](https://github.com/phax/phoss-smp/pull/511)
+* The forms of the administration UI now use the default label/control splitting of ph-oton instead of custom per-page widths, leading to a more consistent layout across all pages
 * The REST API no longer reveals whether a specific user exists or not, when the authentication fails.
   All authentication failures (unknown user, deleted user, invalid password, disabled user, unknown or deleted Bearer token) can now return the same generic error message, controlled by the new configuration property `smp.rest.auth.errordetails`.
   For backwards compatibility it defaults to `true` (detailed messages) - for security reasons it should be set to `false`. The detailed reason is always logged on the server, independent of this setting.

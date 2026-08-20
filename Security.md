@@ -62,7 +62,7 @@ Backend related:
 * `smp.truststore.*` - defines the SMP public trust store
 * `smp.rest.log.exceptions` - set to `false` for less logging
 * `smp.rest.payload.on.error` - set to `false` to not send payload back on error
-* `smp.rest.auth.errordetails` (since v8.1.9) - set this to `false` to always return the same generic error message on a failed REST API authentication, so that it cannot be determined, whether a specific user exists or not
+* `smp.rest.auth.errordetails` (since v8.2.0) - set this to `false` to always return the same generic error message on a failed REST API authentication, so that it cannot be determined, whether a specific user exists or not
 * `smp.rest.remote.queryapi.disabled` - set to `true` to avoid that your SMP can be used to DDOS other SMPs
 * `smp.status.enabled` - set to `false` to not allow access to SMP server status information
 * `smpclient.truststore.*` - defines the SMP client public trust store

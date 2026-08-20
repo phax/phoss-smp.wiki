@@ -52,5 +52,5 @@ Alternatively you may simply kill the running application and restart it.
 *Note*: for the SQL backend the class names end with `_SQL` instead of `_XML`.
 
 # User interface
-The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 4](http://getbootstrap.com/) as the default user interface.
+The user interface is based on my [ph-oton](https://github.com/phax/ph-oton) library which uses [Bootstrap 5](https://getbootstrap.com/) as the default user interface (up to and including v8.1.8 it was Bootstrap 4).
 Bootstrap was designed mobile first so the SMP GUI also works on tablets and even smartphones.

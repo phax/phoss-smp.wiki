@@ -1,18 +1,40 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.1 to 8.2
+
+The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8).
+This affects the rendering of the UI only - the REST API, the data models and the storage backends are unchanged, so no data migration is needed.
+
+* If you use the configuration property `webapp.imprint.cssclasses`, its value must be changed from Bootstrap 4 to Bootstrap 5 CSS class names.
+  Example: `mx-3 badge badge-primary` (Bootstrap 4) becomes `mx-3 badge text-bg-primary` (Bootstrap 5).
+  Class names that no longer exist in Bootstrap 5 are simply ignored by the browser, so the imprint stays visible but is rendered unstyled.
+  See the [Bootstrap 5 migration guide](https://getbootstrap.com/docs/5.3/migration/) for the full list of renamed CSS classes.
+* No other configuration property was changed by the Bootstrap 5 migration.
+* Recommended (optional): set the new configuration property `smp.rest.auth.errordetails` to `false`, so that failed REST API authentications no longer reveal whether a specific user exists.
+  For backwards compatibility it defaults to `true`.
+  See the [Security](Security) page for details.
+
 # Upgrade from 8.1.x to 8.1.4 or higher
 
-* The configuration property `target-database` is now deprecated. The preferred key is `jdbc.database-type`. The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
-* The configuration property `jdbc.schema-create` is now deprecated. The preferred key is `smp.flyway.jdbc.schema-create`. The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
-* New optional Flyway configuration properties are available: `smp.flyway.history-table`, `smp.flyway.debug-mode`, and `smp.flyway.repair-mode`. See the [Configuration](Configuration#sql) page for details.
+* The configuration property `target-database` is now deprecated.
+  The preferred key is `jdbc.database-type`.
+  The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
+* The configuration property `jdbc.schema-create` is now deprecated.
+  The preferred key is `smp.flyway.jdbc.schema-create`.
+  The old key is still supported as a fallback if the new key is not set, so no immediate action is required.
+* New optional Flyway configuration properties are available: `smp.flyway.history-table`, `smp.flyway.debug-mode`, and `smp.flyway.repair-mode`.
+  See the [Configuration](Configuration#sql) page for details.
 
 # Upgrade from 8.0 to 8.1
 
-* Some SQL database migrations via Flyway are performed. Some tables are created *without* a primary key because they don't need one.
+* Some SQL database migrations via Flyway are performed.
+  Some tables are created *without* a primary key because they don't need one.
 
 # Upgrade from 8.0.x to 8.0.16 or higher
 
-* When using the SQL backend, it is possible that the selected SML from the "SMP settings" is lost. To resolve this, simply re-select the proper SML on the "SMP Settings" page and press "Save" again. This bug was resolved in v8.1.3 - so if you were on 8.0.15 or lower and did not try to install any version below 8.1.3 you will not face the issue. 
+* When using the SQL backend, it is possible that the selected SML from the "SMP settings" is lost.
+  To resolve this, simply re-select the proper SML on the "SMP Settings" page and press "Save" again.
+  This bug was resolved in v8.1.3 - so if you were on 8.0.15 or lower and did not try to install any version below 8.1.3 you will not face the issue. 
 
 # Upgrade from 7.2 to 8.0
 
