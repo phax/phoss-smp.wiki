@@ -1,6 +1,12 @@
 # Releases
 
 v8.1.9 - work in progress
+* The REST API no longer reveals whether a specific user exists or not, when the authentication fails.
+  All authentication failures (unknown user, deleted user, invalid password, disabled user, unknown or deleted Bearer token) can now return the same generic error message, controlled by the new configuration property `smp.rest.auth.errordetails`.
+  For backwards compatibility it defaults to `true` (detailed messages) - for security reasons it should be set to `false`. The detailed reason is always logged on the server, independent of this setting.
+  Added the new constant `SMPUserManagerPhoton.MSG_AUTH_FAILED` and the new constructor `SMPUnknownUserException (String, String)` taking an explicit error message.
+  See [#510](https://github.com/phax/phoss-smp/issues/510) - thx @jehon
+* Bearer tokens are no longer written to the log file and are no longer part of the HTTP error responses of failed REST API authentications - only a shortened representation is used
 * Fixed that `ISMPProcess.getEndpointCount ()` returned the number of used Transport Profiles instead of the total number of contained Endpoints.
   If a Process contained multiple Endpoints with the same Transport Profile, the returned count was too low.
   See [#498](https://github.com/phax/phoss-smp/issues/498) - thx @gregjotau
