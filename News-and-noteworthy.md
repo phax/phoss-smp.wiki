@@ -12,6 +12,10 @@ v8.1.9 - work in progress
   See [#497](https://github.com/phax/phoss-smp/issues/497) - thx @gregjotau
 * (Docker) Fixed that `CATALINA_OPTS` was appended to before it was initialized, leading to a build warning and to the loss of the entropy option when the memory options were added.
   See [#500](https://github.com/phax/phoss-smp/issues/500) - thx @gregjotau
+* (Docker) All Docker images that don't compile Java inside the container now use the JRE-only `tomcat:10.1-jre25` runtime baseline instead of `tomcat:10.1-jdk25`, making the images roughly 20% smaller.
+  Only the `Dockerfile-snapshot-from-source-*` files, that build phoss SMP from source inside the image, keep the JDK based baseline.
+  See [#508](https://github.com/phax/phoss-smp/issues/508) - thx @gregjotau
+* (Docker) The build stage of `Dockerfile-release-from-source-xml` now uses `maven:3.9-eclipse-temurin-25` instead of `maven:3.9-eclipse-temurin-17`. The Java source and target compatibility remains at Java 17.
 
 v8.1.8 - 2026-08-06
 * Added a new REST API endpoint `DELETE /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` to delete a single Process (with all its Endpoints) from a Service Metadata, without having to read-modify-PUT the whole Service Metadata.
