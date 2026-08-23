@@ -1,5 +1,10 @@
 # Releases
 
+v8.2.1 - work in progress
+* Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
+  Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
+  See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
+
 v8.2.0 - 2026-08-20
 * The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8), using the new `ph-oton-bootstrap5` 0.9.2 library instead of `ph-oton-bootstrap4` 10.2.0.
   This is a change of the UI layer only - neither the REST API, nor the data models, nor the semantics of any configuration property were changed by it.
@@ -16,6 +21,7 @@ v8.2.0 - 2026-08-20
   See [#498](https://github.com/phax/phoss-smp/issues/498) - thx @gregjotau
 * Fixed that `ISMPProcess.getAllEndpointsOfTransportProfile (...)` returned `null` instead of an empty list, if the provided Transport Profile ID was `null` or empty, violating the non-null contract of the method.
   See [#499](https://github.com/phax/phoss-smp/issues/499) - thx @gregjotau
+* Fixed that in the public URL mode `forwarded-header` a syntactically invalid `Forwarded` HTTP header value led to a `NullPointerException` instead of falling back to the data of the incoming request.
 * (Docker) All maintained Docker images now use `tomcat:10.1-jdk25` as the runtime baseline (was JDK 21). The Java source and target compatibility remains at Java 17.
   See [#496](https://github.com/phax/phoss-smp/issues/496) - thx @gregjotau
 * (Docker) Fixed the build stage of `Dockerfile-release-from-source-xml` that still used an obsolete Java 11 based toolchain - it now uses `maven:3.9-eclipse-temurin-17`.
