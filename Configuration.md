@@ -103,7 +103,7 @@ The following list describes all the possible configuration items related to the
 * **`smp.publicurl.mode`**: determine how the ServiceGroup domain names in the REST calls to `GET /{serviceGroup}` should be rendered. Possible values are:
     * `default` - uses the value of the `smp.publicurl` as the domain name
     * `request` - uses the protocol and hostname of the current request as the domain name
-    * `x-forwarded-header` (since v7.2.8) - uses the HTTP headers `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` to build the base server name
+    * `x-forwarded-header` (since v7.2.8) - uses the HTTP headers `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` to build the base server name. A missing protocol or host is taken from the incoming request. A missing `X-Forwarded-Port` leads to the usage of the default port of the used protocol, except if neither `X-Forwarded-Proto` nor `X-Forwarded-Host` is present - in that case the port of the incoming request is used (fixed in v8.2.1)
     * `forwarded-header` (since v7.2.8) - uses the HTTP header `Forwarded` to build the base server name
 * **`smp.identifiertype`**: determine the identifier types to be used. Possible values are (the default is `peppol`):
     * `simple` - all identifier schemes and values are accepted

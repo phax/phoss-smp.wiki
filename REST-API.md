@@ -36,6 +36,8 @@ The HTTP header `Authorization` MUST be used with the `Bearer` scheme like shown
 Authorization: Bearer your-token-here
 ```
 
+Since v8.2.1 the scheme name is matched case-insensitively (as required by RFC 9110 section 11.1), so `bearer` and `BEARER` are accepted as well. The token value itself is always case-sensitive.
+
 #### Basic Auth [old-style]
 
 To send an HTTP Basic Auth you must provide an HTTP header called 

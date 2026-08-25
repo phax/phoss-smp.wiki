@@ -4,6 +4,24 @@ v8.2.1 - work in progress
 * Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
   Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
   See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
+* Fixed that in the public URL mode `x-forwarded-header` the port of the incoming request was never used as a fallback, because the internal fallback flag was initialized to `false` and could never become `true`.
+  If none of the `X-Forwarded-*` HTTP headers is present, the port of the incoming request is used again - previously the port was dropped from all created URLs in that case. If at least one of `X-Forwarded-Proto` or `X-Forwarded-Host` is present, but `X-Forwarded-Port` is not, the default port of the scheme is still used.
+  See [#518](https://github.com/phax/phoss-smp/pull/518) - thx @vinit-thummar
+* The relaxed SML hostname verification (accepting all TLS hostnames) is now only applied, if the host of the SML management service URL is exactly `localhost` or `127.0.0.1`.
+  Previously a substring check on the whole URL was performed, so that e.g. `https://localhost.example.org/...`, `https://localhost@example.org/...` or `https://example.org//localhost` also disabled the TLS hostname verification.
+  See [#522](https://github.com/phax/phoss-smp/pull/522) - thx @vinit-thummar
+* The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (e.g. `bearer` or `BEARER`), because HTTP authentication schemes are case-insensitive according to RFC 9110 section 11.1. The token value itself is used unchanged.
+  See [#521](https://github.com/phax/phoss-smp/pull/521) - thx @vinit-thummar
+* Fixed that the Font Awesome 6 icon resources were not registered on the public start page and on the secure pages "Business Cards", "Endpoints" (List and Tree view), "Redirects" and "Service Groups", so that the respective icons were not displayed. This was a leftover of the Bootstrap 5 migration of v8.2.0
+* (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.
+  See [#519](https://github.com/phax/phoss-smp/pull/519) - thx @vinit-thummar
+* (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`. The runtime image stays `tomcat:10.1-jre25`.
+  See [#517](https://github.com/phax/phoss-smp/pull/517) - thx @gregjotau
+* (Docker) The Docker README now mentions, that the SQL image contains the JDBC drivers of all supported databases (roughly 20 MB in `WEB-INF/lib`) and that the unused drivers may be deleted in downstream images
+* (CI) The GitHub Actions build matrix now also builds with Java 26 (in addition to Java 17, 21 and 25). The Java source and target compatibility remains at Java 17.
+  See [#516](https://github.com/phax/phoss-smp/pull/516) - thx @gregjotau
+* (Development) The `JettyStopSMPSERVER_*` classes now use the stop port 1090 instead of 8090, so that they match the stop port used by the respective `RunInJettySMPSERVER_*` classes.
+  See [#513](https://github.com/phax/phoss-smp/issues/513) - thx @vinit-thummar
 
 v8.2.0 - 2026-08-20
 * The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8), using the new `ph-oton-bootstrap5` 0.9.2 library instead of `ph-oton-bootstrap4` 10.2.0.
