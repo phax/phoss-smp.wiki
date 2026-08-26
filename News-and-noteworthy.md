@@ -1,6 +1,9 @@
 # Releases
 
 v8.2.1 - work in progress
+* Updated to Flyway 13.4.0
+* Updated to the MongoDB driver 5.10.0
+* Updated to protobuf 4.36.0
 * Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
   Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
   See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
@@ -15,6 +18,14 @@ v8.2.1 - work in progress
 * Fixed that the Font Awesome 6 icon resources were not registered on the public start page and on the secure pages "Business Cards", "Endpoints" (List and Tree view), "Redirects" and "Service Groups", so that the respective icons were not displayed. This was a leftover of the Bootstrap 5 migration of v8.2.0
 * (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.
   See [#519](https://github.com/phax/phoss-smp/pull/519) - thx @vinit-thummar
+* (MongoDB) Fixed that `ISMPServiceGroupManager.getAllSMPServiceGroupIDs ()` returned the owner IDs instead of the Service Group IDs, because the wrong BSON field (`ownerid` instead of `id`) was read.
+  This affected the REST API `GET /servicegroupids/all`, the Service Group Import (UI and REST API `PUT /exchange/import/xml/v1/{UserId}`) and the pages "Endpoints (Tree view)" and "Tasks/Problems" in the management UI.
+  See [#524](https://github.com/phax/phoss-smp/pull/524) - thx @vinit-thummar
+* (MongoDB) Fixed that updating a Transport Profile stored the deprecation flag in the obsolete BSON field `deprecated` instead of the field `state` used since v6.0.7, so that a changed state was silently lost when the Transport Profile was read again.
+  Reading still falls back to the `deprecated` field, if no `state` field is present, so that data written by older versions is still interpreted correctly.
+  See [#524](https://github.com/phax/phoss-smp/pull/524) - thx @vinit-thummar
+* (MongoDB) Fixed that the audit entries created when deleting a Transport Profile used the object type `smpredirect` instead of `smp.transport.profile`.
+  See [#523](https://github.com/phax/phoss-smp/pull/523) - thx @vinit-thummar
 * (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`. The runtime image stays `tomcat:10.1-jre25`.
   See [#517](https://github.com/phax/phoss-smp/pull/517) - thx @gregjotau
 * (Docker) The Docker README now mentions, that the SQL image contains the JDBC drivers of all supported databases (roughly 20 MB in `WEB-INF/lib`) and that the unused drivers may be deleted in downstream images
