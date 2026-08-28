@@ -4,18 +4,36 @@ v8.2.1 - work in progress
 * Updated to Flyway 13.4.0
 * Updated to the MongoDB driver 5.10.0
 * Updated to protobuf 4.36.0
+* Updated to ph-oton 10.4.0 and ph-oton-bootstrap5 0.9.3
 * Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
   Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
   See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
 * Fixed that in the public URL mode `x-forwarded-header` the port of the incoming request was never used as a fallback, because the internal fallback flag was initialized to `false` and could never become `true`.
   If none of the `X-Forwarded-*` HTTP headers is present, the port of the incoming request is used again - previously the port was dropped from all created URLs in that case. If at least one of `X-Forwarded-Proto` or `X-Forwarded-Host` is present, but `X-Forwarded-Port` is not, the default port of the scheme is still used.
   See [#518](https://github.com/phax/phoss-smp/pull/518) - thx @vinit-thummar
+* Fixed that in the public URL mode `x-forwarded-header` the port was contained twice in all created URLs (as in `https://example.com:8443:8443/...`), if the `X-Forwarded-Host` HTTP header already contained a port and the `X-Forwarded-Port` HTTP header was present as well.
+  An optional port is now split off the `X-Forwarded-Host` value before the URL is created - taking bracketed IPv6 literals like `[::1]:8443` into account. The `X-Forwarded-Port` header still takes precedence; if it is absent, the port contained in `X-Forwarded-Host` is used instead of the default port of the scheme.
+  See [#528](https://github.com/phax/phoss-smp/pull/528) - thx @vinit-thummar
 * The relaxed SML hostname verification (accepting all TLS hostnames) is now only applied, if the host of the SML management service URL is exactly `localhost` or `127.0.0.1`.
   Previously a substring check on the whole URL was performed, so that e.g. `https://localhost.example.org/...`, `https://localhost@example.org/...` or `https://example.org//localhost` also disabled the TLS hostname verification.
   See [#522](https://github.com/phax/phoss-smp/pull/522) - thx @vinit-thummar
 * The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (e.g. `bearer` or `BEARER`), because HTTP authentication schemes are case-insensitive according to RFC 9110 section 11.1. The token value itself is used unchanged.
   See [#521](https://github.com/phax/phoss-smp/pull/521) - thx @vinit-thummar
 * Fixed that the Font Awesome 6 icon resources were not registered on the public start page and on the secure pages "Business Cards", "Endpoints" (List and Tree view), "Redirects" and "Service Groups", so that the respective icons were not displayed. This was a leftover of the Bootstrap 5 migration of v8.2.0
+* Only a single Service Group export can run at a time now. Previously every click on the "Export" button in the management UI, and every call of the REST APIs `GET /exchange/export/all/xml/v1` and `GET /exchange/export/byowner/{UserId}/xml/v1`, started another full export - several parallel exports of a large SMP could exhaust the heap and render the server unresponsive.
+  A second export is now rejected: the REST API returns HTTP 503 (Service Unavailable) with a `Retry-After` HTTP header, and the management UI disables the button and shows since when the running export is active. The export of a single Service Group (`GET /exchange/export/specific/{ServiceGroupId}/xml/v1`) and the outbound migration export are not affected, because their size is bounded.
+  The lock is the new ph-oton class `SingleRunLock`, exposed as `ServiceGroupExportJob.LOCK`. Added the new exception class `SMPServiceUnavailableException`.
+  See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* The Service Group export data is no longer built as a single in-memory XML document. It is now serialized Service Group by Service Group, so that the memory consumption no longer depends on the total number of exported Service Groups. The created XML is unchanged.
+  Added the new method `ServiceGroupExport.createExportDataXMLVer10 (ICommonsList, boolean, OutputStream)`, the new constant `ServiceGroupExport.XML_WRITER_SETTINGS` and the new method `ServiceGroupExport.getExportMimeType ()`.
+  See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* The Service Group export of the management UI is now executed as a background job instead of being a direct download. Clicking "Export all Service Groups" returns immediately, the export is written to a file in the new directory `servicegroup-export` below the configured `webapp.datapath`, and neither an HTTP thread nor the created data is held for the duration of the export.
+  The state and the result of the export are visible on the new ph-oton page "Administration / Application Information / Long running jobs", from where finished results can also be deleted.
+  Added the new class `ServiceGroupExportJob`.
+  Note: the REST export APIs are unchanged and still return the export data directly in the HTTP response.
+  See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* Fixed that the action "Update all Business Cards in the Directory" could be started an arbitrary number of times in parallel, because only a hint was shown but the button was never disabled. Only a single push may run at a time now, guarded by the same `SingleRunLock` class.
+* Fixed that the bulk changes of the endpoint certificate ("Endpoints / Change Certificate") and of the endpoint URL ("Endpoints / Change URL") could be started an arbitrary number of times in parallel. Both write to all matching endpoints, so parallel runs could interfere with each other. Only a single bulk change of each kind may run at a time now, guarded by `SingleRunLock` as well.
 * (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.
   See [#519](https://github.com/phax/phoss-smp/pull/519) - thx @vinit-thummar
 * (MongoDB) Fixed that `ISMPServiceGroupManager.getAllSMPServiceGroupIDs ()` returned the owner IDs instead of the Service Group IDs, because the wrong BSON field (`ownerid` instead of `id`) was read.
@@ -26,6 +44,11 @@ v8.2.1 - work in progress
   See [#524](https://github.com/phax/phoss-smp/pull/524) - thx @vinit-thummar
 * (MongoDB) Fixed that the audit entries created when deleting a Transport Profile used the object type `smpredirect` instead of `smp.transport.profile`.
   See [#523](https://github.com/phax/phoss-smp/pull/523) - thx @vinit-thummar
+* (MongoDB) Fixed that security operations that don't change anything reported `EChange.CHANGED` instead of `EChange.UNCHANGED`, because the last-modification fields were always written and therefore MongoDB always reported a modified document.
+  This affected deleting an already deleted object, undeleting a non-deleted object, assigning a User or a Role to a User Group it is already assigned to, and unassigning a User or a Role that is not assigned. Besides the wrong return value, the modification metadata was rewritten and the success callbacks were invoked for these no-ops. The behaviour now matches the XML and SQL backends.
+  Added the new protected method `AbstractBusinessObjectManagerMongoDB.genericUpdateOne (String, Bson, Bson)` taking an additional filter, so that each state transition stays atomic.
+  See [#530](https://github.com/phax/phoss-smp/pull/530) - thx @vinit-thummar
+* (MongoDB) Added `LongRunningJobResultManagerMongoDB.deleteResult (String)`, implementing the new method of the ph-oton interface `ILongRunningJobResultManager`.
 * (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`. The runtime image stays `tomcat:10.1-jre25`.
   See [#517](https://github.com/phax/phoss-smp/pull/517) - thx @gregjotau
 * (Docker) The Docker README now mentions, that the SQL image contains the JDBC drivers of all supported databases (roughly 20 MB in `WEB-INF/lib`) and that the unused drivers may be deleted in downstream images
