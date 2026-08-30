@@ -1,10 +1,31 @@
 # Releases
 
-v8.2.1 - work in progress
+v8.x - work in progress
+* Added server side pagination, sorting and searching for the lists of Service Groups, Endpoints, Redirects, Business Cards and Participant Migrations as well as for the public participant list, so that a large SMP no longer sends all rows to the browser and no longer loads all entities into memory to render a single page.
+  Based on [#526](https://github.com/phax/phoss-smp/pull/526) - thx @vrbyjimmy - with a reworked API. See [#525](https://github.com/phax/phoss-smp/issues/525) and [#535](https://github.com/phax/phoss-smp/issues/535).
+  The paged manager methods take a single `IPagingSpec` parameter (start index, maximum count and the fields to sort by; new in ph-commons 12.4.0) plus the search text, instead of positional index and count parameters, so that the API does not need to be extended for every additional paging or sorting aspect.
+* Added the new interface `ISMPTableColumn` and one implementing enum per domain object - `ESMPServiceGroupColumn`, `ESMPServiceInformationColumn`, `ESMPRedirectColumn`, `ESMPBusinessCardColumn` and `ESMPParticipantMigrationColumn`.
+  Such a column ties the column shown in the UI to the SQL columns, to the MongoDB fields and to an in-memory `Comparator`, so that the four cannot drift apart, and it declares whether the column may be sorted and whether the global search covers it.
+  The column ID is the field name used in a sort field, and it is the only field name a client may refer to: unknown or non-sortable field names are ignored instead of being passed on, so that a forged sort field can never reach the SQL statement. If no sort field remains, the first column of the enum is used, so that consecutive page requests return disjunct results.
+  `SMPTableColumnHelper` contains the backend independent resolution and the in-memory implementation, which is the reference behaviour all native backend implementations comply to.
+* The SQL and the MongoDB backend now also apply the **search** natively, instead of falling back to loading all entities into memory. The search text is always passed as a prepared statement parameter respectively as a quoted regular expression, and `LIKE` wildcards (`%` and `_`) contained in the search text are escaped, so that they are matched literally.
+  Added `SMPJDBCQueryHelper` (SQL) and `SMPMongoQueryHelper` (MongoDB) for that; the database specific `ORDER BY` and `LIMIT`/`OFFSET` rendering comes from ph-db 8.4.2.
+  The XML backend uses the new `getAllPaged (...)` of the ph-commons map based DAO.
+* **Incompatible change**: the manager methods `getAllSMPServiceGroups (int, int)`, `getAllSMPServiceGroups (String, int, int)` and their counterparts for Service Information, Redirects and Business Cards were replaced by a single `getAll... (IPagingSpec, String)`. The static `isMatchingSearchText (...)` methods of the four manager interfaces and the classes `SMPPagingHelper` and `SMPJDBCPagingHelper` were removed - their behaviour now lives in `ISMPTableColumn` respectively in ph-commons and ph-db.
+
+v8.3.0 - 2026-08-30
 * Updated to Flyway 13.4.0
 * Updated to the MongoDB driver 5.10.0
 * Updated to protobuf 4.36.0
-* Updated to ph-oton 10.4.0 and ph-oton-bootstrap5 0.9.3
+* Updated to ph-commons 12.4.0, ph-oton 10.4.0 and ph-oton-bootstrap5 0.9.3
+* Improved the Content Security Policy of the management UI.
+  Removed `'self'` from `script-src`, because with `'strict-dynamic'` present all host and scheme sources are ignored by the browser anyway, and removed it from `style-src-attr`, where only `'unsafe-inline'` and hashes are meaningful. Both were inert and only implied a fallback that does not exist.
+  Added `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `object-src 'none'`. Note that `form-action` and `frame-ancestors` do not fall back to `default-src`, so they were previously not set at all.
+* The CSP violation reporting now also uses the Reporting API next to the deprecated `report-uri`: the policy contains a `report-to` directive and the new `Reporting-Endpoints` HTTP response header names the very same endpoint.
+  The report URI now carries the menu item ID of the page and the SMP build version as query parameters, so that a report can be attributed to a page without having to guess from the report body. Both values are non-sensitive - the policy is readable by everybody loading the page and is echoed back in every report.
+  Reports that are caused by browser internal code or by browser extensions - recognizable by a "source-file" that is not an `http(s)` URL - are now classified as noise. They are still logged, but no longer raise an internal error, so that real violations are not drowned out any more.
+* (SQL) Added the new database migration `V35` that adds the nullable column `job_type varchar(100)` and the index `IX_smp_long_running_job_jt` to the table `smp_long_running_job`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  The column is written by the `LongRunningJobResultManagerJDBC` of ph-oton 10.4.0 - without it, storing a long running job result fails. Job results created before this version keep an empty job type and therefore never match a job type filter
 * Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
   Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
   See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
@@ -32,6 +53,14 @@ v8.2.1 - work in progress
   Added the new class `ServiceGroupExportJob`.
   Note: the REST export APIs are unchanged and still return the export data directly in the HTTP response.
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* Added the new secure page "Service Groups / Export data" that lists the previously created Service Group exports and allows to download them.
+  The download is addressed by the ID of the long running job that created the export - never by a file name or a path. The resolved file must additionally be an existing regular file located directly in the `servicegroup-export` directory and follow the export file naming, so that no other file of the server can be retrieved through this page. The check is done on the canonical paths, so `..` path elements and symbolic links cannot be used to escape the export directory.
+  Added the new method `ServiceGroupExportJob.getValidExportFile (File)` and the new menu item ID `CMenuSecure.MENU_SERVICE_GROUPS_EXPORT_DATA`.
+  See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* Created Service Group export files are now deleted after a configurable retention period. The new configuration property `smp.export.retention.days` defaults to `30` days; `0` or a negative value keeps the files forever. Outdated files - and the long running job results referring to them - are removed by a new scheduled job that runs once a day at 02:00, and additionally whenever a new export is started.
+  Added the new class `ServiceGroupExportPurgeJob`, the new method `ServiceGroupExportJob.purgeOldExportFiles ()` and the new method `SMPServerConfiguration.getExportRetentionDays ()`.
+  This is the first scheduled job of phoss SMP - it shows up on the page "Administration / Application Information / Scheduled Actions".
+  See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
 * Fixed that the action "Update all Business Cards in the Directory" could be started an arbitrary number of times in parallel, because only a hint was shown but the button was never disabled. Only a single push may run at a time now, guarded by the same `SingleRunLock` class.
 * Fixed that the bulk changes of the endpoint certificate ("Endpoints / Change Certificate") and of the endpoint URL ("Endpoints / Change URL") could be started an arbitrary number of times in parallel. Both write to all matching endpoints, so parallel runs could interfere with each other. Only a single bulk change of each kind may run at a time now, guarded by `SingleRunLock` as well.
 * (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.
@@ -48,7 +77,8 @@ v8.2.1 - work in progress
   This affected deleting an already deleted object, undeleting a non-deleted object, assigning a User or a Role to a User Group it is already assigned to, and unassigning a User or a Role that is not assigned. Besides the wrong return value, the modification metadata was rewritten and the success callbacks were invoked for these no-ops. The behaviour now matches the XML and SQL backends.
   Added the new protected method `AbstractBusinessObjectManagerMongoDB.genericUpdateOne (String, Bson, Bson)` taking an additional filter, so that each state transition stays atomic.
   See [#530](https://github.com/phax/phoss-smp/pull/530) - thx @vinit-thummar
-* (MongoDB) Added `LongRunningJobResultManagerMongoDB.deleteResult (String)`, implementing the new method of the ph-oton interface `ILongRunningJobResultManager`.
+* (MongoDB) Added `LongRunningJobResultManagerMongoDB.deleteResult (String)` and `forEachJobResult (String, Consumer)`, implementing the new methods of the ph-oton interface `ILongRunningJobResultManager`.
+  The job type of a long running job is now stored in the new BSON field `job_type` (incl. an index on it), so that job results can be queried per job type. Documents written by previous versions have no `job_type` field and therefore never match a job type filter - they are still returned when querying without a filter.
 * (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`. The runtime image stays `tomcat:10.1-jre25`.
   See [#517](https://github.com/phax/phoss-smp/pull/517) - thx @gregjotau
 * (Docker) The Docker README now mentions, that the SQL image contains the JDBC drivers of all supported databases (roughly 20 MB in `WEB-INF/lib`) and that the unused drivers may be deleted in downstream images

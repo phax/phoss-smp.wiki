@@ -36,7 +36,7 @@ The HTTP header `Authorization` MUST be used with the `Bearer` scheme like shown
 Authorization: Bearer your-token-here
 ```
 
-Since v8.2.1 the scheme name is matched case-insensitively (as required by RFC 9110 section 11.1), so `bearer` and `BEARER` are accepted as well. The token value itself is always case-sensitive.
+Since v8.3.0 the scheme name is matched case-insensitively (as required by RFC 9110 section 11.1), so `bearer` and `BEARER` are accepted as well. The token value itself is always case-sensitive.
 
 #### Basic Auth [old-style]
 
@@ -346,7 +346,7 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
 This set of REST APIs was introduced in v5.6.0 to improve ease of data handling.
 
-Note: since v8.2.1 only a single Service Group export may run at a time, because exporting all Service Groups of a large SMP is memory intensive. This applies to `GET /exchange/export/all/xml/v1`, to `GET /exchange/export/byowner/{UserId}/xml/v1` and to the "Export" page of the management UI. The export of a single Service Group and the outbound migration export are not affected.
+Note: since v8.3.0 only a single Service Group export may run at a time, because exporting all Service Groups of a large SMP is memory intensive. This applies to `GET /exchange/export/all/xml/v1`, to `GET /exchange/export/byowner/{UserId}/xml/v1` and to the "Export" page of the management UI. The export of a single Service Group and the outbound migration export are not affected.
 
 * Export Service Groups
   * `GET /exchange/export/all/xml/v1`
@@ -358,7 +358,7 @@ Note: since v8.2.1 only a single Service Group export may run at a time, because
     <br>*Output*: SMP export XML
     <br>*Error codes*:
       * `403` if the authentication header is missing or ill-formed
-      * `503` if another Service Group export is currently running (since v8.2.1). The response contains a `Retry-After` HTTP header.
+      * `503` if another Service Group export is currently running (since v8.3.0). The response contains a `Retry-After` HTTP header.
 
   * `GET /exchange/export/byowner/{UserId}/xml/v1`
     <br>*Description*: Export all Service Groups owned by the specified user to XML format v1.
@@ -373,7 +373,7 @@ Note: since v8.2.1 only a single Service Group export may run at a time, because
     <br>*Error codes*:
       * `403` if the authentication header is missing or ill-formed
       * `403` if `{UserId}` does not match the user from authentication
-      * `503` if another Service Group export is currently running (since v8.2.1). The response contains a `Retry-After` HTTP header.
+      * `503` if another Service Group export is currently running (since v8.3.0). The response contains a `Retry-After` HTTP header.
 
   * `GET /exchange/export/specific/{ServiceGroupId}/xml/v1`
     <br>*Description*: Export the specific Service Group to XML format v1.
