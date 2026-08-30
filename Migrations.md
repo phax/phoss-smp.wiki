@@ -1,5 +1,48 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.2 to 8.3
+
+The REST API paths, the data models and the identifier handling are unchanged.
+The XML and the MongoDB backend need no data migration; the SQL backend runs one automatic Flyway migration (see below).
+
+## General
+
+* The Service Group export of the management UI ("Service Groups / Export") is now executed as a **background job** instead of being a direct download.
+  Pressing "Export all Service Groups" returns immediately, and the created file is downloaded from the new page "Service Groups / Export data". The state of a running export is additionally visible on the page "Administration / Application Information / Long running jobs".
+  The export files are written to the new directory `servicegroup-export` below the configured `webapp.datapath`. Make sure that this location is writable and has enough free disk space for a full export.
+* New optional configuration property `smp.export.retention.days`, defaulting to `30` days. Created export files older than that - and the long running job results referring to them - are deleted again. Use `0` or a negative value to keep the files forever.
+  The deletion is performed by a new scheduled job that runs once a day at 02:00, and additionally whenever a new export is started. It is the first scheduled job of phoss SMP and shows up on the page "Administration / Application Information / Scheduled Actions".
+  See the [Configuration](Configuration#backend) page for details.
+* **REST API behaviour change**: only a single full export may run at a time now. If one is already running, `GET /exchange/export/all/xml/v1` and `GET /exchange/export/byowner/{UserId}/xml/v1` return HTTP 503 (Service Unavailable) with a `Retry-After: 60` HTTP header instead of starting another one. Scripted clients should handle that response.
+  `GET /exchange/export/specific/{ServiceGroupId}/xml/v1` and the outbound migration export are not affected. The returned XML itself is unchanged.
+  Similarly, the action "Update all Business Cards in the Directory" and the bulk changes "Endpoints / Change Certificate" and "Endpoints / Change URL" can no longer be started multiple times in parallel from the management UI.
+* If you run phoss SMP behind a reverse proxy using `smp.publicurl.mode = forwarded-header` or `smp.publicurl.mode = x-forwarded-header`, **the generated URLs may change**, because three port handling bugs were fixed: a non-default port in the `Forwarded` HTTP header was dropped, the port of the incoming request was never used as a fallback, and a port contained in `X-Forwarded-Host` was emitted twice next to `X-Forwarded-Port`. Bracketed IPv6 host literals like `[2001:db8::1]:8443` are now split correctly as well.
+  After the upgrade, verify the URLs returned by a `GET /{ServiceGroupId}`. If you set `smp.publicurl` explicitly, nothing changes for you.
+  See the [Configuration](Configuration#backend) page for the description of the modes.
+* If the Content Security Policy is enabled (`csp.enabled`, the default), the management UI now additionally sends `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'` and `object-src 'none'`.
+  This means the management UI **can no longer be embedded in an `<iframe>`** - e.g. inside a company portal. If you need that, the policy must be adopted.
+  See the [Security](Security) page for details.
+* The relaxed TLS hostname verification for the SML management service is now only applied, if the host of the SML management service URL is exactly `localhost` or `127.0.0.1`. Previously any URL merely *containing* the text "localhost" disabled the TLS hostname verification.
+  Test setups that used a host name like `localhost.example.org` therefore now require a certificate that matches the host name.
+* The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (`bearer`, `BEARER`, ...), as required by RFC 9110. The token value itself is used unchanged, so existing clients keep working.
+
+## SQL backend
+
+* The new database migration `V35` is applied automatically at startup. It adds the nullable column `job_type varchar(100)` and the index `IX_smp_long_running_job_jt` to the table `smp_long_running_job`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V35` is applied before starting - without the column, storing a long running job result (as done by the new Service Group export) fails.
+  Long running job results created before this version keep an empty job type and therefore never match a job type filter.
+
+## XML backend
+
+Nothing to do.
+
+## MongoDB backend
+
+* Four indexes are now created on the collection `smp-serviceinfo` at startup: `id`, `sgid`, `processes.endpoints.endpointreference` and `processes.endpoints.transportprofile`. On a large installation the **first** startup after the upgrade therefore takes noticeably longer, while the indexes are built. Subsequent startups are unaffected.
+* The pages "Endpoints / Change URL" and "Endpoints / Change Certificate" now evaluate the endpoint usage inside MongoDB, using aggregations that are allowed to use disk. Note that MongoDB Atlas shared tier clusters (M0, M2 and M5) may not support that option.
+* **The REST API `GET /servicegroupids/all` returns different data now**: it previously returned the owner IDs instead of the Service Group IDs. The same bug affected the Service Group import and the pages "Endpoints (Tree view)" and "Tasks/Problems". If you built on the previous - wrong - output, your client needs to be adapted.
+* The deprecation state of a Transport Profile is now stored in the BSON field `state` instead of the obsolete field `deprecated`, so that a changed state is no longer silently lost. Existing data is still read correctly, so no action is required.
+
 # Upgrade from 8.1 to 8.2
 
 The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8).
