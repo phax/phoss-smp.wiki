@@ -4,6 +4,8 @@ It MUST be accessed with HTTP GET and the trailing slash is important.
 The optional URL parameter `disable-long-running` of type boolean (since v5.4.0) can be used to explicitly disable the execution of all long running actions in the status determination (such as the database connection status).
 The response is a UTF-8 encoded JSON document with MIME type `application/json`.
 
+**Note:** the status API is meant for diagnostics and it always answers HTTP 200 - also if a backend specific check like `smp.sql.db.connection-possible` reports an unusable dependency. To let an orchestrator decide whether the SMP may receive traffic, use the [[Readiness API]] at `/smp-ready` instead.
+
 The status API can be disabled via the [[Configuration]] parameter `smp.status.enabled`.
 If it is disabled, still a JSON is returned but with the constant output `{ "status.enabled": false }`. 
 

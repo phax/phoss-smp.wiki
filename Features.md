@@ -32,4 +32,5 @@ The phoss SMP server provides the following features:
 * Manage SMP users and user groups via the GUI
 * Perform all kind of monitoring activities
     * Status API to query the most crucial settings 
+    * Readiness API to check if the configured backend can currently serve requests
  

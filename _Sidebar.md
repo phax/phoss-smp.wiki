@@ -7,6 +7,7 @@
 * [[Features]]
   * [[REST API]]
   * [[Status API]]
+  * [[Readiness API]]
   * [[Custom Properties]]
 * [[Configuration]]
   * [[Certificate setup]]
