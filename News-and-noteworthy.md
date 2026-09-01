@@ -1,6 +1,7 @@
 # Releases
 
-v8.x - work in progress
+v8.4.0 - work in progress
+* Updated to the MongoDB driver 5.11.0
 * Added server side pagination, sorting and searching for the lists of Service Groups, Endpoints, Redirects, Business Cards and Participant Migrations as well as for the public participant list, so that a large SMP no longer sends all rows to the browser and no longer loads all entities into memory to render a single page.
   Based on [#526](https://github.com/phax/phoss-smp/pull/526) - thx @vrbyjimmy - with a reworked API. See [#525](https://github.com/phax/phoss-smp/issues/525) and [#535](https://github.com/phax/phoss-smp/issues/535).
   The paged manager methods take a single `IPagingSpec` parameter (start index, maximum count and the fields to sort by; new in ph-commons 12.4.0) plus the search text, instead of positional index and count parameters, so that the API does not need to be extended for every additional paging or sorting aspect.
@@ -75,6 +76,12 @@ v8.3.0 - 2026-08-30
   Added the new class `ServiceGroupExportPurgeJob`, the new method `ServiceGroupExportJob.purgeOldExportFiles ()` and the new method `SMPServerConfiguration.getExportRetentionDays ()`.
   This is the first scheduled job of phoss SMP - it shows up on the page "Administration / Application Information / Scheduled Actions".
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
+* Fixed that the Service Group Import logged the failure to create a Redirect as a "success" entry of the import summary, so that the message "Error creating the new Redirect" showed up among the successful actions. The error counter was incremented correctly all the time.
+  Additionally the Service Group Export now logs "Now exporting Business Cards" instead of the misleading "Now exporting business groups".
+  See [#532](https://github.com/phax/phoss-smp/pull/532) - thx @vinit-thummar
+* (SQL) Fixed that `ISMPBusinessCardManager.containsSMPBusinessCardOfID (...)` returned `false` for every Business Card that has more than one business entity, because the number of rows of the table `smp_bce` - which holds one row per business entity - was compared to exactly `1` instead of being checked for at least `1`.
+  As a consequence the REST API `POST /businesscard/{ServiceGroupId}/push` rejected such a participant with "has no BusinessCard on this SMP", and - if the Directory integration with automatic update is enabled - the Directory was not informed when a Service Information of such a participant was created or changed.
+  See [#531](https://github.com/phax/phoss-smp/pull/531) - thx @vinit-thummar
 * Fixed that the action "Update all Business Cards in the Directory" could be started an arbitrary number of times in parallel, because only a hint was shown but the button was never disabled. Only a single push may run at a time now, guarded by the same `SingleRunLock` class.
 * Fixed that the bulk changes of the endpoint certificate ("Endpoints / Change Certificate") and of the endpoint URL ("Endpoints / Change URL") could be started an arbitrary number of times in parallel. Both write to all matching endpoints, so parallel runs could interfere with each other. Only a single bulk change of each kind may run at a time now, guarded by `SingleRunLock` as well.
 * (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.

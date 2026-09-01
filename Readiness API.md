@@ -1,4 +1,4 @@
-The readiness API was introduced in v8.3.1 upon [request #529](https://github.com/phax/phoss-smp/issues/529).
+The readiness API was introduced in v8.4.0 upon [request #529](https://github.com/phax/phoss-smp/issues/529).
 It adds the relative URL `/smp-ready` to the SMP server to query whether the SMP can currently serve requests using its configured backend.
 It MUST be accessed with HTTP GET.
 

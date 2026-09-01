@@ -55,7 +55,8 @@ Currently no such properties exist
 ## SQL backend specific properties
 
 * **`smp.sql.target-database`** (since 5.3.0-RC5) - the configured database system (MySQL, PostgreSQL, ...)
-* **`smp.sql.db.connection-possible`** (since 5.4.0) - `true` if the database connection can currently be established, `false` if not
+* **`smp.sql.db.connection-possible`** (since 5.4.0) - `true` if the database connection can currently be established, `false` if not.
+  Since v8.4.0 the received connection is additionally validated, so that a database that became unusable after the connection was put into the pool is detected as well - the connection pool itself hands out pooled connections unvalidated, as long as `jdbc.pooling.test-on-borrow` is disabled (which is the default)
 
 ## XML backend specific properties
 
