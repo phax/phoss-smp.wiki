@@ -48,7 +48,6 @@ Additionally the following [[Configuration]] properties are deemed to be securit
 Frontend related:
 * `global.debug` - set to `false` for less logging
 * `global.debugjaxws` - set to `false` for less logging
-* `webapp.startpage.participants.none` - set this to `true` to disable the listing of all maintained participant identifiers
 * `webapp.public.login.enabled` (until v7.2.6) - set this to `false` to disable the display of the "Login" button in the public part
 * `webapp.security.login.errordetails` (since v6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.)
 * `webapp.page.admin.monitoring.sessions.disabled` (since v6.0.0) - set this to `true`
