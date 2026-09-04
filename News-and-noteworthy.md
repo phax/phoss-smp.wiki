@@ -2,6 +2,7 @@
 
 v8.4.0 - work in progress
 * Updated to the MongoDB driver 5.11.0
+* Updated to ph-oton 10.5.0, ph-oton-bootstrap5 0.9.4, peppol-shared-ui 0.10.1 and phoss-directory 0.17.1
 * Added server side pagination, sorting and searching for the lists of Service Groups, Endpoints, Redirects, Business Cards and Participant Migrations, so that a large SMP no longer sends all rows to the browser and no longer loads all entities into memory to render a single page.
   Based on [#526](https://github.com/phax/phoss-smp/pull/526) - thx @vrbyjimmy - with a reworked API. See [#525](https://github.com/phax/phoss-smp/issues/525) and [#535](https://github.com/phax/phoss-smp/issues/535).
   The paged manager methods take a single `IPagingSpec` parameter (start index, maximum count and the fields to sort by; new in ph-commons 12.4.0) plus the search text, instead of positional index and count parameters, so that the API does not need to be extended for every additional paging or sorting aspect.
@@ -48,6 +49,13 @@ v8.4.0 - work in progress
   Only the length of the columns is changed - no column is added, removed or renamed, and the nullability stays as it was, so existing data is preserved. See the [Migrations](Migrations) page for details.
 * Migrated the MongoDB implementation of the system message to the new ph-oton 10.5.0 API. `SystemMessageManagerMongoDB` now implements `ISystemMessageManager.getSystemMessageData ()` and returns the message type, the last update date time and the message text from a single MongoDB read, instead of implementing the deprecated single field getters `getLastUpdateDT ()`, `getMessageType ()`, `getSystemMessage ()` and `hasSystemMessage ()` - each of which read the document on its own.
   The two migrations that copy the system message from the XML file to the SQL respectively the MongoDB backend read it via `getSystemMessageData ()` as well.
+  Added the test `SystemMessageManagerMongoDBTest`.
+* REST API requests that authenticate via HTTP Basic Auth or a Bearer token are now recorded in the **audit log with the ID of the authenticated user**. Previously they were recorded as `$GUEST$`, because a REST request is deliberately not logged into a UI session and the audit therefore saw no current user at all.
+  Based on [#538](https://github.com/phax/phoss-smp/pull/538) - thx @vinit-thummar. See [#238](https://github.com/phax/phoss-smp/issues/238).
+  After the credentials were validated successfully, `SMPUserManagerPhoton.validateUserCredentials (...)` remembers the user ID in the new ph-oton 10.5.0 class `RequestUserIDProvider`, which keeps it in the request scope only. A REST request therefore still creates no HTTP session, and the remembered user ID can neither leak into a subsequent request nor replace the session user of an existing UI login.
+  The MongoDB audit manager now resolves the current user via `GlobalUserIDProvider.getCurrentUserID ()`, which prefers the request user over the session user of the `LoggedInUserManager`. The XML and the SQL backend use the ph-oton default provider, which behaves the same way.
+  Added the tests `SMPAPIUserIDTest` - covering Basic Auth, Bearer token, invalid credentials, that no session is created and that the identity does not leak into the next request - and `AuditUserInterfaceTest`, which performs real authenticated HTTP requests against the SQL backend and verifies the persisted audit rows.
+* `SMPApplicationXServletHandler.handleRequest (...)` now declares `throws Exception` instead of `throws IOException, ServletException`, matching the changed signature of `AbstractApplicationXServletHandler` of ph-oton 10.5.0.
 
 v8.3.0 - 2026-08-30
 * Updated to Flyway 13.4.0
