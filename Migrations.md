@@ -1,5 +1,15 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.3 to 8.4
+
+## SQL backend
+
+* The new database migration `V36` is applied automatically at startup. It changes the columns `creationuserid`, `lastmoduserid` and `deleteuserid` of the tables `smp_secrole`, `smp_secuser`, `smp_secusergroup` and `smp_secusertoken` as well as the column `userid` of the table `smp_audit` from `varchar(20)` to `varchar(45)`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  All user IDs are limited to 45 characters that way, matching the `id` columns of the security tables, which were `varchar(45)` from the beginning.
+  Only the length of the columns is changed - no column is added, removed or renamed, and the nullability stays as it was, so existing data is preserved and no application change is required.
+  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V36` is applied before starting.
+  Note for DB2: all columns of a table are changed in a single `ALTER TABLE` statement, and every changed table is reorganized afterwards via `SYSPROC.ADMIN_CMD('REORG TABLE ...')`, because DB2 puts a table into reorg pending state after such a change.
+
 # Upgrade from 8.2 to 8.3
 
 The REST API paths, the data models and the identifier handling are unchanged.
