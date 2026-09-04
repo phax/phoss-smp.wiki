@@ -46,6 +46,8 @@ v8.4.0 - work in progress
 * Added the new database migration `V36` for the SQL backend. It changes the columns `creationuserid`, `lastmoduserid` and `deleteuserid` of the tables `smp_secrole`, `smp_secuser`, `smp_secusergroup` and `smp_secusertoken` as well as the column `userid` of the table `smp_audit` from `varchar(20)` to `varchar(45)`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
   All user IDs are limited to 45 characters now, so that a user ID created by `GlobalIDFactory` - which may be up to `GlobalIDFactory.STRING_ID_MAX_LENGTH` (40) characters long - fits into every column referring to a user. Previously only the `id` columns of the security tables were `varchar(45)`, whereas the columns referring to the creating, the modifying and the deleting user as well as the executing user of an audit item were `varchar(20)`.
   Only the length of the columns is changed - no column is added, removed or renamed, and the nullability stays as it was, so existing data is preserved. See the [Migrations](Migrations) page for details.
+* Migrated the MongoDB implementation of the system message to the new ph-oton 10.5.0 API. `SystemMessageManagerMongoDB` now implements `ISystemMessageManager.getSystemMessageData ()` and returns the message type, the last update date time and the message text from a single MongoDB read, instead of implementing the deprecated single field getters `getLastUpdateDT ()`, `getMessageType ()`, `getSystemMessage ()` and `hasSystemMessage ()` - each of which read the document on its own.
+  The two migrations that copy the system message from the XML file to the SQL respectively the MongoDB backend read it via `getSystemMessageData ()` as well.
 
 v8.3.0 - 2026-08-30
 * Updated to Flyway 13.4.0
