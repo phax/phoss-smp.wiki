@@ -1,5 +1,17 @@
 # Releases
 
+v8.4.1 - 2026-09-04
+* (SQL) Fixed that the SMP did not start up if a database migration alters the audit table `smp_audit` itself - as the new migration `V36` of v8.4.0 does. The audit item `sql-migration-success` is written from the Flyway `AFTER_EACH_MIGRATE` callback, which runs inside the still open transaction of the migration, whereas the `INSERT` of the audit item uses its own connection - so the insert waited for the table lock held by exactly that transaction, and the transaction waited for the callback to return.
+  The audit item is therefore now written asynchronously, so that the migration can commit and release the lock.
+  This was reported for PostgreSQL.
+  Based on [#544](https://github.com/phax/phoss-smp/pull/544) - thx @vrbyjimmy. See [#543](https://github.com/phax/phoss-smp/issues/543).
+* (SQL) Fixed that the global search of the Business Card list did not find Business Cards with multilingual names.
+  An entity with a single unlabelled name is stored in the column `name`, whereas an entity with multiple names or with a language labelled name is stored in the JSON column `names` and leaves `name` empty - and `ESMPBusinessCardColumn.NAME` only searched the former. It now searches both columns, so that the SQL backend finds the same Business Cards as the XML and the MongoDB backend, which already searched all entity names.
+  Based on [#542](https://github.com/phax/phoss-smp/pull/542) - thx @vinit-thummar
+* (MongoDB) Fixed that the case insensitive lookup of a user by email address also matched substrings, so that e.g. `sermgr@smp.localhost` returned the user with the email address `usermgr@smp.localhost`.
+  The regular expression used for the comparison is now anchored at both ends, so that `UserManagerMongoDB.getUserOfEmailAddressIgnoreCase (String)` requires an exact match, as the XML and the SQL user manager do.
+  Based on [#541](https://github.com/phax/phoss-smp/pull/541) - thx @vinit-thummar
+
 v8.4.0 - 2026-09-04
 * Updated to the MongoDB driver 5.11.0
 * Updated to ph-oton 10.5.0, ph-oton-bootstrap5 0.9.4, peppol-shared-ui 0.10.1 and phoss-directory 0.17.1
