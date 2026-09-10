@@ -85,6 +85,12 @@ URL - and existing enrollments are not enforced on login. The enrollments are re
 disabling the property is a safe way out if something goes wrong, and re-enabling it makes all
 previous enrollments effective again.
 
+The name the SMP shows up with in the authenticator app is the application title by default, so every phoss SMP
+installation looks the same. Set the [[Configuration]] property `smp.totp.issuer` to something instance specific
+like `SMP smp.example.org` to tell them apart. Note that authenticator apps derive the displayed logo from their own
+catalogue of well known services, so a self-hosted SMP will not get one - the `otpauth://` URI format defines no
+parameter for a logo.
+
 Once enabled, every user can enroll individually under *Administration / Two-factor authentication*:
 
 * A new shared secret is created and displayed both as a QR code and as text for manual entry.

@@ -15,6 +15,9 @@ v8.4.3 - work in progress
 * Added the new configuration property `smp.totp.enabled` to enable the two-factor authentication of the management GUI.
   It defaults to `false`.
 * The [[Status API]] contains the new item `smp.totp.enabled`, reflecting whether the two-factor authentication of the management GUI is enabled.
+* Added the new configuration property `smp.totp.issuer` to define the issuer shown in the authenticator app of a user.
+  It identifies this SMP instance, so that several SMPs can be told apart in the same authenticator app.
+  If it is not set, the application title is used, which is the previous behaviour.
 
 v8.4.2 - 2026-09-06
 * Updated to ph-oton 10.6.0, ph-db 8.5.0, ph-web 11.4.5, peppol-commons 12.10.0, peppol-shared-ui 0.10.2, phoss-directory 0.17.3, Flyway 13.5.0 and Jackson 3.2.2
