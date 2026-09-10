@@ -1,6 +1,6 @@
 # Releases
 
-v8.4.3 - work in progress
+v8.4.3 - 2026-09-10
 * Added support for two-factor authentication (TOTP, RFC 6238) of the management GUI, based on the new library [ph-totp](https://github.com/phax/ph-totp) 2.1.0.
   Based on [#547](https://github.com/phax/phoss-smp/pull/547) - thx @vrbyjimmy.
   See [#295](https://github.com/phax/phoss-smp/issues/295).
