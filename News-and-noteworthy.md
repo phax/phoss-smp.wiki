@@ -1,5 +1,21 @@
 # Releases
 
+v8.4.3 - work in progress
+* Added support for two-factor authentication (TOTP, RFC 6238) of the management GUI, based on the new library [ph-totp](https://github.com/phax/ph-totp) 2.1.0.
+  Based on [#547](https://github.com/phax/phoss-smp/pull/547) - thx @vrbyjimmy.
+  See [#295](https://github.com/phax/phoss-smp/issues/295).
+  The feature is **opt-in** and disabled by default - it must be enabled with the new configuration property `smp.totp.enabled`, and changing that property requires a restart.
+  While it is disabled, the pages *Administration / Two-factor authentication* and *Administration / Two-factor authentication of all users* are not created at all, and existing enrollments are not enforced on login - they are retained though and become effective again as soon as the property is enabled.
+  Each user enrolls individually via a QR code respectively the shared secret as text, and the enrollment only becomes active after it was confirmed with a code from the authenticator app.
+  On confirmation 10 single-use recovery codes are shown once - only their SHA-512 hashes are stored - and a recovery code can be used instead of an authenticator code.
+  Members of the *Administrators* user group can reset the second factor of a single user, for the case that both the authenticator device and the recovery codes were lost.
+  A one-time password can only be used once, because the time slot it was generated for is remembered per user and is checked and stored atomically, and failed attempts are slowed down with an exponential backoff.
+  The enrollments are stored in the configured backend - the new table `smp_sectotp` for SQL (migration `V37`), the collection `smp-user-totp` for MongoDB and the file `smp-user-totp.xml` for the XML backend.
+  See the [[Security]] page for the details.
+* Added the new configuration property `smp.totp.enabled` to enable the two-factor authentication of the management GUI.
+  It defaults to `false`.
+* The [[Status API]] contains the new item `smp.totp.enabled`, reflecting whether the two-factor authentication of the management GUI is enabled.
+
 v8.4.2 - 2026-09-06
 * Updated to ph-oton 10.6.0, ph-db 8.5.0, ph-web 11.4.5, peppol-commons 12.10.0, peppol-shared-ui 0.10.2, phoss-directory 0.17.3, Flyway 13.5.0 and Jackson 3.2.2
 * (SQL) The transaction boundaries of `DBExecutor.performInTransaction` were fixed in ph-db 8.5.0, so that every writing operation of the SQL backend is atomic now.

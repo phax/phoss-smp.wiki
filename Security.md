@@ -64,8 +64,48 @@ Backend related:
 * `smp.rest.auth.errordetails` (since v8.2.0) - set this to `false` to always return the same generic error message on a failed REST API authentication, so that it cannot be determined, whether a specific user exists or not
 * `smp.rest.remote.queryapi.disabled` - set to `true` to avoid that your SMP can be used to DDOS other SMPs
 * `smp.status.enabled` - set to `false` to not allow access to SMP server status information
+* `smp.totp.enabled` (since v8.4.3) - set this to `true` to enable the two-factor authentication of the management GUI. Disabled by default, see below
 * `smpclient.truststore.*` - defines the SMP client public trust store
 
 Directory related:
 * `pdclient.keystore.*` - defines the Directory client secret key store
 * `pdclient.truststore.*` - defines the Directory client public trust store
+
+### Two-factor authentication (TOTP)
+
+Since v8.4.3 the management GUI (`/secure`) can require a second authentication factor, based on
+time-based one-time passwords (TOTP, [RFC 6238](https://datatracker.ietf.org/doc/html/rfc6238)) as
+used by authenticator apps like Google Authenticator, Microsoft Authenticator or FreeOTP.
+The REST API is not affected - it keeps using BasicAuth respectively Bearer tokens.
+
+This is an **opt-in** feature. It is disabled by default and must be enabled explicitly with the
+[[Configuration]] property `smp.totp.enabled = true`. Changing the property requires a restart.
+While it is disabled, the two pages below are not created at all - so they are also not reachable by
+URL - and existing enrollments are not enforced on login. The enrollments are retained though, so
+disabling the property is a safe way out if something goes wrong, and re-enabling it makes all
+previous enrollments effective again.
+
+Once enabled, every user can enroll individually under *Administration / Two-factor authentication*:
+
+* A new shared secret is created and displayed both as a QR code and as text for manual entry.
+* The enrollment only becomes active after the user confirmed it with a code from the authenticator
+  app, so a mistyped secret cannot lock the user out.
+* On confirmation a set of 10 single-use recovery codes is shown **once**. Only their SHA-512 hashes
+  are stored, so they cannot be recovered later - they must be written down at that moment. A
+  recovery code can be entered instead of an authenticator code, and is consumed on use.
+* An enrollment can be disabled again by the user at any time.
+
+Users of the *Administrators* user group additionally get *Administration / Two-factor authentication
+of all users*, which lists all users that started or finished an enrollment and allows resetting the
+second factor of a single user - the way to help a user that lost both the authenticator device and
+the recovery codes.
+
+The parameters are the widely interoperable defaults: SHA-1, 6 digits and a 30 second time period,
+accepting the previous and the next time slot to compensate clock drift. A one-time password can only
+be used once - the time slot it was generated for is remembered per user and codes from that slot or
+an older one are rejected, which is checked and stored atomically so that two parallel logins cannot
+use the same code. Failed attempts are slowed down with an exponential backoff.
+
+The shared secrets are stored in the configured backend - the table `smp_sectotp` for SQL, the
+collection `smp-user-totp` for MongoDB and the file `smp-user-totp.xml` for the XML backend - and
+they are stored unencrypted, so the backend must be protected accordingly.

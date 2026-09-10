@@ -30,6 +30,7 @@ The phoss SMP server provides the following features:
 * View the details of the used SMP certificate
 * Register the SMP at the SML (register, change, delete)
 * Manage SMP users and user groups via the GUI
+* Optional two-factor authentication (TOTP) for the management GUI, including recovery codes (since v8.4.3, opt-in)
 * Perform all kind of monitoring activities
     * Status API to query the most crucial settings 
     * Readiness API to check if the configured backend can currently serve requests

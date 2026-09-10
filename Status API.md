@@ -48,6 +48,13 @@ Here's example output from a development configuration:
 }
 ```
 
+## Core properties added after the example above
+
+The example output above stems from an old development version and does not contain all items that are
+emitted today. Recently added items are:
+
+* **`smp.totp.enabled`** (since v8.4.3) - `true` if the two-factor authentication (TOTP) of the management GUI is enabled via the [[Configuration]] property `smp.totp.enabled`, `false` if it is disabled (which is the default). See the [[Security]] page for details.
+
 ## MongoDB backend specific properties
 
 Currently no such properties exist

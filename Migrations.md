@@ -9,6 +9,10 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
   Only the length of the columns is changed - no column is added, removed or renamed, and the nullability stays as it was, so existing data is preserved and no application change is required.
   If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V36` is applied before starting.
   Note for DB2: all columns of a table are changed in a single `ALTER TABLE` statement, and every changed table is reorganized afterwards via `SYSPROC.ADMIN_CMD('REORG TABLE ...')`, because DB2 puts a table into reorg pending state after such a change.
+* Since v8.4.3 the new database migration `V37` is applied automatically at startup. It creates the new table `smp_sectotp`, which holds the two-factor authentication (TOTP) enrollments of the management GUI users, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  Only a new table is created - no existing table is touched - so nothing needs to be migrated and no reorganization is required.
+  The table stays empty as long as the feature is not enabled via `smp.totp.enabled` and no user enrolled, and it is created independent of that property.
+  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V37` is applied before starting.
 
 # Upgrade from 8.2 to 8.3
 
