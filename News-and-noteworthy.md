@@ -15,6 +15,10 @@ v8.4.3 - work in progress
 * Added the new configuration property `smp.totp.enabled` to enable the two-factor authentication of the management GUI.
   It defaults to `false`.
 * The [[Status API]] contains the new item `smp.totp.enabled`, reflecting whether the two-factor authentication of the management GUI is enabled.
+* Failed validations of the second authentication factor are now throttled per user, via the `LoginThrottlePerIP` of ph-oton, instead of per session.
+  Previously the counter of the exponential backoff was kept in the session only, so that discarding the session cookie reset the delay and left the second factor effectively unthrottled.
+  A dedicated throttle key is used - the user ID with the suffix `-totp` - so that it can neither be reset by rotating the source IP address, nor by the successful login that clears the throttle key of the first factor.
+  Throttling per user is safe for the second factor, because it is only reached after the password was accepted.
 * Added the new configuration property `smp.totp.issuer` to define the issuer shown in the authenticator app of a user.
   It identifies this SMP instance, so that several SMPs can be told apart in the same authenticator app.
   If it is not set, the application title is used, which is the previous behaviour.

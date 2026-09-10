@@ -112,6 +112,46 @@ be used once - the time slot it was generated for is remembered per user and cod
 an older one are rejected, which is checked and stored atomically so that two parallel logins cannot
 use the same code. Failed attempts are slowed down with an exponential backoff.
 
+#### The second factor protects the management GUI only
+
+The second factor guards the `/secure` management GUI. It does **not** guard the REST API, because
+there is no way to prompt for a one-time password on an API call. A user who enabled TOTP therefore
+still has an account whose login name and password grant full write access - creating, changing and
+deleting Service Groups, endpoints and Business Cards - through HTTP Basic Auth.
+
+Enabling TOTP alone does not secure an account against a stolen password. To close that gap, use
+per-user Bearer tokens for all API access, and treat the password of an API-capable user as a
+credential of the same value as before.
+
+#### Storage of the secrets
+
 The shared secrets are stored in the configured backend - the table `smp_sectotp` for SQL, the
-collection `smp-user-totp` for MongoDB and the file `smp-user-totp.xml` for the XML backend - and
-they are stored unencrypted, so the backend must be protected accordingly.
+collection `smp-user-totp` for MongoDB and the file `smp-user-totp.xml` for the XML backend.
+
+They are stored **unencrypted**. The recovery codes are stored as unsalted SHA-512 hashes and cannot
+be recovered, but the TOTP shared secret is the second factor itself - anyone who can read the
+backend can generate valid one-time passwords for every enrolled user indefinitely, without leaving a
+trace in the SMP.
+
+Protect the backend accordingly: restrict the database account and the network path to it, keep the
+`webapp.datapath` directory readable only by the servlet container user for the XML backend, and
+treat database dumps and backups as containing authentication secrets. If a backend is suspected to
+be compromised, reset the enrollment of every user via *Administration / Two-factor authentication of
+all users* - a reset invalidates the old secret and the old recovery codes.
+
+#### Throttling of the second factor
+
+Failed second factor validations are slowed down with an exponential backoff, capped at 30 seconds.
+
+The counter is kept **per user**, using the `LoginThrottlePerIP` of ph-oton under a dedicated key -
+the user ID with the suffix `-totp`. Only a successful second factor of that user clears it.
+
+Three resets that would otherwise be available to an attacker are closed that way. A counter kept in
+the session would be reset by discarding the session cookie. A counter kept per IP address would be
+reset by rotating the source address. And the throttle key of the first factor is cleared on every
+successful login, which an attacker that brute forces the second factor can trigger at will, because
+they know the password by definition - hence the separate key.
+
+Throttling per user is safe here, unlike for the first factor: the second factor is only ever reached
+after the password was accepted, so nobody can drive up the counter of a user whose password they do
+not already have.
