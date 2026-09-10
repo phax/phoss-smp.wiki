@@ -31,8 +31,10 @@ v8.4.2 - 2026-09-06
   Covered are the REST API invocations - the span `photon.api.invoke` plus the instruments `photon.api.invocations` and `photon.api.duration`, where the metric dimension is the path *template* like `/{ServiceGroupId}/services/{DocumentTypeId}` and never the concrete participant ID, the rendering of the UI pages, the AJAX functions including the server side DataTables processing introduced in v8.4.0, the logins, the logouts and the failed login throttling, the asynchronous tasks of the `PhotonWorkerPool` - which is where the automatic Directory updates run since v8.4.0 -, the audit trail, the internal errors and the CSRF checks.
   For the SQL backend additionally every executed statement, every transaction and every connection acquisition (`db.client.operation.duration`, `phdb.jdbc.statements`, `phdb.jdbc.transactions`, `phdb.jdbc.connections`, `phdb.jdbc.connections.active` and `phdb.jdbc.connection.acquire.duration`) as well as the Flyway migration run performed at startup are covered.
   No user ID, no login name, no IP address, no search text and no SQL parameter value is ever used as a metric dimension.
-* peppol-commons 12.10.0 no longer depends on Bouncy Castle, because the provider neutral `ph-security` of ph-commons 12.4.0 is sufficient to load the Peppol trust stores. This does not affect the SMP - Bouncy Castle is still on the class path via `ph-xmldsig`, so a `BCFKS` keystore or truststore (`smp.keystore.type` respectively `smp.truststore.type`) keeps working as before.
-* ph-web 11.4.5 caches the system default trust store - the JRE `cacerts` respectively the one named by `javax.net.ssl.trustStore` - in memory, instead of loading it again for every created HTTP client that has certificate revocation checking enabled. The cache is invalidated automatically if the path, the type, the password, the file modification date or the file size of the trust store changes.
+* peppol-commons 12.10.0 no longer depends on Bouncy Castle, because the provider neutral `ph-security` of ph-commons 12.4.0 is sufficient to load the Peppol trust stores.
+  This does not affect the SMP - Bouncy Castle is still on the class path via `ph-xmldsig`, so a `BCFKS` keystore or truststore (`smp.keystore.type` respectively `smp.truststore.type`) keeps working as before.
+* ph-web 11.4.5 caches the system default trust store - the JRE `cacerts` respectively the one named by `javax.net.ssl.trustStore` - in memory, instead of loading it again for every created HTTP client that has certificate revocation checking enabled.
+  The cache is invalidated automatically if the path, the type, the password, the file modification date or the file size of the trust store changes.
 * The generic parts of the server side pagination introduced in v8.4.0 were extracted into ph-oton 10.6.0 - `ITableColumn`, `SortColumn` and `TableColumnHelper` in the new package `com.helger.photon.core.paging` as well as `DataTablesOnDemandHelper` in ph-oton-datatables - and the SMP uses them now.
   The SMP classes `SMPSortColumn`, `SMPTableColumnHelper` and `SMPDataTablesOnDemand` were therefore removed, and `ISMPTableColumn` extends `ITableColumn` and only adds the mapping onto the SQL columns and the MongoDB fields.
   The column enums of the domain objects - like `ESMPServiceGroupColumn` - follow the ph-oton contract now: `getValueProvider ()` was replaced by `getSearchValueProvider ()`, which returns `null` if the column is not searchable, and by `getComparator ()`, which returns `null` if the column is not sortable, so that `isSearchable ()` and `isSortable ()` are derived from them instead of being declared separately.
@@ -43,9 +45,11 @@ v8.4.1 - 2026-09-04
     The audit item `sql-migration-success` is written from the Flyway `AFTER_EACH_MIGRATE` callback, which runs inside the still open transaction of the migration, whereas the `INSERT` of the audit item uses its own connection - so the insert waited for the table lock held by exactly that transaction, and the transaction waited for the callback to return.
   The audit item is therefore now written asynchronously, so that the migration can commit and release the lock.
   This was reported for PostgreSQL.
-  Based on [#544](https://github.com/phax/phoss-smp/pull/544) - thx @vrbyjimmy. See [#543](https://github.com/phax/phoss-smp/issues/543).
+  Based on [#544](https://github.com/phax/phoss-smp/pull/544) - thx @vrbyjimmy.
+  See [#543](https://github.com/phax/phoss-smp/issues/543).
 * (SQL) Fixed that the global search of the Business Card list did not find Business Cards with multilingual names.
-  An entity with a single unlabelled name is stored in the column `name`, whereas an entity with multiple names or with a language labelled name is stored in the JSON column `names` and leaves `name` empty - and `ESMPBusinessCardColumn.NAME` only searched the former. It now searches both columns, so that the SQL backend finds the same Business Cards as the XML and the MongoDB backend, which already searched all entity names.
+  An entity with a single unlabelled name is stored in the column `name`, whereas an entity with multiple names or with a language labelled name is stored in the JSON column `names` and leaves `name` empty - and `ESMPBusinessCardColumn.NAME` only searched the former.
+  It now searches both columns, so that the SQL backend finds the same Business Cards as the XML and the MongoDB backend, which already searched all entity names.
   Based on [#542](https://github.com/phax/phoss-smp/pull/542) - thx @vinit-thummar
 * (MongoDB) Fixed that the case insensitive lookup of a user by email address also matched substrings, so that e.g. `sermgr@smp.localhost` returned the user with the email address `usermgr@smp.localhost`.
   The regular expression used for the comparison is now anchored at both ends, so that `UserManagerMongoDB.getUserOfEmailAddressIgnoreCase (String)` requires an exact match, as the XML and the SQL user manager do.
@@ -64,49 +68,77 @@ v8.4.0 - 2026-09-04
   If no sort field remains, the first column of the enum is used, so that consecutive page requests return disjunct results.
   `SMPTableColumnHelper` contains the backend independent resolution and the in-memory implementation, which is the reference behaviour all native backend implementations comply to.
 * The four paged list pages - the secure Service Groups, Endpoints, Redirects and Business Cards lists - now use the DataTables server side mode `ON_DEMAND` of ph-oton 10.4.0, so that the paging, the sorting and the search field of DataTables itself drive the server side query.
-  Previously every DataTables kept a rendered copy of the whole table in the session (mode `PRERENDERED`), and the client side sorting therefore only sorted the rows of the currently displayed page. Now every AJAX request queries only the rows of the requested page from the respective manager, and nothing is kept in the session.
-  Each page registers its own AJAX function - via the new class `SMPDataTablesOnDemand` - that renders the rows of one page. The name of a sortable table column is the ID of the respective `ISMPTableColumn`, so that the column the user clicks is resolved onto the SQL column respectively the MongoDB field. Columns that are derived or that live in child entities - like the number of endpoints of a Service Group or the process ID of an endpoint - are marked as not orderable.
+  Previously every DataTables kept a rendered copy of the whole table in the session (mode `PRERENDERED`), and the client side sorting therefore only sorted the rows of the currently displayed page.
+  Now every AJAX request queries only the rows of the requested page from the respective manager, and nothing is kept in the session.
+  Each page registers its own AJAX function - via the new class `SMPDataTablesOnDemand` - that renders the rows of one page.
+  The name of a sortable table column is the ID of the respective `ISMPTableColumn`, so that the column the user clicks is resolved onto the SQL column respectively the MongoDB field.
+  Columns that are derived or that live in child entities - like the number of endpoints of a Service Group or the process ID of an endpoint - are marked as not orderable.
   Note that on the Endpoints and the Business Cards page the paging happens on Service Information respectively Business Card level, whereas a single row represents a single endpoint respectively a single business entity - so a page may contain more rows than the selected page size.
-* **Incompatible change**: the public start page no longer lists the participants managed by this SMP. It contains a static description of this SMP instead - what an SMP is, that the data is served via the SMP REST API and that phoss SMP is an Open Source solution, including the links to the MPL 2.0 and the Apache 2.0 license - so that it is rendered without a single backend query, no matter how many participants the SMP manages.
+* **Incompatible change**: the public start page no longer lists the participants managed by this SMP.
+  It contains a static description of this SMP instead - what an SMP is, that the data is served via the SMP REST API and that phoss SMP is an Open Source solution, including the links to the MPL 2.0 and the Apache 2.0 license - so that it is rendered without a single backend query, no matter how many participants the SMP manages.
   The link to the source code is only shown if `webapp.public.showsource` is enabled, as in the footer.
   The configuration properties `webapp.startpage.dynamictable`, `webapp.startpage.participants.none` and `webapp.startpage.extensions.show` were removed accordingly, as were the methods `SMPWebAppConfiguration.isStartPageDynamicTable ()`, `isStartPageParticipantsNone ()` and `isStartPageExtensionsShow ()`.
-* The **Endpoint Tree** page is now paged as well and shows 20 service groups per page by default. Previously it loaded every service group and every service information into memory to render the page, which is why the "Tree view" button was hidden for SMPs with more than 1000 service groups - that limit is gone again.
-  A tree is not a DataTables, so the paging is driven by the server side pagination bar of the new class `SMPPagination` instead. It mirrors the layout of a DataTables - the page size selector and the search field above the content, the information on the shown entries and the page links below it - but it is built from plain links and a GET form only, because the Content Security Policy of the application does not allow inline event handlers.
-  The page index, the page size and the search text are request parameters, so that a single page of the tree can be bookmarked. The service information is queried per service group of the current page, instead of in one full scan.
+* The **Endpoint Tree** page is now paged as well and shows 20 service groups per page by default.
+  Previously it loaded every service group and every service information into memory to render the page, which is why the "Tree view" button was hidden for SMPs with more than 1000 service groups - that limit is gone again.
+  A tree is not a DataTables, so the paging is driven by the server side pagination bar of the new class `SMPPagination` instead.
+  It mirrors the layout of a DataTables - the page size selector and the search field above the content, the information on the shown entries and the page links below it - but it is built from plain links and a GET form only, because the Content Security Policy of the application does not allow inline event handlers.
+  The page index, the page size and the search text are request parameters, so that a single page of the tree can be bookmarked.
+  The service information is queried per service group of the current page, instead of in one full scan.
 * The details view of a **Service Group** now also shows all Document Types, Processes and Endpoints as well as all Redirects assigned to it - previously it only showed the participant ID, the owner, the extension, the custom properties and the Business Card, so that the assigned endpoints had to be looked up on the Endpoint Tree page.
-  The endpoints are shown as the same tree as on the Endpoint Tree page, including the transport profile, the validity and the endpoint reference of every endpoint. Every Document Type carries the link to perform an SMP query on it, and every endpoint and every redirect links to its own details page.
+  The endpoints are shown as the same tree as on the Endpoint Tree page, including the transport profile, the validity and the endpoint reference of every endpoint.
+  Every Document Type carries the link to perform an SMP query on it, and every endpoint and every redirect links to its own details page.
   Only the service information and the redirects of the shown service group are queried, so that the effort of the page does not depend on the size of the SMP.
-* (SQL) Fixed that the SQL backend created a paged query without any `ORDER BY` clause, if the request did not contain an explicit sort order - as it is the case for the initial request of a page. The rows of a page were therefore returned in an undefined order, so that consecutive pages could overlap or lose rows.
+* (SQL) Fixed that the SQL backend created a paged query without any `ORDER BY` clause, if the request did not contain an explicit sort order - as it is the case for the initial request of a page.
+  The rows of a page were therefore returned in an undefined order, so that consecutive pages could overlap or lose rows.
 * Added the new method `ISMPTableColumn.getDefaultSortOrder ()`, so that the **default order** of a domain object is declared explicitly instead of being implied by the first column of the enum.
   All columns with a non-`null` sort order form the default order together, in their declaration order, which is how a composite key is expressed - Redirects and Endpoints e.g. sort by service group and then by document type, exactly as the hand written SQL did before the server side paging was introduced.
   The default order is used by all three backends whenever a client requests no order, or only unknown respectively non-sortable ones - see `SMPTableColumnHelper.getAllDefaultSortColumns (...)` and `getAllDefaultSortFields (...)`; for the SQL backend it is passed on to `DBPagingHelper` of ph-db 8.4.3.
   It is also the initial order of the DataTables of the respective page, which is derived from the very same declaration by `SMPDataTablesOnDemand.createDataTables (...)`, so that the order shown in the UI and the order the backend falls back to cannot drift apart.
-* (SQl, MongoDB) The SQL and the MongoDB backend now also apply the **search** natively, instead of falling back to loading all entities into memory. The search text is always passed as a prepared statement parameter respectively as a quoted regular expression, and `LIKE` wildcards (`%` and `_`) contained in the search text are escaped, so that they are matched literally.
+* (SQl, MongoDB) The SQL and the MongoDB backend now also apply the **search** natively, instead of falling back to loading all entities into memory.
+  The search text is always passed as a prepared statement parameter respectively as a quoted regular expression, and `LIKE` wildcards (`%` and `_`) contained in the search text are escaped, so that they are matched literally.
   Added `SMPJDBCQueryHelper` (SQL) and `SMPMongoQueryHelper` (MongoDB) for that; the database specific `ORDER BY` and `LIMIT`/`OFFSET` rendering comes from ph-db 8.4.2.
   The XML backend uses the new `getAllPaged (...)` of the ph-commons map based DAO.
-* **Incompatible change**: the manager methods `getAllSMPServiceGroups (int, int)`, `getAllSMPServiceGroups (String, int, int)` and their counterparts for Service Information, Redirects and Business Cards were replaced by a single `getAll... (IPagingSpec, String)`. The static `isMatchingSearchText (...)` methods of the four manager interfaces and the classes `SMPPagingHelper` and `SMPJDBCPagingHelper` were removed - their behaviour now lives in `ISMPTableColumn` respectively in ph-commons and ph-db.
-* The name of a Service Group export file now contains a random UUID next to the creation date and time, so that two exports created within the same second no longer overwrite each other. The created name is additionally passed through `FilenameHelper.getAsSecureValidASCIIFilename (String)`, so that it is a valid filename on all platforms.
+* **Incompatible change**: the manager methods `getAllSMPServiceGroups (int, int)`, `getAllSMPServiceGroups (String, int, int)` and their counterparts for Service Information, Redirects and Business Cards were replaced by a single `getAll... (IPagingSpec, String)`.
+  The static `isMatchingSearchText (...)` methods of the four manager interfaces and the classes `SMPPagingHelper` and `SMPJDBCPagingHelper` were removed - their behaviour now lives in `ISMPTableColumn` respectively in ph-commons and ph-db.
+* The name of a Service Group export file now contains a random UUID next to the creation date and time, so that two exports created within the same second no longer overwrite each other.
+  The created name is additionally passed through `FilenameHelper.getAsSecureValidASCIIFilename (String)`, so that it is a valid filename on all platforms.
   Based on [#536](https://github.com/phax/phoss-smp/pull/536) - thx @vinit-thummar
-* Added the new backend aware readiness endpoint `/smp-ready` next to the existing liveness endpoint `/ping`. It answers HTTP 200 with `{"ready":true}` if the configured backend can currently serve requests, and HTTP 503 with `{"ready":false}` if it cannot, so that a Kubernetes `readinessProbe` stops routing traffic to a pod whose database is unavailable, without the restart loop a `livenessProbe` would cause. The endpoint deliberately returns nothing but the boolean - the diagnostic details stay in `/smp-status`.
-  Based on [#537](https://github.com/phax/phoss-smp/pull/537) - thx @vinit-thummar. See [#529](https://github.com/phax/phoss-smp/issues/529).
+* Added the new backend aware readiness endpoint `/smp-ready` next to the existing liveness endpoint `/ping`.
+  It answers HTTP 200 with `{"ready":true}` if the configured backend can currently serve requests, and HTTP 503 with `{"ready":false}` if it cannot, so that a Kubernetes `readinessProbe` stops routing traffic to a pod whose database is unavailable, without the restart loop a `livenessProbe` would cause.
+  The endpoint deliberately returns nothing but the boolean - the diagnostic details stay in `/smp-status`.
+  Based on [#537](https://github.com/phax/phoss-smp/pull/537) - thx @vinit-thummar.
+  See [#529](https://github.com/phax/phoss-smp/issues/529).
   Added the new classes `SMPReadyServlet`, `SMPReadyXServletHandler` and `SMPReadyProvider` as well as the new SPI interface `ISMPReadyProviderExtensionSPI`.
-  Every backend provides exactly one implementation of it - `SMPXMLReadyProviderExtensionSPI` (always ready), `SMPSQLReadyProviderExtensionSPI` and `SMPMongoDBReadyProviderExtensionSPI`. If no implementation is found at all, the SMP reports itself as not ready, so that a backend missing its readiness check cannot be mistaken for a healthy one.
-  The readiness checks run with a time limit, configurable via the new configuration property `smp.ready.timeout` (default 2 seconds), because a readiness request must never block an HTTP thread indefinitely. Without it a silently unreachable database - one that keeps the TCP connection open but answers nothing - blocks `DataSource.getConnection()` forever, well beyond `jdbc.pooling.max-wait`.
+  Every backend provides exactly one implementation of it - `SMPXMLReadyProviderExtensionSPI` (always ready), `SMPSQLReadyProviderExtensionSPI` and `SMPMongoDBReadyProviderExtensionSPI`.
+  If no implementation is found at all, the SMP reports itself as not ready, so that a backend missing its readiness check cannot be mistaken for a healthy one.
+  The readiness checks run with a time limit, configurable via the new configuration property `smp.ready.timeout` (default 2 seconds), because a readiness request must never block an HTTP thread indefinitely.
+  Without it a silently unreachable database - one that keeps the TCP connection open but answers nothing - blocks `DataSource.getConnection()` forever, well beyond `jdbc.pooling.max-wait`.
   Added the new method `SMPServerConfiguration.getReadyTimeout ()`.
-* Added the new methods `SMPDataSourceSingleton.isDBConnectionPossible ()` and `SMPDataSourceSingleton.isDBConnectionPossible (int)` and the new constant `SMPDataSourceSingleton.DEFAULT_CONNECTION_VALIDATION_TIMEOUT_SECONDS`. They replace the internal database check of `SMPSQLStatusProviderExtensionSPI` and additionally validate the received connection, because the connection pool hands out pooled connections unvalidated as long as `jdbc.pooling.test-on-borrow` is disabled - which is the default. The status item `smp.sql.db.connection-possible` therefore now also detects a database that died after the connection was pooled.
-* The **automatic update of the Directory** is now performed asynchronously in the `PhotonWorkerPool`, so that a slow or an unreachable Directory no longer blocks the SMP request that triggered the update. That affects creating and updating a Business Card, deleting a Business Card - including the deletion caused by deleting a Service Group - as well as creating, updating and deleting Service Information of a participant that has a Business Card.
+* Added the new methods `SMPDataSourceSingleton.isDBConnectionPossible ()` and `SMPDataSourceSingleton.isDBConnectionPossible (int)` and the new constant `SMPDataSourceSingleton.DEFAULT_CONNECTION_VALIDATION_TIMEOUT_SECONDS`.
+  They replace the internal database check of `SMPSQLStatusProviderExtensionSPI` and additionally validate the received connection, because the connection pool hands out pooled connections unvalidated as long as `jdbc.pooling.test-on-borrow` is disabled - which is the default.
+  The status item `smp.sql.db.connection-possible` therefore now also detects a database that died after the connection was pooled.
+* The **automatic update of the Directory** is now performed asynchronously in the `PhotonWorkerPool`, so that a slow or an unreachable Directory no longer blocks the SMP request that triggered the update.
+  That affects creating and updating a Business Card, deleting a Business Card - including the deletion caused by deleting a Service Group - as well as creating, updating and deleting Service Information of a participant that has a Business Card.
   See [#481](https://github.com/phax/phoss-smp/issues/481) - thx @wartab.
-  The SMP settings and the Directory client are still resolved in the calling thread, so that the background task requires no open request scope, and the "add" and the "delete" call of a Business Card deletion are performed in a single task, so that their order is maintained. The outcome of the Directory call is therefore no longer part of the HTTP response respectively of the UI feedback - as before it is written to the log file.
-  The explicit push actions stay synchronous, because reporting the outcome of the push is their sole purpose: the REST API `PUT /businesscard/{ServiceGroupId}/push` and the "Update Business Card in <Directory>" action of the Business Card page. The "Update all participants in Directory" action was already running in the background before.
+  The SMP settings and the Directory client are still resolved in the calling thread, so that the background task requires no open request scope, and the "add" and the "delete" call of a Business Card deletion are performed in a single task, so that their order is maintained.
+  The outcome of the Directory call is therefore no longer part of the HTTP response respectively of the UI feedback - as before it is written to the log file.
+  The explicit push actions stay synchronous, because reporting the outcome of the push is their sole purpose: the REST API `PUT /businesscard/{ServiceGroupId}/push` and the "Update Business Card in <Directory>" action of the Business Card page.
+  The "Update all participants in Directory" action was already running in the background before.
   Additionally, if the automatic update is enabled but no Directory host name is configured, a warning is logged instead of failing with a `NullPointerException`.
-* Added the new database migration `V36` for the SQL backend. It changes the columns `creationuserid`, `lastmoduserid` and `deleteuserid` of the tables `smp_secrole`, `smp_secuser`, `smp_secusergroup` and `smp_secusertoken` as well as the column `userid` of the table `smp_audit` from `varchar(20)` to `varchar(45)`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
-  All user IDs are limited to 45 characters now, so that a user ID created by `GlobalIDFactory` - which may be up to `GlobalIDFactory.STRING_ID_MAX_LENGTH` (40) characters long - fits into every column referring to a user. Previously only the `id` columns of the security tables were `varchar(45)`, whereas the columns referring to the creating, the modifying and the deleting user as well as the executing user of an audit item were `varchar(20)`.
+* Added the new database migration `V36` for the SQL backend.
+  It changes the columns `creationuserid`, `lastmoduserid` and `deleteuserid` of the tables `smp_secrole`, `smp_secuser`, `smp_secusergroup` and `smp_secusertoken` as well as the column `userid` of the table `smp_audit` from `varchar(20)` to `varchar(45)`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  All user IDs are limited to 45 characters now, so that a user ID created by `GlobalIDFactory` - which may be up to `GlobalIDFactory.STRING_ID_MAX_LENGTH` (40) characters long - fits into every column referring to a user.
+  Previously only the `id` columns of the security tables were `varchar(45)`, whereas the columns referring to the creating, the modifying and the deleting user as well as the executing user of an audit item were `varchar(20)`.
   Only the length of the columns is changed - no column is added, removed or renamed, and the nullability stays as it was, so existing data is preserved.
   See the [Migrations](Migrations) page for details.
-* REST API requests that authenticate via HTTP Basic Auth or a Bearer token are now recorded in the **audit log with the ID of the authenticated user**. Previously they were recorded as `$GUEST$`, because a REST request is deliberately not logged into a UI session and the audit therefore saw no current user at all.
-  Based on [#538](https://github.com/phax/phoss-smp/pull/538) - thx @vinit-thummar. See [#238](https://github.com/phax/phoss-smp/issues/238).
-  After the credentials were validated successfully, `SMPUserManagerPhoton.validateUserCredentials (...)` remembers the user ID in the new ph-oton 10.5.0 class `RequestUserIDProvider`, which keeps it in the request scope only. A REST request therefore still creates no HTTP session, and the remembered user ID can neither leak into a subsequent request nor replace the session user of an existing UI login.
-  The MongoDB audit manager now resolves the current user via `GlobalUserIDProvider.getCurrentUserID ()`, which prefers the request user over the session user of the `LoggedInUserManager`. The XML and the SQL backend use the ph-oton default provider, which behaves the same way.
+* REST API requests that authenticate via HTTP Basic Auth or a Bearer token are now recorded in the **audit log with the ID of the authenticated user**.
+  Previously they were recorded as `$GUEST$`, because a REST request is deliberately not logged into a UI session and the audit therefore saw no current user at all.
+  Based on [#538](https://github.com/phax/phoss-smp/pull/538) - thx @vinit-thummar.
+  See [#238](https://github.com/phax/phoss-smp/issues/238).
+  After the credentials were validated successfully, `SMPUserManagerPhoton.validateUserCredentials (...)` remembers the user ID in the new ph-oton 10.5.0 class `RequestUserIDProvider`, which keeps it in the request scope only.
+  A REST request therefore still creates no HTTP session, and the remembered user ID can neither leak into a subsequent request nor replace the session user of an existing UI login.
+  The MongoDB audit manager now resolves the current user via `GlobalUserIDProvider.getCurrentUserID ()`, which prefers the request user over the session user of the `LoggedInUserManager`.
+  The XML and the SQL backend use the ph-oton default provider, which behaves the same way.
   Added the tests `SMPAPIUserIDTest` - covering Basic Auth, Bearer token, invalid credentials, that no session is created and that the identity does not leak into the next request - and `AuditUserInterfaceTest`, which performs real authenticated HTTP requests against the SQL backend and verifies the persisted audit rows.
 
 v8.3.0 - 2026-08-30
@@ -115,58 +147,81 @@ v8.3.0 - 2026-08-30
 * Updated to protobuf 4.36.0
 * Updated to ph-commons 12.4.0, ph-oton 10.4.0 and ph-oton-bootstrap5 0.9.3
 * Improved the Content Security Policy of the management UI.
-  Removed `'self'` from `script-src`, because with `'strict-dynamic'` present all host and scheme sources are ignored by the browser anyway, and removed it from `style-src-attr`, where only `'unsafe-inline'` and hashes are meaningful. Both were inert and only implied a fallback that does not exist.
-  Added `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `object-src 'none'`. Note that `form-action` and `frame-ancestors` do not fall back to `default-src`, so they were previously not set at all.
+  Removed `'self'` from `script-src`, because with `'strict-dynamic'` present all host and scheme sources are ignored by the browser anyway, and removed it from `style-src-attr`, where only `'unsafe-inline'` and hashes are meaningful.
+  Both were inert and only implied a fallback that does not exist.
+  Added `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `object-src 'none'`.
+  Note that `form-action` and `frame-ancestors` do not fall back to `default-src`, so they were previously not set at all.
 * The CSP violation reporting now also uses the Reporting API next to the deprecated `report-uri`: the policy contains a `report-to` directive and the new `Reporting-Endpoints` HTTP response header names the very same endpoint.
-  The report URI now carries the menu item ID of the page and the SMP build version as query parameters, so that a report can be attributed to a page without having to guess from the report body. Both values are non-sensitive - the policy is readable by everybody loading the page and is echoed back in every report.
-  Reports that are caused by browser internal code or by browser extensions - recognizable by a "source-file" that is not an `http(s)` URL - are now classified as noise. They are still logged, but no longer raise an internal error, so that real violations are not drowned out any more.
+  The report URI now carries the menu item ID of the page and the SMP build version as query parameters, so that a report can be attributed to a page without having to guess from the report body.
+  Both values are non-sensitive - the policy is readable by everybody loading the page and is echoed back in every report.
+  Reports that are caused by browser internal code or by browser extensions - recognizable by a "source-file" that is not an `http(s)` URL - are now classified as noise.
+  They are still logged, but no longer raise an internal error, so that real violations are not drowned out any more.
 * (SQL) Added the new database migration `V35` that adds the nullable column `job_type varchar(100)` and the index `IX_smp_long_running_job_jt` to the table `smp_long_running_job`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
-  The column is written by the `LongRunningJobResultManagerJDBC` of ph-oton 10.4.0 - without it, storing a long running job result fails. Job results created before this version keep an empty job type and therefore never match a job type filter
+  The column is written by the `LongRunningJobResultManagerJDBC` of ph-oton 10.4.0 - without it, storing a long running job result fails.
+  Job results created before this version keep an empty job type and therefore never match a job type filter
 * Fixed that in the public URL mode `forwarded-header` a non-default port contained in the `host` parameter of the `Forwarded` HTTP header was dropped from all created URLs, because the port number was taken from the wrong offset of the host value.
   Additionally IPv6 host literals like `[2001:db8::1]:8443` are now split into host and port correctly.
   See [#514](https://github.com/phax/phoss-smp/issues/514) - thx @vinit-thummar
 * Fixed that in the public URL mode `x-forwarded-header` the port of the incoming request was never used as a fallback, because the internal fallback flag was initialized to `false` and could never become `true`.
-  If none of the `X-Forwarded-*` HTTP headers is present, the port of the incoming request is used again - previously the port was dropped from all created URLs in that case. If at least one of `X-Forwarded-Proto` or `X-Forwarded-Host` is present, but `X-Forwarded-Port` is not, the default port of the scheme is still used.
+  If none of the `X-Forwarded-*` HTTP headers is present, the port of the incoming request is used again - previously the port was dropped from all created URLs in that case.
+  If at least one of `X-Forwarded-Proto` or `X-Forwarded-Host` is present, but `X-Forwarded-Port` is not, the default port of the scheme is still used.
   See [#518](https://github.com/phax/phoss-smp/pull/518) - thx @vinit-thummar
 * Fixed that in the public URL mode `x-forwarded-header` the port was contained twice in all created URLs (as in `https://example.com:8443:8443/...`), if the `X-Forwarded-Host` HTTP header already contained a port and the `X-Forwarded-Port` HTTP header was present as well.
-  An optional port is now split off the `X-Forwarded-Host` value before the URL is created - taking bracketed IPv6 literals like `[::1]:8443` into account. The `X-Forwarded-Port` header still takes precedence; if it is absent, the port contained in `X-Forwarded-Host` is used instead of the default port of the scheme.
+  An optional port is now split off the `X-Forwarded-Host` value before the URL is created - taking bracketed IPv6 literals like `[::1]:8443` into account.
+  The `X-Forwarded-Port` header still takes precedence; if it is absent, the port contained in `X-Forwarded-Host` is used instead of the default port of the scheme.
   See [#528](https://github.com/phax/phoss-smp/pull/528) - thx @vinit-thummar
 * The relaxed SML hostname verification (accepting all TLS hostnames) is now only applied, if the host of the SML management service URL is exactly `localhost` or `127.0.0.1`.
   Previously a substring check on the whole URL was performed, so that e.g. `https://localhost.example.org/...`, `https://localhost@example.org/...` or `https://example.org//localhost` also disabled the TLS hostname verification.
   See [#522](https://github.com/phax/phoss-smp/pull/522) - thx @vinit-thummar
-* The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (e.g. `bearer` or `BEARER`), because HTTP authentication schemes are case-insensitive according to RFC 9110 section 11.1. The token value itself is used unchanged.
+* The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (e.g. `bearer` or `BEARER`), because HTTP authentication schemes are case-insensitive according to RFC 9110 section 11.1.
+  The token value itself is used unchanged.
   See [#521](https://github.com/phax/phoss-smp/pull/521) - thx @vinit-thummar
 * Fixed that the Font Awesome 6 icon resources were not registered on the public start page and on the secure pages "Business Cards", "Endpoints" (List and Tree view), "Redirects" and "Service Groups", so that the respective icons were not displayed.
   This was a leftover of the Bootstrap 5 migration of v8.2.0
-* Only a single Service Group export can run at a time now. Previously every click on the "Export" button in the management UI, and every call of the REST APIs `GET /exchange/export/all/xml/v1` and `GET /exchange/export/byowner/{UserId}/xml/v1`, started another full export - several parallel exports of a large SMP could exhaust the heap and render the server unresponsive.
-  A second export is now rejected: the REST API returns HTTP 503 (Service Unavailable) with a `Retry-After` HTTP header, and the management UI disables the button and shows since when the running export is active. The export of a single Service Group (`GET /exchange/export/specific/{ServiceGroupId}/xml/v1`) and the outbound migration export are not affected, because their size is bounded.
-  The lock is the new ph-oton class `SingleRunLock`, exposed as `ServiceGroupExportJob.LOCK`. Added the new exception class `SMPServiceUnavailableException`.
+* Only a single Service Group export can run at a time now.
+  Previously every click on the "Export" button in the management UI, and every call of the REST APIs `GET /exchange/export/all/xml/v1` and `GET /exchange/export/byowner/{UserId}/xml/v1`, started another full export - several parallel exports of a large SMP could exhaust the heap and render the server unresponsive.
+  A second export is now rejected: the REST API returns HTTP 503 (Service Unavailable) with a `Retry-After` HTTP header, and the management UI disables the button and shows since when the running export is active.
+  The export of a single Service Group (`GET /exchange/export/specific/{ServiceGroupId}/xml/v1`) and the outbound migration export are not affected, because their size is bounded.
+  The lock is the new ph-oton class `SingleRunLock`, exposed as `ServiceGroupExportJob.LOCK`.
+  Added the new exception class `SMPServiceUnavailableException`.
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
-* The Service Group export data is no longer built as a single in-memory XML document. It is now serialized Service Group by Service Group, so that the memory consumption no longer depends on the total number of exported Service Groups. The created XML is unchanged.
+* The Service Group export data is no longer built as a single in-memory XML document.
+  It is now serialized Service Group by Service Group, so that the memory consumption no longer depends on the total number of exported Service Groups.
+  The created XML is unchanged.
   Added the new method `ServiceGroupExport.createExportDataXMLVer10 (ICommonsList, boolean, OutputStream)`, the new constant `ServiceGroupExport.XML_WRITER_SETTINGS` and the new method `ServiceGroupExport.getExportMimeType ()`.
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
-* The Service Group export of the management UI is now executed as a background job instead of being a direct download. Clicking "Export all Service Groups" returns immediately, the export is written to a file in the new directory `servicegroup-export` below the configured `webapp.datapath`, and neither an HTTP thread nor the created data is held for the duration of the export.
+* The Service Group export of the management UI is now executed as a background job instead of being a direct download.
+  Clicking "Export all Service Groups" returns immediately, the export is written to a file in the new directory `servicegroup-export` below the configured `webapp.datapath`, and neither an HTTP thread nor the created data is held for the duration of the export.
   The state and the result of the export are visible on the new ph-oton page "Administration / Application Information / Long running jobs", from where finished results can also be deleted.
   Added the new class `ServiceGroupExportJob`.
   Note: the REST export APIs are unchanged and still return the export data directly in the HTTP response.
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
 * Added the new secure page "Service Groups / Export data" that lists the previously created Service Group exports and allows to download them.
-  The download is addressed by the ID of the long running job that created the export - never by a file name or a path. The resolved file must additionally be an existing regular file located directly in the `servicegroup-export` directory and follow the export file naming, so that no other file of the server can be retrieved through this page. The check is done on the canonical paths, so `..` path elements and symbolic links cannot be used to escape the export directory.
+  The download is addressed by the ID of the long running job that created the export - never by a file name or a path.
+  The resolved file must additionally be an existing regular file located directly in the `servicegroup-export` directory and follow the export file naming, so that no other file of the server can be retrieved through this page.
+  The check is done on the canonical paths, so `..` path elements and symbolic links cannot be used to escape the export directory.
   Added the new method `ServiceGroupExportJob.getValidExportFile (File)` and the new menu item ID `CMenuSecure.MENU_SERVICE_GROUPS_EXPORT_DATA`.
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
-* Created Service Group export files are now deleted after a configurable retention period. The new configuration property `smp.export.retention.days` defaults to `30` days; `0` or a negative value keeps the files forever. Outdated files - and the long running job results referring to them - are removed by a new scheduled job that runs once a day at 02:00, and additionally whenever a new export is started.
+* Created Service Group export files are now deleted after a configurable retention period.
+  The new configuration property `smp.export.retention.days` defaults to `30` days; `0` or a negative value keeps the files forever.
+  Outdated files - and the long running job results referring to them - are removed by a new scheduled job that runs once a day at 02:00, and additionally whenever a new export is started.
   Added the new class `ServiceGroupExportPurgeJob`, the new method `ServiceGroupExportJob.purgeOldExportFiles ()` and the new method `SMPServerConfiguration.getExportRetentionDays ()`.
   This is the first scheduled job of phoss SMP - it shows up on the page "Administration / Application Information / Scheduled Actions".
   See [#525](https://github.com/phax/phoss-smp/issues/525) - thx @basileHalaweh
-* Fixed that the Service Group Import logged the failure to create a Redirect as a "success" entry of the import summary, so that the message "Error creating the new Redirect" showed up among the successful actions. The error counter was incremented correctly all the time.
+* Fixed that the Service Group Import logged the failure to create a Redirect as a "success" entry of the import summary, so that the message "Error creating the new Redirect" showed up among the successful actions.
+  The error counter was incremented correctly all the time.
   Additionally the Service Group Export now logs "Now exporting Business Cards" instead of the misleading "Now exporting business groups".
   See [#532](https://github.com/phax/phoss-smp/pull/532) - thx @vinit-thummar
 * (SQL) Fixed that `ISMPBusinessCardManager.containsSMPBusinessCardOfID (...)` returned `false` for every Business Card that has more than one business entity, because the number of rows of the table `smp_bce` - which holds one row per business entity - was compared to exactly `1` instead of being checked for at least `1`.
   As a consequence the REST API `POST /businesscard/{ServiceGroupId}/push` rejected such a participant with "has no BusinessCard on this SMP", and - if the Directory integration with automatic update is enabled - the Directory was not informed when a Service Information of such a participant was created or changed.
   See [#531](https://github.com/phax/phoss-smp/pull/531) - thx @vinit-thummar
-* Fixed that the action "Update all Business Cards in the Directory" could be started an arbitrary number of times in parallel, because only a hint was shown but the button was never disabled. Only a single push may run at a time now, guarded by the same `SingleRunLock` class.
-* Fixed that the bulk changes of the endpoint certificate ("Endpoints / Change Certificate") and of the endpoint URL ("Endpoints / Change URL") could be started an arbitrary number of times in parallel. Both write to all matching endpoints, so parallel runs could interfere with each other. Only a single bulk change of each kind may run at a time now, guarded by `SingleRunLock` as well.
-* (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`. This now matches the behaviour of the XML backend.
+* Fixed that the action "Update all Business Cards in the Directory" could be started an arbitrary number of times in parallel, because only a hint was shown but the button was never disabled.
+  Only a single push may run at a time now, guarded by the same `SingleRunLock` class.
+* Fixed that the bulk changes of the endpoint certificate ("Endpoints / Change Certificate") and of the endpoint URL ("Endpoints / Change URL") could be started an arbitrary number of times in parallel.
+  Both write to all matching endpoints, so parallel runs could interfere with each other.
+  Only a single bulk change of each kind may run at a time now, guarded by `SingleRunLock` as well.
+* (MongoDB) Fixed that replacing an existing Service Information with a different object instance (as done by the REST API) invoked the `onSMPServiceInformationCreated` callback instead of `onSMPServiceInformationUpdated`.
+  This now matches the behaviour of the XML backend.
   See [#519](https://github.com/phax/phoss-smp/pull/519) - thx @vinit-thummar
 * (MongoDB) Fixed that `ISMPServiceGroupManager.getAllSMPServiceGroupIDs ()` returned the owner IDs instead of the Service Group IDs, because the wrong BSON field (`ownerid` instead of `id`) was read.
   This affected the REST API `GET /servicegroupids/all`, the Service Group Import (UI and REST API `PUT /exchange/import/xml/v1/{UserId}`) and the pages "Endpoints (Tree view)" and "Tasks/Problems" in the management UI.
@@ -177,24 +232,33 @@ v8.3.0 - 2026-08-30
 * (MongoDB) Fixed that the audit entries created when deleting a Transport Profile used the object type `smpredirect` instead of `smp.transport.profile`.
   See [#523](https://github.com/phax/phoss-smp/pull/523) - thx @vinit-thummar
 * (MongoDB) Fixed that security operations that don't change anything reported `EChange.CHANGED` instead of `EChange.UNCHANGED`, because the last-modification fields were always written and therefore MongoDB always reported a modified document.
-  This affected deleting an already deleted object, undeleting a non-deleted object, assigning a User or a Role to a User Group it is already assigned to, and unassigning a User or a Role that is not assigned. Besides the wrong return value, the modification metadata was rewritten and the success callbacks were invoked for these no-ops. The behaviour now matches the XML and SQL backends.
+  This affected deleting an already deleted object, undeleting a non-deleted object, assigning a User or a Role to a User Group it is already assigned to, and unassigning a User or a Role that is not assigned.
+  Besides the wrong return value, the modification metadata was rewritten and the success callbacks were invoked for these no-ops.
+  The behaviour now matches the XML and SQL backends.
   Added the new protected method `AbstractBusinessObjectManagerMongoDB.genericUpdateOne (String, Bson, Bson)` taking an additional filter, so that each state transition stays atomic.
   See [#530](https://github.com/phax/phoss-smp/pull/530) - thx @vinit-thummar
 * (MongoDB) Added `LongRunningJobResultManagerMongoDB.deleteResult (String)` and `forEachJobResult (String, Consumer)`, implementing the new methods of the ph-oton interface `ILongRunningJobResultManager`.
-  The job type of a long running job is now stored in the new BSON field `job_type` (incl. an index on it), so that job results can be queried per job type. Documents written by previous versions have no `job_type` field and therefore never match a job type filter - they are still returned when querying without a filter.
-* (MongoDB) The endpoint usage evaluation of the Endpoint "Change URL" and "Change Certificate" pages now happens inside MongoDB. `getEndpointCount ()`, `getEndpointURLUsageMap ()` and `getEndpointCertificateUsageMap ()` use an aggregation pipeline that unwinds all endpoints and groups them, so that only a scalar count respectively one small document per group is transferred, instead of transferring and deserializing every complete Service Information document - including the unrelated process, description, contact and extension data - into Java.
-  Based on [#533](https://github.com/phax/phoss-smp/pull/533) - thx @vinit-thummar. See [#333](https://github.com/phax/phoss-smp/issues/333).
+  The job type of a long running job is now stored in the new BSON field `job_type` (incl. an index on it), so that job results can be queried per job type.
+  Documents written by previous versions have no `job_type` field and therefore never match a job type filter - they are still returned when querying without a filter.
+* (MongoDB) The endpoint usage evaluation of the Endpoint "Change URL" and "Change Certificate" pages now happens inside MongoDB.
+  `getEndpointCount ()`, `getEndpointURLUsageMap ()` and `getEndpointCertificateUsageMap ()` use an aggregation pipeline that unwinds all endpoints and groups them, so that only a scalar count respectively one small document per group is transferred, instead of transferring and deserializing every complete Service Information document - including the unrelated process, description, contact and extension data - into Java.
+  Based on [#533](https://github.com/phax/phoss-smp/pull/533) - thx @vinit-thummar.
+  See [#333](https://github.com/phax/phoss-smp/issues/333).
   The URL filtering and the certificate normalization are unchanged: the grouping happens on the stored certificate, and the different spellings of one certificate - with and without PEM header - are merged afterwards, as before.
-  The two grouping pipelines allow disk usage, so that a large SMP no longer risks an out of memory error in the SMP itself; the spilling happens in the MongoDB server instead. Note that MongoDB Atlas shared tier clusters (M0, M2 and M5) may not support that option.
+  The two grouping pipelines allow disk usage, so that a large SMP no longer risks an out of memory error in the SMP itself; the spilling happens in the MongoDB server instead.
+  Note that MongoDB Atlas shared tier clusters (M0, M2 and M5) may not support that option.
   Note that the Endpoint **list** page still reads all Service Information objects, so [#333](https://github.com/phax/phoss-smp/issues/333) is only partially solved by this.
 * (MongoDB) The collection `smp-serviceinfo` now creates the indexes `id`, `sgid`, `processes.endpoints.endpointreference` and `processes.endpoints.transportprofile` on startup, as all the other MongoDB managers already did for their ID field.
   Next to the endpoint queries, the index on `id` also speeds up `updateAllEndpointURLs (...)` and `updateAllEndpointCertificates (...)`, which replace the matching documents by ID one by one.
-* Added the new method `EndpointUsageInfo.addForServiceGroupID (String, int)` as the bulk version of `incrementForServiceGroupID (String)`, so that a backend that lets the database do the counting does not need to increment one endpoint at a time. `incrementForServiceGroupID (String)` is unchanged and now delegates to it.
+* Added the new method `EndpointUsageInfo.addForServiceGroupID (String, int)` as the bulk version of `incrementForServiceGroupID (String)`, so that a backend that lets the database do the counting does not need to increment one endpoint at a time.
+  `incrementForServiceGroupID (String)` is unchanged and now delegates to it.
 * Added the new constant `AbstractManagerMongoDB.BSON_MONGO_ID` for the MongoDB internal `_id` field, because the MongoDB Java driver has no public constant for it - the only one it has is package private.
-* (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`. The runtime image stays `tomcat:10.1-jre25`.
+* (Docker) The discarded first build stage of the `Dockerfile-release-binary-*` files no longer runs `apt-get upgrade` and installs only `ca-certificates`, `wget` and `unzip` with `--no-install-recommends`.
+  The runtime image stays `tomcat:10.1-jre25`.
   See [#517](https://github.com/phax/phoss-smp/pull/517) - thx @gregjotau
 * (Docker) The Docker README now mentions, that the SQL image contains the JDBC drivers of all supported databases (roughly 20 MB in `WEB-INF/lib`) and that the unused drivers may be deleted in downstream images
-* (CI) The GitHub Actions build matrix now also builds with Java 26 (in addition to Java 17, 21 and 25). The Java source and target compatibility remains at Java 17.
+* (CI) The GitHub Actions build matrix now also builds with Java 26 (in addition to Java 17, 21 and 25).
+  The Java source and target compatibility remains at Java 17.
   See [#516](https://github.com/phax/phoss-smp/pull/516) - thx @gregjotau
 * (Development) The `JettyStopSMPSERVER_*` classes now use the stop port 1090 instead of 8090, so that they match the stop port used by the respective `RunInJettySMPSERVER_*` classes.
   See [#513](https://github.com/phax/phoss-smp/issues/513) - thx @vinit-thummar
@@ -202,11 +266,13 @@ v8.3.0 - 2026-08-30
 v8.2.0 - 2026-08-20
 * The management UI was migrated from Bootstrap 4 to Bootstrap 5 (5.3.8), using the new `ph-oton-bootstrap5` 0.9.2 library instead of `ph-oton-bootstrap4` 10.2.0.
   This is a change of the UI layer only - neither the REST API, nor the data models, nor the semantics of any configuration property were changed by it.
-  Note: if you use the configuration property `webapp.imprint.cssclasses`, the values must now be Bootstrap 5 CSS class names - e.g. `badge text-bg-primary` instead of the Bootstrap 4 `badge badge-primary`. See [[Configuration]] for details.
+  Note: if you use the configuration property `webapp.imprint.cssclasses`, the values must now be Bootstrap 5 CSS class names - e.g. `badge text-bg-primary` instead of the Bootstrap 4 `badge badge-primary`.
+  See [[Configuration]] for details.
   See [#511](https://github.com/phax/phoss-smp/pull/511)
 * The REST API no longer reveals whether a specific user exists or not, when the authentication fails.
   All authentication failures (unknown user, deleted user, invalid password, disabled user, unknown or deleted Bearer token) can now return the same generic error message, controlled by the new configuration property `smp.rest.auth.errordetails`.
-  For backwards compatibility it defaults to `true` (detailed messages) - for security reasons it should be set to `false`. The detailed reason is always logged on the server, independent of this setting.
+  For backwards compatibility it defaults to `true` (detailed messages) - for security reasons it should be set to `false`.
+  The detailed reason is always logged on the server, independent of this setting.
   Added the new constant `SMPUserManagerPhoton.MSG_AUTH_FAILED` and the new constructor `SMPUnknownUserException (String, String)` taking an explicit error message.
   See [#510](https://github.com/phax/phoss-smp/issues/510) - thx @jehon
 * Bearer tokens are no longer written to the log file and are no longer part of the HTTP error responses of failed REST API authentications - only a shortened representation is used
@@ -216,7 +282,8 @@ v8.2.0 - 2026-08-20
 * Fixed that `ISMPProcess.getAllEndpointsOfTransportProfile (...)` returned `null` instead of an empty list, if the provided Transport Profile ID was `null` or empty, violating the non-null contract of the method.
   See [#499](https://github.com/phax/phoss-smp/issues/499) - thx @gregjotau
 * Fixed that in the public URL mode `forwarded-header` a syntactically invalid `Forwarded` HTTP header value led to a `NullPointerException` instead of falling back to the data of the incoming request.
-* (Docker) All maintained Docker images now use `tomcat:10.1-jdk25` as the runtime baseline (was JDK 21). The Java source and target compatibility remains at Java 17.
+* (Docker) All maintained Docker images now use `tomcat:10.1-jdk25` as the runtime baseline (was JDK 21).
+  The Java source and target compatibility remains at Java 17.
   See [#496](https://github.com/phax/phoss-smp/issues/496) - thx @gregjotau
 * (Docker) Fixed the build stage of `Dockerfile-release-from-source-xml` that still used an obsolete Java 11 based toolchain - it now uses `maven:3.9-eclipse-temurin-17`.
   See [#497](https://github.com/phax/phoss-smp/issues/497) - thx @gregjotau
@@ -225,7 +292,8 @@ v8.2.0 - 2026-08-20
 * (Docker) All Docker images that don't compile Java inside the container now use the JRE-only `tomcat:10.1-jre25` runtime baseline instead of `tomcat:10.1-jdk25`, making the images roughly 20% smaller.
   Only the `Dockerfile-snapshot-from-source-*` files, that build phoss SMP from source inside the image, keep the JDK based baseline.
   See [#508](https://github.com/phax/phoss-smp/issues/508) - thx @gregjotau
-* (Docker) The build stage of `Dockerfile-release-from-source-xml` now uses `maven:3.9-eclipse-temurin-25` instead of `maven:3.9-eclipse-temurin-17`. The Java source and target compatibility remains at Java 17.
+* (Docker) The build stage of `Dockerfile-release-from-source-xml` now uses `maven:3.9-eclipse-temurin-25` instead of `maven:3.9-eclipse-temurin-17`.
+  The Java source and target compatibility remains at Java 17.
 
 v8.1.8 - 2026-08-06
 * Added a new REST API endpoint `DELETE /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` to delete a single Process (with all its Endpoints) from a Service Metadata, without having to read-modify-PUT the whole Service Metadata.
@@ -262,33 +330,47 @@ v8.1.6 - 2026-05-29
 * Tightened endpoint validation: the Endpoint Reference URL in Peppol mode may no longer be empty
 * Fixed a potential NPE if a Business Card uses an invalid country code
 * Removed the Peppol G2 certificates from the default `PeppolTrustedCA` objects (via peppol-commons 12.4.3)
-* Hardened the CRL download path: connect timeout 10s and read timeout 60s are now applied (was unbounded). Added an optional `CRLAllowList` to mitigate SSRF against attacker-controlled certificate URLs (via ph-commons 12.2.4)
+* Hardened the CRL download path: connect timeout 10s and read timeout 60s are now applied (was unbounded).
+  Added an optional `CRLAllowList` to mitigate SSRF against attacker-controlled certificate URLs (via ph-commons 12.2.4)
 * Certificate revocation checks no longer return `REVOKED` when the CRL distribution point is unreachable - a new `REVOCATION_STATUS_UNKNOWN` result is reported instead, so valid certificates are no longer blocked during a CRL endpoint outage (via ph-commons 12.2.4)
-* HTTP timeout configuration properties (`http.retry.interval`, `http.timeout.connectionrequest`, `http.timeout.connect`, `http.timeout.response`) now accept duration grammar (e.g. `21s`, `34m`, `2h`, `2d 5m 23ms`). The per-unit-suffix variants (`.millis`, `.seconds`, `.minutes`, `.hours`) are still read but now log a deprecation warning when used (via ph-web 11.4.0)
-* (SQL) The JDBC connection pool configuration properties (`jdbc.pooling.max-wait`, `jdbc.pooling.between-evictions-runs`, `jdbc.pooling.min-evictable-idle`, `jdbc.pooling.remove-abandoned-timeout`, `jdbc.execution-time-warning`) now accept duration grammar (e.g. `5s`, `2m`, `1h 30m`). The legacy `*.millis`/`*.ms` keys remain supported but are deprecated and log a WARN message at runtime when used (via ph-db 8.3.0)
-* (SMP client) The legacy configuration properties `truststore.type`, `truststore.path`, `truststore.location` and `truststore.password` have been removed - the `smpclient.truststore.*` variants must be used instead. A value for `smpclient.truststore.type` is now mandatory.
-* (SMP client) SMP-specific HTTP settings are now read from configuration keys with the `smpclient.http.*` prefix (e.g. `smpclient.http.timeout.connect`, `smpclient.http.proxy.host`, `smpclient.http.tls.revocation.mode`). The previous keys are deprecated for removal.
-* (SMP client) The previously hardcoded "trust all" `TrustManager` was removed; TLS validation now uses the configured trust store. TLS certificate revocation checking is enabled by default. TLS 1.3 is now supported in addition to TLS 1.2.
+* HTTP timeout configuration properties (`http.retry.interval`, `http.timeout.connectionrequest`, `http.timeout.connect`, `http.timeout.response`) now accept duration grammar (e.g. `21s`, `34m`, `2h`, `2d 5m 23ms`).
+  The per-unit-suffix variants (`.millis`, `.seconds`, `.minutes`, `.hours`) are still read but now log a deprecation warning when used (via ph-web 11.4.0)
+* (SQL) The JDBC connection pool configuration properties (`jdbc.pooling.max-wait`, `jdbc.pooling.between-evictions-runs`, `jdbc.pooling.min-evictable-idle`, `jdbc.pooling.remove-abandoned-timeout`, `jdbc.execution-time-warning`) now accept duration grammar (e.g. `5s`, `2m`, `1h 30m`).
+  The legacy `*.millis`/`*.ms` keys remain supported but are deprecated and log a WARN message at runtime when used (via ph-db 8.3.0)
+* (SMP client) The legacy configuration properties `truststore.type`, `truststore.path`, `truststore.location` and `truststore.password` have been removed - the `smpclient.truststore.*` variants must be used instead.
+  A value for `smpclient.truststore.type` is now mandatory.
+* (SMP client) SMP-specific HTTP settings are now read from configuration keys with the `smpclient.http.*` prefix (e.g. `smpclient.http.timeout.connect`, `smpclient.http.proxy.host`, `smpclient.http.tls.revocation.mode`).
+  The previous keys are deprecated for removal.
+* (SMP client) The previously hardcoded "trust all" `TrustManager` was removed; TLS validation now uses the configured trust store.
+  TLS certificate revocation checking is enabled by default.
+  TLS 1.3 is now supported in addition to TLS 1.2.
 
 v8.1.5 - 2026-04-27
 * (MongoDB) Fixed a potential NPE when migrating users without a desired locale
 * (MongoDB) Made the locale handling for "User" objects more robust
 * Added the new Peppol SML TLS certificates in the default truststores (via peppol-commons 12.4.2)
-* (MongoDB) Fixed an error that predefined User Group IDs are not stored correctly. See [#476](https://github.com/phax/phoss-smp/issues/476) - thx @shubham-complyance
-* Fixed a regression with configuration properties not properly replaced variables. See [#478](https://github.com/phax/phoss-smp/discussions/477) - thx @RohiNof
+* (MongoDB) Fixed an error that predefined User Group IDs are not stored correctly.
+  See [#476](https://github.com/phax/phoss-smp/issues/476) - thx @shubham-complyance
+* Fixed a regression with configuration properties not properly replaced variables.
+  See [#478](https://github.com/phax/phoss-smp/discussions/477) - thx @RohiNof
 
 v8.1.4 - 2026-04-20
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
 * Updated to ph-commons 12.2.x
 * Updated to ph-db 8.2.x
 * (SQL) Refactored the Flyway migration to use the shared `FlywayMigrationRunner` from ph-db
-* (SQL) The configuration property `target-database` is now deprecated. The new canonical key is `jdbc.database-type`. The old key is still supported as a fallback.
-* (SQL) The configuration property `jdbc.schema-create` is now deprecated. The new canonical key is `smp.flyway.jdbc.schema-create`. The old key is still supported as a fallback.
+* (SQL) The configuration property `target-database` is now deprecated.
+  The new canonical key is `jdbc.database-type`.
+  The old key is still supported as a fallback.
+* (SQL) The configuration property `jdbc.schema-create` is now deprecated.
+  The new canonical key is `smp.flyway.jdbc.schema-create`.
+  The old key is still supported as a fallback.
 * (SQL) New optional Flyway configuration properties: `smp.flyway.history-table`, `smp.flyway.debug-mode`, `smp.flyway.repair-mode`
 * (SQL) Replaced the static `SMPJDBCConfiguration` utility class with the instance-based `SMPJdbcConfiguration` extending `JdbcConfigurationConfig` from ph-db
 * (SQL) Replaced `SMPFlywayConfiguration` with `SMPFlywayConfigurationBuilder` extending `FlywayConfigurationBuilderConfig` from ph-db
 * (SQL) Replaced `SMPDataSourceProvider` with the generic `DataSourceProviderFromJdbcConfiguration` from ph-db
-* Fixed UI problem, that sticky button bar was above date and time select. See [#467](https://github.com/phax/phoss-smp/issues/467) - thx @RohiNof
+* Fixed UI problem, that sticky button bar was above date and time select.
+  See [#467](https://github.com/phax/phoss-smp/issues/467) - thx @RohiNof
 * Added hints in the UI for the new Peppol SML URLs (SML Insourcing 2026) on the SML Configuration and SMP Settings pages
 * (MongoDB) Ensured ID uniqueness checks in security managers (Role, User, UserGroup, UserToken)
 * (MongoDB) Improved MongoDB client provider to wait for MongoDB to be writable before proceeding
@@ -307,7 +389,8 @@ v8.1.2 - 2026-03-03
 * (Security) If the public URL is configured to start with `http://` no `Strict-Transport-Security` header is emitted
 * (Security) The default time for the `Strict-Transport-Security` header is now 2 years
 * (SQL) Fixed some errors in the DB2 Flyway scripts
-* Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created, as long as they have non-overlapping validity periods. See [#454](https://github.com/phax/phoss-smp/issues/454) - thx @wartab
+* Now multiple endpoints with the same combination of Participant ID, Document Type ID, Process ID and Transport Profile ID can be created, as long as they have non-overlapping validity periods.
+  See [#454](https://github.com/phax/phoss-smp/issues/454) - thx @wartab
 * SMP Endpoints created via the API are now also checked for overlapping validity periods and eventually rejected
 * The `ISMPEndpoint` now has an ID.
 * The Endpoint List and the Endpoint Tree now also shows the endpoint validity separately
@@ -318,19 +401,27 @@ v8.1.2 - 2026-03-03
 * (Security) The HTTP session ID is now refreshed on login, avoiding session fixation attacks
 
 v8.1.1 - 2026-02-26
-* Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results. See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
+* Fixed a regression vom 8.1.0 where a trailing slash was missing after "services" in the "get all document types of participant" API results.
+  See [#452](https://github.com/phax/phoss-smp/issues/452) - thx @Loulouw
 
 v8.1.0 - 2026-02-24
-* Added support for Service Group custom properties. See [#423](https://github.com/phax/phoss-smp/issues/423)
-* Added new REST APIs to support ServiceGroup custom properties. They follow the pattern `/{ServiceGroupId}/customproperties`
+* Added support for Service Group custom properties.
+  See [#423](https://github.com/phax/phoss-smp/issues/423)
+* Added new REST APIs to support ServiceGroup custom properties.
+  They follow the pattern `/{ServiceGroupId}/customproperties`
 * Defined the possibility to handle "predefined custom properties" with special value rules.
 * Removed support for the configuration property `hredelivery.sg.extension.on.si`
-* If the HR eDelivery extension mode is enabled, the custom property `hr.oib` is place in the HR specific extension. See [#418](https://github.com/phax/phoss-smp/issues/418) - thx @magdakw
-* Added new REST API `/servicegroupids/all` to list all service group IDs. See [#429](https://github.com/phax/phoss-smp/issues/429) - thx @ottyanna
-* All Service Group select boxes now enable filtering. See [#55](https://github.com/phax/phoss-smp/issues/55)
+* If the HR eDelivery extension mode is enabled, the custom property `hr.oib` is place in the HR specific extension.
+  See [#418](https://github.com/phax/phoss-smp/issues/418) - thx @magdakw
+* Added new REST API `/servicegroupids/all` to list all service group IDs.
+  See [#429](https://github.com/phax/phoss-smp/issues/429) - thx @ottyanna
+* All Service Group select boxes now enable filtering.
+  See [#55](https://github.com/phax/phoss-smp/issues/55)
 * (SQL) The "Create new Business Card" page now shows up way quicker
-* Added support for idempotent REST API DELETE calls. See [#392](https://github.com/phax/phoss-smp/discussions/392) - thx @mirvnillith
-* Less Peppol Directory interactions on Service Group import. See [#292](https://github.com/phax/phoss-smp/issues/292) - thx @JonasZal
+* Added support for idempotent REST API DELETE calls.
+  See [#392](https://github.com/phax/phoss-smp/discussions/392) - thx @mirvnillith
+* Less Peppol Directory interactions on Service Group import.
+  See [#292](https://github.com/phax/phoss-smp/issues/292) - thx @JonasZal
 * (SQL) Flyway migrates up to version 32
 
 v8.0.17 - 2026-02-22
@@ -338,15 +429,18 @@ v8.0.17 - 2026-02-22
 
 v8.0.16 - 2026-02-22
 * Disabled the "Check DNS state" button when more then 10K service groups are present
-* (SQL) Moved the "SML Configuration" data from XML file into the DB. See [#403](https://github.com/phax/phoss-smp/issues/403)
-* (SQL) Moved the "System Migrations" data from XML file into the DB. See [#307](https://github.com/phax/phoss-smp/issues/307)
+* (SQL) Moved the "SML Configuration" data from XML file into the DB.
+  See [#403](https://github.com/phax/phoss-smp/issues/403)
+* (SQL) Moved the "System Migrations" data from XML file into the DB.
+  See [#307](https://github.com/phax/phoss-smp/issues/307)
 * (SQL) Also the "Long running jobs" data as well as the "System message" are now stored in the DB instead of an XML file
 * (MongoDB) Moved the "System Migrations", "Long running jobs" as well as the "System Message" now into the MongoDB
 * (SQL) The performance of the "Bulk change URL" and "Bulk change certificate" operations was heavily improved
 * (SQL) Flyway migrates up to version 31
 
 v8.0.15 - 2026-02-08
-* (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB. See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
+* (MongoDB) From this version on, users, usergroups, roles and usertokens are completely managed inside the MongoDB.
+  See [#436](https://github.com/phax/phoss-smp/pull/436) - thx @krisraich
 
 v8.0.14 - 2026-02-05
 * Fixed potential issues in the optimized parallel import when overwrite is enabled
@@ -358,16 +452,20 @@ v8.0.13 - 2026-02-04
 * Service Group Import does less Peppol Directory interactions (no duplicates)
 * Made the CRL download more resilient (via ph-commons 12.1.2 update)
 * The default revocation check was changed from "only CRL" to "CRL before OCSP" (via ph-commons 12.1.2 update)
-* Made sure that the configuration property `sml.smp.hostname` starts with `http://` or `https://`. See [#432](https://github.com/phax/phoss-smp/issues/432) - thx @AnthonyL1996
+* Made sure that the configuration property `sml.smp.hostname` starts with `http://` or `https://`.
+  See [#432](https://github.com/phax/phoss-smp/issues/432) - thx @AnthonyL1996
 
 v8.0.12 - 2026-01-18
-* (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool. Default is `false`.
+* (SQL) Added new configuration property `jdbc.pooling.test-on-borrow` to enable connection testing when borrowing from the pool.
+  Default is `false`.
 * (SQL) The default value for `jdbc.pooling.between-evictions-runs.millis` was changed from `-1` to `300000` (5 minutes)
-* (SQL) Added a table `tomcat_sessions` that is capable of storing Tomcat session information. See [#424](https://github.com/phax/phoss-smp/issues/424) - thx @mySupply-JEB
+* (SQL) Added a table `tomcat_sessions` that is capable of storing Tomcat session information.
+  See [#424](https://github.com/phax/phoss-smp/issues/424) - thx @mySupply-JEB
 
 v8.0.11 - 2026-01-10
 * Updated to ph-commons 12.1.1
-* Fixing an exception for certain query APIs if no SML was selected in the SMP Settings. See [#414](https://github.com/phax/phoss-smp/issues/414)  
+* Fixing an exception for certain query APIs if no SML was selected in the SMP Settings.
+  See [#414](https://github.com/phax/phoss-smp/issues/414)
 * Form editing pages now have sticky button bars
 * Updated to Peppol eDEC Code Lists v9.5
 * (SQL) Made sure that each manager call only uses a single DB connection (some used 2 in certain cases)
@@ -378,7 +476,8 @@ v8.0.10 - 2025-12-12
 * (SQL) Fixed an error that some SQL queries were not properly prefixed with the schema (if configured)
 
 v8.0.9 - 2025-12-10
-* Allow the "." in SMP IDs. This means the SMP ID regular expression was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
+* Allow the "." in SMP IDs.
+  This means the SMP ID regular expression was changed to `^[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9\\-]+)*$`
 
 v8.0.8 - 2025-12-10
 * Updated to ph-commons 12.1.0
@@ -395,10 +494,12 @@ v8.0.7 - 2025-11-14
 v8.0.6 - 2025-11-13
 * Extended the SMP status to include field `smp.rest-remote-query-api.enabled` containing the configuration property on remote query API
 * Deprecated the configuration property `hredelivery.sg.extension.on.si` in favour of the new `smp.hredelivery.*` properties
-* Introduced new configuration properties `smp.hredelivery.extension` and `smp.hredelivery.accesspointoib` for support of the HR eDelivery implementation. If they are used, the deprecated property must be removed. 
+* Introduced new configuration properties `smp.hredelivery.extension` and `smp.hredelivery.accesspointoib` for support of the HR eDelivery implementation.
+  If they are used, the deprecated property must be removed.
 
 v8.0.5 - 2025-11-04
-* Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants". The default values are the ones suitable for Peppol
+* Improved the SML Configuration to allow edit the "URL suffix to manage SMPs" and "URL suffix to manage Participants".
+  The default values are the ones suitable for Peppol
 * The "Business Cards" page got a "Refresh" button 
 * The "Update all Participants in Directory" functionality is now running in the background
 
@@ -410,8 +511,10 @@ v8.0.3 - 2025-10-23
 
 v8.0.2 - 2025-10-23
 * Removed the configuration property `hredelivery.xml.root.no.nsprefix` again, because the problem was resolved on HR side
-* Updated to ph-commons 12.0.4 to fix a bug with a potential `NullPointerException` in an internal cache. See [#391](https://github.com/phax/phoss-smp/issues/391)
-* When using phoss SMP with BDXR1 or BDXR2 API type, the internal JSON representation of the extensions can now be edited to allow for all fields. See [#393](https://github.com/phax/phoss-smp/issues/393)
+* Updated to ph-commons 12.0.4 to fix a bug with a potential `NullPointerException` in an internal cache.
+  See [#391](https://github.com/phax/phoss-smp/issues/391)
+* When using phoss SMP with BDXR1 or BDXR2 API type, the internal JSON representation of the extensions can now be edited to allow for all fields.
+  See [#393](https://github.com/phax/phoss-smp/issues/393)
 * Added the configuration property `smp.publicurl.mode` to the status information
 * Added a consistency check that `smp.forceroot=true` in combination with an `smp.publicurl` value containing a path is not allowed
 * Made sure, that a context path contained in `smp.publicurl` is handled correctly even if the application is deployed in a different context path
@@ -420,14 +523,19 @@ v8.0.2 - 2025-10-23
 v8.0.1 - 2025-10-13
 * Updated to ph-db 8.0.1
 * Updated to ph-web 11.1.1
-* (SQL) Fixed the schema name quoting for MySQL. See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
+* (SQL) Fixed the schema name quoting for MySQL.
+  See [#374](https://github.com/phax/phoss-smp/issues/374) - thx @mikalammi
 * (SQL) Replaced internal enum `EDatabaseType` with `EDatabaseSystemType` from ph-db
 * Outbound participant migrations can now be "cancelled" by performing an inbound participant migrations on them
-* Fixed exception when using the API with a non-existing participant ID. See [#381](https://github.com/phax/phoss-smp/issues/381) - thx @janwytze
-* Fixed invalid certificate validity period display text in edge case. See [#383](https://github.com/phax/phoss-smp/issues/381) - thx @wartab
+* Fixed exception when using the API with a non-existing participant ID.
+  See [#381](https://github.com/phax/phoss-smp/issues/381) - thx @janwytze
+* Fixed invalid certificate validity period display text in edge case.
+  See [#383](https://github.com/phax/phoss-smp/issues/381) - thx @wartab
 * Updated to Peppol eDEC Code Lists v9.4
-* Added new configuration property `hredelivery.xml.root.no.nsprefix` to use an empty XML namespace prefix for the root element. See [#382](https://github.com/phax/phoss-smp/discussions/382) - thx @tnakir
-* Added new configuration property `hredelivery.sg.extension.on.si` to copy the ServiceGroup extension over to the ServiceInformation element. See [#376](https://github.com/phax/phoss-smp/issues/376) - thx @horacis
+* Added new configuration property `hredelivery.xml.root.no.nsprefix` to use an empty XML namespace prefix for the root element.
+  See [#382](https://github.com/phax/phoss-smp/discussions/382) - thx @tnakir
+* Added new configuration property `hredelivery.sg.extension.on.si` to copy the ServiceGroup extension over to the ServiceInformation element.
+  See [#376](https://github.com/phax/phoss-smp/issues/376) - thx @horacis
 
 v8.0.0 - 2025-08-28
 * Requires Java 17 as the minimum version
@@ -440,17 +548,20 @@ v8.0.0 - 2025-08-28
 v7.2.8 - 2025-08-13
 * Updated to Peppol eDEC Code Lists v9.3
 * The default truststores in the provided `application.properties` files were changed to the new G2 + G3 combined ones
-* (SQL) Improved the MySQL migration v22 so that it also works with MariaDB. See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
+* (SQL) Improved the MySQL migration v22 so that it also works with MariaDB.
+  See [#365](https://github.com/phax/phoss-smp/discussions/365) - thx @Dataportuser
 * New Service Groups can now also be created only locally (and not in the SML) - to match the functionality of the API
 * The "Check DNS State" user interface was improved so that non-clickable URLs are not displayed as links
-* Added support for the public URL modes `x-forwarded-header` and `forwarded-header`. See [#369](https://github.com/phax/phoss-smp/issues/369) - thx @tramperdk
+* Added support for the public URL modes `x-forwarded-header` and `forwarded-header`.
+  See [#369](https://github.com/phax/phoss-smp/issues/369) - thx @tramperdk
 
 v7.2.7 - 2025-07-18
 * Updated to peppol-commons 11.0.3
 * When using the configuration property `smp.publicurl.mode` with value `dynamic-participant` is used, a warning is emitted because this does not work with the NAPTR lookup
 * (Security) Updated Postgres driver to mitigate CVE-2025-49146
 * (Peppol) The limitation for the SML registration API to allow only `http`, port 80 and the root path was removed
-* The login possibility from `/public` was removed. This also means, that the configuration property `webapp.public.login.enabled` has no effect anymore
+* The login possibility from `/public` was removed.
+  This also means, that the configuration property `webapp.public.login.enabled` has no effect anymore
 * The Peppol PKI G3 (2025) is now a know PKI in the "Certificate Information" page
 * Performance improvement when using the UI through reduction of database queries checking if a user is assigned to a user group
 * Extended the participant identifier value maximum length to 135 to comply to the Peppol PFUOI 4.4.0
@@ -461,12 +572,14 @@ v7.2.6 - 2025-05-20
 * Fixed a regression that may create issues when reading the password from configuration file (via update to ph-commons 11.2.5)
 
 v7.2.5 - 2025-05-14
-* SMP Redirect URLs may have be incorrect when containing special characters like `#`. This was solved by correctly escaping the data.
+* SMP Redirect URLs may have be incorrect when containing special characters like `#`.
+  This was solved by correctly escaping the data.
 
 v7.2.4 - 2025-05-14
 * Updated to peppol-commons 10.4.0
 * Added new `/ping` API endpoint to SMP web applications for an efficient aliveness check
-* The configuration files `webapp.properties` and `smp-server.properties` are no longer read. That was supposed to be done in v7.0.0 already.
+* The configuration files `webapp.properties` and `smp-server.properties` are no longer read.
+  That was supposed to be done in v7.0.0 already.
 * The consistency checks for Peppol Participant IDs using the `iso6523-actorid-upis` schemes were strengthened
 * Fixed a regression, that the "Certificate Information" page did not correctly show what went wrong
 * Made sure that all SMP Redirects are listed in the `/{participantID}` API response
@@ -474,11 +587,15 @@ v7.2.4 - 2025-05-14
 
 v7.2.3 - 2025-04-10
 * (SQL) Database schema names are no longer checked with a regular expression.
-* (Security) Avoid that session IDs get encoded in URLs so that they don't appear in any log files. This implies that the usage of Cookies becomes mandatory.
+* (Security) Avoid that session IDs get encoded in URLs so that they don't appear in any log files.
+  This implies that the usage of Cookies becomes mandatory.
 
 v7.2.2 - 2025-03-06
-* Fixed a bug when editing Business Cards on the UI with CSP enabled. This was a regression from 7.2.1. See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
-* Fixed an internal error, when an Endpoint with an unknown transport profile is contained. This was a regression from 7.2.0.
+* Fixed a bug when editing Business Cards on the UI with CSP enabled.
+  This was a regression from 7.2.1.
+  See [#313](https://github.com/phax/phoss-smp/issues/313) - thx @MariaSpr
+* Fixed an internal error, when an Endpoint with an unknown transport profile is contained.
+  This was a regression from 7.2.0.
 * Updated to Peppol eDEC Code Lists v9.1
 * The Identifier Mappings were updated to support the third state "removed" as well.
 * Document Type Identifiers and Process Identifiers that have the state "removed" get a red badge rendered.
@@ -488,7 +605,8 @@ v7.2.1 - 2025-02-27
 * Updated to ph-oton 9.3.0
 * Now the local deletion of Service Groups works as expected
 * Added a work around to make sure, deletion of Participants in the Peppol Directory will work
-* Improved the Content Security Policy to not allow inline JS. [#312](https://github.com/phax/phoss-smp/issues/312) - thx @mirvnillith
+* Improved the Content Security Policy to not allow inline JS.
+  [#312](https://github.com/phax/phoss-smp/issues/312) - thx @mirvnillith
 
 v7.2.0 - 2025-01-09
 * Updated to Peppol eDEC Code Lists v9.0
@@ -498,29 +616,36 @@ v7.2.0 - 2025-01-09
 * (SQL / MongoDB) The Service Endpoint list and tree page displays quicker, because the owning service group as well as the transport profile is not queried for each SG again
 * Internal APIs were altered to take IDs instead of the complete objects
 * Added new landing page, to make sure that the login is quick and not delayed by loading all service groups
-* It is now possible to delete Service Groups only locally (so not in the SML). This can be beneficial to resolve inconsistencies
+* It is now possible to delete Service Groups only locally (so not in the SML).
+  This can be beneficial to resolve inconsistencies
 
 v7.1.7 - 2024-10-17
-* (XML) Fixed a deadlock in bulk endpoint URL and certificate change. See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
+* (XML) Fixed a deadlock in bulk endpoint URL and certificate change.
+  See [#297](https://github.com/phax/phoss-smp/issues/297) - thx @seciq
 
 v7.1.6 - 2024-09-20
 * (Security) Updated to protobuf 4.28.2 fixing CVE-2024-7254
 
 v7.1.5 - 2024-08-20
-* Improved the "Tasks/problems" page so that it renders quicker. It doesn't show the details of a certificate for each endpoint anymore.
-* Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory. See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
-* Tried to lower the memory consumption for "bulk change URL" and "bulk change certificate". See [#291](https://github.com/phax/phoss-smp/issues/291)
+* Improved the "Tasks/problems" page so that it renders quicker.
+  It doesn't show the details of a certificate for each endpoint anymore.
+* Added new REST API `/businesscard/{participantID}/push` to explicitly push a Business Card to the Directory.
+  See [#269](https://github.com/phax/phoss-smp/issues/269) - thx @dextreza
+* Tried to lower the memory consumption for "bulk change URL" and "bulk change certificate".
+  See [#291](https://github.com/phax/phoss-smp/issues/291)
 * (Docker) Improved the memory assignment to Tomcat inside the Docker image (`-XX:InitialRAMPercentage=10 -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80`)
 
 v7.1.4 - 2024-07-30
 * Updated to peppol-commons 9.5.x
 * Updated to eDEC Code Lists v8.9
 * (Security) Updated to dnsjava 3.6.x fixing CVE-2024-25638
-* Improved the consistency of the SMP settings by falling back to configuration values. See [#267](https://github.com/phax/phoss-smp/pull/267) - thx @anakinj
+* Improved the consistency of the SMP settings by falling back to configuration values.
+  See [#267](https://github.com/phax/phoss-smp/pull/267) - thx @anakinj
 
 v7.1.3 - 2024-05-24
 * Updated to peppol-commons 9.4.x
-* Fixed the usage of non-Peppol compliant identifiers with the SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275)
+* Fixed the usage of non-Peppol compliant identifiers with the SMP identifier type `peppol-lax`.
+  See [#275](https://github.com/phax/phoss-smp/issues/275)
 
 v7.1.2 - 2024-04-24
 * Ensured Java 21 compatibility
@@ -529,7 +654,8 @@ v7.1.2 - 2024-04-24
 * Added the DBNA PKIs as known to the "Certificate information" page
 * (Docker) All Docker images from 7.1.1 on are optimized to remove unused web applications
 * Updated to eDEC Code Lists v8.8
-* Added new SMP identifier type `peppol-lax`. See [#275](https://github.com/phax/phoss-smp/issues/275) - thx @emilbokenstrand
+* Added new SMP identifier type `peppol-lax`.
+  See [#275](https://github.com/phax/phoss-smp/issues/275) - thx @emilbokenstrand
 
 v7.1.1 - 2024-02-27
 * (Security) Updated to xmlsec 3.0.4 for security reasons (CVE-2023-44483)
@@ -570,19 +696,27 @@ v7.0.0-rc1 - 2023-04-03
 * Using Java 11 as the baseline
 * Using **Servlet API 5.0.0** as the baseline: **JakartaEE 9, Java 11+, Apache Tomcat v10.0.x, Jetty 11.x**
 * Updated to ph-commons 11
-* Added new configuration property to disable the display of the Environment Variable page (`webapp.page.admin.sysinfo.envvars.disabled`). See [issue #236](https://github.com/phax/phoss-smp/issues/236) - thanks @smahieu87
-* Improved the consistency checks for the `smp.publicurl` configuration property. If this value is set but invalid, the SMP will refuse to start. Additionally, if the value is modified during runtime, a check on the "Problems / Tasks" page was added. See [issue #237](https://github.com/phax/phoss-smp/issues/237) - thanks @smahieu87
+* Added new configuration property to disable the display of the Environment Variable page (`webapp.page.admin.sysinfo.envvars.disabled`).
+  See [issue #236](https://github.com/phax/phoss-smp/issues/236) - thanks @smahieu87
+* Improved the consistency checks for the `smp.publicurl` configuration property.
+  If this value is set but invalid, the SMP will refuse to start.
+  Additionally, if the value is modified during runtime, a check on the "Problems / Tasks" page was added.
+  See [issue #237](https://github.com/phax/phoss-smp/issues/237) - thanks @smahieu87
 
 v6.0.7 - 2023-02-23
 * Updated to Log4J 2.20.0
-* Support for "User Tokens" for authentication at the REST API were added. That can be used as a replacement for BasicAuth. That makes the usage of the REST API more secure. See [issue #196](https://github.com/phax/phoss-smp/issues/196) - thanks @sakasaka19
+* Support for "User Tokens" for authentication at the REST API were added.
+  That can be used as a replacement for BasicAuth.
+  That makes the usage of the REST API more secure.
+  See [issue #196](https://github.com/phax/phoss-smp/issues/196) - thanks @sakasaka19
 * (SQL) Updated to Flyway 9.15.0
 
 v6.0.6 - 2023-02-15
 * Migrated web.xml to use Servlet API 3.0 XSD
 * Fixed XSI schemaLocation for Oracle XSD in weblogic.xml
 * Updated the known names to eDEC Code List v8.3.1
-* Fixed an ArrayIndexOutOfBoundsException when a single `$` character is contained in a configuration property with variable resolution enabled. See [issue #234](https://github.com/phax/phoss-smp/issues/234) - thanks @Kristieb
+* Fixed an ArrayIndexOutOfBoundsException when a single `$` character is contained in a configuration property with variable resolution enabled.
+  See [issue #234](https://github.com/phax/phoss-smp/issues/234) - thanks @Kristieb
 * Beautified the Certificate Information page to spot errors quicker
 
 v6.0.5 - 2022-12-15
@@ -624,10 +758,12 @@ v6.0.0-RC1 - 2022-08-26
 * Added a configuration property that can be used to turn off the details about login errors (`webapp.security.login.errordetails`)
 * Added configuration properties to replace the logo image in the public part
 * The system used to configuration item was updated so that only one configuration file is needed and variables are supported
-    * The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+    * The configuration files `private-webapp.properties` and `webapp.properties` are deprecated and should not be used anymore.
+      All the properties should be placed in `application.properties`.
     * The system properties `peppol.smp.webapp.properties.path` and `smp.webapp.properties.path` are no longer evaluated and will lead to a startup error.
     * The environment variable `SMP_WEBAPP_CONFIG` is no longer evaluated and will lead to a startup error.
-    * The configuration files `private-smp-server.properties` and `smp-server.properties` are deprecated and should not be used anymore. All the properties should be placed in `application.properties`.
+    * The configuration files `private-smp-server.properties` and `smp-server.properties` are deprecated and should not be used anymore.
+      All the properties should be placed in `application.properties`.
     * The system properties `peppol.smp.server.properties.path` and `smp.server.properties.path` are no longer evaluated and will lead to a startup error.
     * The environment variable `SMP_SERVER_CONFIG` is no longer evaluated and will lead to a startup error.
 * The display of certificate information across the administration has been unified
@@ -641,37 +777,49 @@ v5.7.1 - 2022-08-08
 * (SQL) Updated the PostgreSQL JDBC driver 42.4.1 to fix CVE-2022-31197
 
 v5.7.0 - 2022-05-17
-* Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys). See [[Migrations]] page.
-* Updated to phoss-directory 0.10.x (updated Directory client proxy configuration keys). See [[Migrations]] page.
+* Updated to peppol-commons 8.7.x (updated SMP client proxy configuration keys).
+  See [[Migrations]] page.
+* Updated to phoss-directory 0.10.x (updated Directory client proxy configuration keys).
+  See [[Migrations]] page.
 * Updated to ph-oton 8.4.0 which lead to dropping support for old Internet Explorer versions for the UI.
 * Added experimental support for OASIS BDXR SMP v2 via the new `smp.rest.type` [[Configuration]] value `bdxr2`
-* The "not before" and the "not after" dates of the SMP certificate can be shown in the status. See [issue #203](https://github.com/phax/phoss-smp/issues/203) - thanks @jonaswest
+* The "not before" and the "not after" dates of the SMP certificate can be shown in the status.
+  See [issue #203](https://github.com/phax/phoss-smp/issues/203) - thanks @jonaswest
 * The check in "Tasks/problems" to see if the SMP is already registered to the SML was limited to the Peppol mode
-* Participants previously migrated to another SMP can be migrated again, if necessary. See [issue #209](https://github.com/phax/phoss-smp/issues/209) - thanks @sakasaka19
+* Participants previously migrated to another SMP can be migrated again, if necessary.
+  See [issue #209](https://github.com/phax/phoss-smp/issues/209) - thanks @sakasaka19
 * If an outbound proxy server is configured, that is displayed on the left hand side under the menu in the UI
 * (SQL) Fixed a syntax error in Oracle migration V15
 * (SQL) Improved the SQL syntax support for Oracle
-* (SQL) Started adding support for DB2 as an SQL backend. **The DB2 support is still considered experimental, so handle with care** - thanks @gilescp for providing all the input
-* (SQL) Added support for multilingual names in Business Cards if created via the import. See [issue #210](https://github.com/phax/phoss-smp/issues/210) - thanks @tmhide
-* (SQL) Removed the length constraint from `smp_service_metadata_red.redirectionUrl`. See [issue #206](https://github.com/phax/phoss-smp/issues/206) - thanks @tmhide
+* (SQL) Started adding support for DB2 as an SQL backend.
+  **The DB2 support is still considered experimental, so handle with care** - thanks @gilescp for providing all the input
+* (SQL) Added support for multilingual names in Business Cards if created via the import.
+  See [issue #210](https://github.com/phax/phoss-smp/issues/210) - thanks @tmhide
+* (SQL) Removed the length constraint from `smp_service_metadata_red.redirectionUrl`.
+  See [issue #206](https://github.com/phax/phoss-smp/issues/206) - thanks @tmhide
 
 v5.6.2 - 2022-03-18
 * SMPs configured to provide the OASIS BDXR SMP v1 REST API can now also use a context path to register at the SML
 
 v5.6.1 - 2022-02-24
-* (SQL) Fixed a syntax error in PostgreSQL migration V17. See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
+* (SQL) Fixed a syntax error in PostgreSQL migration V17.
+  See [issue #201](https://github.com/phax/phoss-smp/issues/201) - thanks @tmhide
 
 v5.6.0 - 2022-02-22
-* (SQL) Initial Oracle support is available. One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
+* (SQL) Initial Oracle support is available.
+  One happy user is known, but if you have troubles, just ping me - thanks Vladimiras Kovalkovas
 * Updated to the new Peppol SMP specification 1.2.0 - using Canonicalization method `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` from May 1st, 2022
 * The "Check DNS state" of the Service Groups should now also work for non-Peppol CEF-based configurations
 * Extended the REST API to support export and import of data
 * Extended the REST API to support migration of participants
 * Import with "overwrite" enabled, does no longer delete the Service Group in the SML but only locally
-* (SQL) Changed a table name for Oracle (Flyway v16). See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
-* (SQL) Fixed an error, that by accident the owners of other ServiceGroups were changed. See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
+* (SQL) Changed a table name for Oracle (Flyway v16).
+  See [issue #62](https://github.com/phax/phoss-smp/issues/62) - thanks @JonasZal
+* (SQL) Fixed an error, that by accident the owners of other ServiceGroups were changed.
+  See [issue #195](https://github.com/phax/phoss-smp/issues/195) - thanks @sakasaka19
 * (SQL) Changed two columns in table `smp_secuser` from `clob` to `varchar(200)` for Oracle (Flyway v17)
-* The participants migrations pages are now shown, even if the preconditions are not fulfilled. This can be used to view historic data.
+* The participants migrations pages are now shown, even if the preconditions are not fulfilled.
+  This can be used to view historic data.
 * Participant migrations can now be deleted from the UI
 * The participant migrations pages now have a "Refresh" button
 
@@ -746,7 +894,8 @@ v5.3.3 - 2021-08-20
 * When listing certificates, the alias is also shown if it is available
 
 v5.3.2 - 2021-01-15
-* [MongoDB] Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly. This is a regression error introduced in 5.2.6.
+* [MongoDB] Fixed an error in the MongoDB backend that prevented the endpoint processes to be handled correctly.
+  This is a regression error introduced in 5.2.6.
 
 v5.3.1 - 2020-11-03
 * (SQL) If the DB connection is lost during a run, it can now be re-established via the GUI
@@ -754,7 +903,8 @@ v5.3.1 - 2020-11-03
 
 v5.3.0 - 2020-10-06
 * When registering the SMP to the SML, it can now be done using "https" addresses (when not in Peppol mode)
-* Updating to the latest Directory software includes a change in the resolution of configuration files. See the [[Migrations]] page for details.
+* Updating to the latest Directory software includes a change in the resolution of configuration files.
+  See the [[Migrations]] page for details.
 * (SQL) Mind the changes to the DB layout
 
 v5.3.0 Release Candidate 6 - 2020-09-09
@@ -776,7 +926,8 @@ v5.3.0 Release Candidate 2 - 2020-08-25
 * (SQL) Added the possibility to initially setup the database using Flyway
 * Changed the license of the `phoss-smp-backend-sql` module to Apache 2.0 because nothing of the original source code is left
 * (SQL) Dropped the support for the specific DB user management - only the build-in user management can be used
-* Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145)). To use this functionality, the new configuration item `smp.rest.remote.queryapi.disabled` must be set to `false`.
+* Added support for a query API (see [issue #145](https://github.com/phax/phoss-smp/issues/145)).
+  To use this functionality, the new configuration item `smp.rest.remote.queryapi.disabled` must be set to `false`.
 
 v5.3.0 Release Candidate 1 - 2020-08-20
 * Updated the list of known identifiers to Peppol Code list 7.2
@@ -857,7 +1008,8 @@ v5.2.0 - 2019-07-18
         * `peppol-smp-server-webapp-xml` &rarr; `phoss-smp-webapp-xml`
     * The Maven artifact IDs were changed according to the new submodule names  
     * All internal package names were changed to reflect the new naming (`com.helger.peppol.smpserver.*` was changed to `com.helger.phoss.smp.*`)
-    * System property names, configuration file names or configuration properties are **NOT changed**. If you don't develop against phoss SMP, nothing changed for you
+    * System property names, configuration file names or configuration properties are **NOT changed**.
+      If you don't develop against phoss SMP, nothing changed for you
 * Slightly changed the wording in the small hint menu in the secure area (see [issue #100](https://github.com/phax/phoss-smp/issues/100))
 * Changed the order on the "SMP Settings" page, so that "SMK/SML" comes before "Directory" (because it is more important)
 * The "Tasks/problems" page now also checks, if the SMP is registered to the SML (see [issue #101](https://github.com/phax/phoss-smp/issues/101))
@@ -889,7 +1041,8 @@ v5.1.0 - 2019-03-20
 * Updated user interface to use Bootstrap 4.3.1
 * Reworked the REST API error handling, so that errors are propagated more clearly (see issues [issue #72](https://github.com/phax/phoss-smp/issues/72) and [issue #80](https://github.com/phax/phoss-smp/issues/80)).
 * Added new configuration file property `smp.rest.log.exceptions` with the default value of `false`
-* Added new setting if Directory is required or not. Certain warnings are enabled/disabled depending on that status.  
+* Added new setting if Directory is required or not.
+  Certain warnings are enabled/disabled depending on that status.
 * The Status API got a new item `smp.pd.needed` that contains the new setting if the Directory is needed or not.
 * The certificate update API was integrated in the SMP (see issue [issue #70](https://github.com/phax/phoss-smp/issues/70)).
 * When using identifier type `simple` it is now possible to created process identifiers without a scheme (see issue [issue #87](https://github.com/phax/phoss-smp/issues/87)).
@@ -908,8 +1061,11 @@ v5.0.8 - 2018-10-30
 v5.0.7 - 2018-10-29
 * Added new `webapps.properties` configuration item `global.debugjaxws` of type `boolean` to enable WS debug logging
 * Renamed the administration page "SML information" to "SML configuration"
-* Instead of maintaining the SML URL manually in the settings, you now need to chose one of the configured "SML configurations". This implies that the configuration property `sml.url` got useless.
-* The name of the Directory can now be customized using `webapps.properties` configuration item `webapp.directory.name`. By default it is "PEPPOL Directory" but it may be "TOOP Directory" for TOOP as well. This is a pure user interface configuration item and has no functional implications.
+* Instead of maintaining the SML URL manually in the settings, you now need to chose one of the configured "SML configurations".
+  This implies that the configuration property `sml.url` got useless.
+* The name of the Directory can now be customized using `webapps.properties` configuration item `webapp.directory.name`.
+  By default it is "PEPPOL Directory" but it may be "TOOP Directory" for TOOP as well.
+  This is a pure user interface configuration item and has no functional implications.
 * It's now possible to edit the extension of an Endpoint on the UI (see [issue #74](https://github.com/phax/phoss-smp/issues/74)).
 * Improved the visualization of extensions when viewing the details of an object
 * In case a BusinessCard exists without a `ServiceGroup`, this no longer causes an exception
@@ -918,7 +1074,9 @@ v5.0.7 - 2018-10-29
 * Updated to PEPPOL Directory API 0.6.2
 * Error handling was improved if an error occurred when communicating with the SML.
 * The Status API got a new item `build.timestamp`
-* The SQL backend now uses MySQL Connector/Java 8.0.x. I had issues with the timestamp handling which forced me to add `useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC` to the JDBC connection URL. But the solution is still binary compatible with the previous MySQL 5.1 connector version.
+* The SQL backend now uses MySQL Connector/Java 8.0.x.
+  I had issues with the timestamp handling which forced me to add `useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC` to the JDBC connection URL.
+  But the solution is still binary compatible with the previous MySQL 5.1 connector version.
 * Fixed an error with same internal ID when copying Business Cards on the UI
 
 v5.0.6 - 2018-06-04
@@ -940,12 +1098,15 @@ v5.0.4 - 2018-03-27
 * The `/complete/` and the `/list/` REST APIs are now available for the OASIS BDXR as well
 * The sub-projects previously licensed under EUPL 1.1/MPL 1.1 are now licensed under MPL 2.0
 * The automatic PEPPOL Directory update on import/REST API was fixed (see [issue #52](https://github.com/phax/phoss-smp/issues/52))
-* The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/phoss-smp/issues/58)). Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
-* Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/phoss-smp/issues/53)). Configure via property `sml.needed` in `smp-server.properties`.
+* The list of managed participants on the public start page can be disabled (see [issue #58](https://github.com/phax/phoss-smp/issues/58)).
+  Configure via property `webapp.startpage.participants.none` in `webapps.properties`.
+* Warning about disabled SML can be turned off (see [issue #53](https://github.com/phax/phoss-smp/issues/53)).
+  Configure via property `sml.needed` in `smp-server.properties`.
 * Added configurable timeouts from SMP to SML using the properties `sml.connection.timeout.ms` and `sml.request.timeout.ms` as mentioned in [issue #67](https://github.com/phax/phoss-smp/issues/67). 
 * The `Certificate information` page now has explicit support for the new OpenPEPPOL PKI v3
 * By using the predefined truststore path `truststore/complete-truststore.jks` with password `peppol` support for OpenPEPPOL PKI v2 and v3 is provided
-* By updating to PEPPOL Directory 0.6.0 the extended PD Client configuration in file `pd-client.properties` can be used. See https://github.com/phax/peppol-directory/#pd-client for details.
+* By updating to PEPPOL Directory 0.6.0 the extended PD Client configuration in file `pd-client.properties` can be used.
+  See https://github.com/phax/peppol-directory/#pd-client for details.
 
 v5.0.3 - 2017-07-21
 * Initial support for SMP Docker images was added
@@ -963,13 +1124,15 @@ v5.0.2 - 2017-04-04
 * Added a new entry to the "Tasks/problems" page if the default password of the default Admin user was not changed
 * Improved and unified logging a bit
 * Vagrant configuration has been updated to work with the new structure from 5.0.1
-* Made the public start page static to decrease server load. The previous layout can be restored by switching the property `webapp.startpage.dynamictable` to `true` in the `webapp.properties` file.
+* Made the public start page static to decrease server load.
+  The previous layout can be restored by switching the property `webapp.startpage.dynamictable` to `true` in the `webapp.properties` file.
 * Added support for a writable REST API to create/update/delete BusinessCards per API (see [issue #43](https://github.com/phax/phoss-smp/issues/43))
 
 v5.0.1 - 2016-11-27
 * There are now 2 separate web applications for the SQL and the XML backend to resolve a problem with WildFly if a `persistence.xml` is in the class path but the XML backend is used.
 * An incompatibility with .NET using the inclusive canonicalization algorithm was fixed ("\r\n" vs. "\n")
-* The canonicalization algorithm used in the signature was changed to "exclusive" as stated in the PEPPOL SMP specification. The OASIS BDXR version still requires the use of the "inclusive" version.
+* The canonicalization algorithm used in the signature was changed to "exclusive" as stated in the PEPPOL SMP specification.
+  The OASIS BDXR version still requires the use of the "inclusive" version.
 
 v5.0.0 - 2016-11-15
 * Naming the solution "phoss SMP" plus branding
@@ -981,7 +1144,8 @@ v5.0.0 Release Candidate 2 - 2016-11-07
 * Delete Business Card when Service Group gets deleted (see [issue #31](https://github.com/phax/phoss-smp/issues/31))
 * Using specific namespace prefixes for SMP REST responses ('smp' in PEPPOL mode and `bdxr` in BDXR mode)
 * The endpoint list can now also be view as a tree structure (see [issue #36](https://github.com/phax/phoss-smp/issues/36))
-* Identifier case sensitivity (or insensitivity) is now based upon the used identifier schemes (to comply with the generic BDXR SMP CS03 specification). In BDXR mode all identifier types are case insensitive where in PEPPOL mode only the participant identifiers are case insensitive (when using the `iso6523-actorid-upis` scheme).
+* Identifier case sensitivity (or insensitivity) is now based upon the used identifier schemes (to comply with the generic BDXR SMP CS03 specification).
+  In BDXR mode all identifier types are case insensitive where in PEPPOL mode only the participant identifiers are case insensitive (when using the `iso6523-actorid-upis` scheme).
 * Service groups, endpoints and Business Cards can now be exported and imported to simplify the migration with all data to a different SMP (see [issue #37](https://github.com/phax/phoss-smp/issues/37))
 * Added the possibility to delete empty processes and empty document types from the list of endpoints.
 * A simple [Vagrant](https://www.vagrantup.com/) setup for SMP was provided by [@jerouris](https://github.com/jerouris) and can be found at https://github.com/phax/phoss-smp/tree/peppol-smp-server-parent-pom-5.0.0-rc2/vagrant
@@ -1035,7 +1199,8 @@ v4.0.3 - 2015-11-09
 * Added new version number property ('webapp.version' in file webapp.properties)
 
 v4.0.2 - 2015-11-05
-* Added the configuration option `smp.rest.writableapi.disabled` to disable the non-standard writable REST API programmatically. See [[Configuration]] for details.
+* Added the configuration option `smp.rest.writableapi.disabled` to disable the non-standard writable REST API programmatically.
+  See [[Configuration]] for details.
 * Updated the SML client so that it works with the new CIPA SMK 3.0.0 (passing SMP-ID when deleting a participant)
 
 v4.0.1 - 2015-10-08
