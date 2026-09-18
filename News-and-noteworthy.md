@@ -1,5 +1,13 @@
 # Releases
 
+v8.4.4 - work in progress
+* (SQL) A new block of IDs is now reserved atomically, so that several SMP instances sharing one database can no longer hand out the same IDs.
+  Previously the counter stored in the `smp_settings` entry `latest-id` was read with a plain `SELECT` and written back with an absolute `UPDATE`, without any locking, so that two instances reading the counter at the same time reserved the identical block of 20 IDs.
+  The lock of the ID factory only serializes the threads of a single JVM and can not help across instances.
+  Affected were all IDs taken from the global ID factory - among them the business card entities, contacts and identifiers, the participant migrations and the SML information - which either ran into a primary key violation or overwrote an existing row.
+  The new counter value is now written with a conditional `UPDATE` that only matches if the stored value is still the one that was read, and the whole reservation is retried in a new transaction if another instance was faster.
+  Additionally a failed reservation now leads to an exception, instead of silently handing out the IDs of a block that was never persisted.
+
 v8.4.3 - 2026-09-10
 * Added support for two-factor authentication (TOTP, RFC 6238) of the management GUI, based on the new library [ph-totp](https://github.com/phax/ph-totp) 2.1.0.
   Based on [#547](https://github.com/phax/phoss-smp/pull/547) - thx @vrbyjimmy.
