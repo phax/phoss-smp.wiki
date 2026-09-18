@@ -1,6 +1,11 @@
 # Releases
 
 v8.4.4 - work in progress
+* (SQL) Fixed the counting of the Business Cards on MySQL, which failed with a syntax error because the statement used `COUNT (DISTINCT pid)`, with a blank between the name of the function and the opening parenthesis.
+  MySQL only accepts that blank if the SQL mode `IGNORE_SPACE` is enabled, which is not the default.
+  The query therefore returned -1 on MySQL, so that the *Business Cards* page showed a wrong total number of entries, and the button *Publish all Business Cards to the Directory* was permanently disabled, because it is only enabled if the total count is positive.
+  MySQL installations are affected since v8.4.0, because the server side pagination introduced there is what started to call the counting method.
+  Based on [#559](https://github.com/phax/phoss-smp/pull/559) - thx @vrbyjimmy.
 * (SQL) A new block of IDs is now reserved atomically, so that several SMP instances sharing one database can no longer hand out the same IDs.
   Previously the counter stored in the `smp_settings` entry `latest-id` was read with a plain `SELECT` and written back with an absolute `UPDATE`, without any locking, so that two instances reading the counter at the same time reserved the identical block of 20 IDs.
   The lock of the ID factory only serializes the threads of a single JVM and can not help across instances.
