@@ -13,6 +13,13 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
   Only a new table is created - no existing table is touched - so nothing needs to be migrated and no reorganization is required.
   The table stays empty as long as the feature is not enabled via `smp.totp.enabled` and no user enrolled, and it is created independent of that property.
   If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V37` is applied before starting.
+* Since v8.4.4 the new database migration `V38` is applied automatically at startup. It creates the indexes that were missing on the hot paths, on the tables `smp_ownership`, `smp_bce`, `smp_service_metadata_red`, `smp_endpoint`, `smp_pmigration`, `smp_audit`, `smp_secuser` and `smp_secusertoken`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  Only indexes are created - no table, column or constraint is touched - so existing data is preserved and no application change is required.
+  Which indexes are created depends on the dialect, because some of them exist since `V1` respectively `V8` already.
+  See the [[News and noteworthy]] page for the full list.
+  The indexes are created unconditionally, so if you created one of them manually on your installation, drop it before starting, because `V38` fails otherwise.
+  Creating an index locks the respective table for the duration of the creation, so plan the startup accordingly if the tables `smp_audit` or `smp_endpoint` are large.
+  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V38` is applied before starting.
 
 # Upgrade from 8.2 to 8.3
 

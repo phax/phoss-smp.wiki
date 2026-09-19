@@ -1,6 +1,12 @@
 # Releases
 
 v8.4.4 - work in progress
+* (SQL) Added the new database migration `V38` that creates the indexes that were missing on the hot paths, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  Created in all dialects are `IX_smp_endpoint_tprofile` on `smp_endpoint (transportProfile)` for the transport profile usage check, `IX_smp_pmigration_dir_state` on `smp_pmigration (direction, state)` and `IX_smp_pmigration_pid` on `smp_pmigration (pid)` for the listing and the deletion of participant migrations, `IX_smp_audit_dt` on `smp_audit (dt)` and `IX_smp_audit_userid` on `smp_audit (userid)` for the audit list, which is ordered by date and filtered by user and which grows unbounded, and `IX_smp_secusertoken_userid` on `smp_secusertoken (userid)` for the resolution of a user token to its user.
+  `IX_smp_secuser_email` on `smp_secuser (email)` is created for all dialects except DB2 and SQL Server, `IX_smp_ownership_username` on `smp_ownership (username)` for all except MySQL, `IX_smp_secuser_loginname` on `smp_secuser (loginname)` for MySQL, PostgreSQL and Oracle, `IX_smp_smr_participant` on `smp_service_metadata_red (businessIdentifierScheme, businessIdentifier)` for PostgreSQL, DB2 and SQL Server, and `IX_smp_bce_pid` on `smp_bce (pid)` for PostgreSQL and Oracle - the remaining dialects already have these indexes since `V1` respectively `V8`.
+  On MySQL the columns `loginname` and `email` are of type `TEXT`, so they are indexed by their first 191 characters.
+  The indexes are created unconditionally - if you already created one of them manually, drop it before starting, because the migration fails otherwise.
+  Based on [#554](https://github.com/phax/phoss-smp/pull/554) - thx @ismailbennani.
 * (SQL) Fixed the counting of the Business Cards on MySQL, which failed with a syntax error because the statement used `COUNT (DISTINCT pid)`, with a blank between the name of the function and the opening parenthesis.
   MySQL only accepts that blank if the SQL mode `IGNORE_SPACE` is enabled, which is not the default.
   The query therefore returned -1 on MySQL, so that the *Business Cards* page showed a wrong total number of entries, and the button *Publish all Business Cards to the Directory* was permanently disabled, because it is only enabled if the total count is positive.
