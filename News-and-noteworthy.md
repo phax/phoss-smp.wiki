@@ -1,6 +1,11 @@
 # Releases
 
 v8.4.4 - work in progress
+* The session cookie (`JSESSIONID`) now uses `SameSite=Strict` by default, so that a browser does not send it on cross-site requests.
+  The value is configurable with the new configuration property `webapp.session.cookie.samesite`, that accepts `Strict`, `Lax` and `None` - an empty value leaves the attribute untouched, so that only the `web.xml` or the application server determine it.
+  Because of `Strict`, following a link from an external page into the management GUI now leads to the login page, as the session cookie is not sent with that request.
+  If `None` is used, the cookie must be marked as `Secure` as well, otherwise browsers reject it - a warning is logged on startup in that case.
+  See [#565](https://github.com/phax/phoss-smp/issues/565).
 * The session cookie (`JSESSIONID`) can now be marked with the `Secure` flag, so that a browser only sends it via https, using the new configuration property `webapp.session.cookie.secure`.
   Possible values are `true`, `false` and `auto`, with `auto` being the default: it enables the flag, if `smp.publicurl` is an `https` URL, and leaves it untouched otherwise, so that installations that are only reachable via plain http - like a local development instance - keep working without any change.
   Only the explicit values `true` and `false` overrule an existing setting from the `web.xml` or from the application server.

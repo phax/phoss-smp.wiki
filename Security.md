@@ -53,6 +53,7 @@ Frontend related:
 * `webapp.page.admin.monitoring.sessions.disabled` (since v6.0.0) - set this to `true`
 * `webapp.systemmsg.usemarkdown` (since v6.0.1) - set this to `false` to disable the usage of Markdown (MD) in system messages
 * `webapp.session.cookie.secure` (since v8.4.4) - set this to `true` to enforce the `Secure` flag of the session cookie. By default (`auto`) the flag is set, if `smp.publicurl` is an `https` URL
+* `webapp.session.cookie.samesite` (since v8.4.4) - the value of the `SameSite` attribute of the session cookie. By default `Strict` is used, so that a browser does not send the session cookie on cross-site requests
 * `http.method.options.disabled` - set this to `false` to disable the support for the HTTP OPTIONS verb
 * `csp.enabled` - set this to `true` to enable the Content Security Policy
 * `csp.enabled.reporting` - set this to `false` to avoid that the server gets eventually swamped with CSP reports
