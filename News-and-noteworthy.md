@@ -1,6 +1,11 @@
 # Releases
 
 v8.4.4 - work in progress
+* The session cookie (`JSESSIONID`) can now be marked with the `Secure` flag, so that a browser only sends it via https, using the new configuration property `webapp.session.cookie.secure`.
+  Possible values are `true`, `false` and `auto`, with `auto` being the default: it enables the flag, if `smp.publicurl` is an `https` URL, and leaves it untouched otherwise, so that installations that are only reachable via plain http - like a local development instance - keep working without any change.
+  Only the explicit values `true` and `false` overrule an existing setting from the `web.xml` or from the application server.
+  The flag is set on startup, before the `ServletContext` is initialized, because the session cookie configuration is immutable afterwards.
+  See [#563](https://github.com/phax/phoss-smp/issues/563).
 * (MongoDB) Added the indexes that were missing on the hot paths, as the counterpart of the SQL migration `V38`.
   They are created on startup, like all the other MongoDB indexes: `dt` on `smp-audit`, which grows unbounded and is only ever read sorted by date, so that reading it no longer needs a collection scan with an in-memory sort; `sgid, doctypeid` on `smp-serviceinfo` and on `smp-redirect` for the Service Metadata lookup of the REST API, which is the most frequent query of an SMP at all; `ownerid` on `smp-servicegroup` for the listing of the Service Groups of a single owner; `email` on `users` for the login; and `tokens.token` on `user-tokens` for the resolution of a Bearer token, which happens on every token authenticated REST request.
   On `smp-redirect` and `smp-serviceinfo` the Document Type is part of the index, so that the lookup by Service Group alone - used when a Service Group is deleted - can use it as well.
