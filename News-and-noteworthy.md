@@ -1,6 +1,11 @@
 # Releases
 
 v8.4.4 - work in progress
+* The configuration property `webapp.security.login.errordetails` now defaults to `false`, so that a failed login in the management GUI shows the same generic error message, no matter whether the login name is unknown, the password is wrong, or the user is deleted, disabled or lacks the required role.
+  Previously it defaulted to `true` for backwards compatibility, which allowed an unauthenticated user to find out whether a specific user exists.
+  Set the property to `true` explicitly to get the previous behaviour back on a development or a troubleshooting installation.
+  The detailed reason is still written to the audit log, so it stays available under *Administration / Audit*.
+  See [#564](https://github.com/phax/phoss-smp/issues/564) - thx @RetarusEDI.
 * The session cookie (`JSESSIONID`) now uses `SameSite=Strict` by default, so that a browser does not send it on cross-site requests.
   The value is configurable with the new configuration property `webapp.session.cookie.samesite`, that accepts `Strict`, `Lax` and `None` - an empty value leaves the attribute untouched, so that only the `web.xml` or the application server determine it.
   Because of `Strict`, following a link from an external page into the management GUI now leads to the login page, as the session cookie is not sent with that request.

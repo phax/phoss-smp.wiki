@@ -49,7 +49,7 @@ Frontend related:
 * `global.debug` - set to `false` for less logging
 * `global.debugjaxws` - set to `false` for less logging
 * `webapp.public.login.enabled` (until v7.2.6) - set this to `false` to disable the display of the "Login" button in the public part
-* `webapp.security.login.errordetails` (since v6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.)
+* `webapp.security.login.errordetails` (since v6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.). Since v8.4.4 this is the default, so that an unauthenticated user can no longer determine, whether a specific user exists or not
 * `webapp.page.admin.monitoring.sessions.disabled` (since v6.0.0) - set this to `true`
 * `webapp.systemmsg.usemarkdown` (since v6.0.1) - set this to `false` to disable the usage of Markdown (MD) in system messages
 * `webapp.session.cookie.secure` (since v8.4.4) - set this to `true` to enforce the `Secure` flag of the session cookie. By default (`auto`) the flag is set, if `smp.publicurl` is an `https` URL
@@ -72,6 +72,27 @@ Backend related:
 Directory related:
 * `pdclient.keystore.*` - defines the Directory client secret key store
 * `pdclient.truststore.*` - defines the Directory client public trust store
+
+### Generic login error messages
+
+Since v8.4.4 a failed login in the management GUI shows the same generic error message, no matter why
+it failed. Up to and including v8.4.3 the details of the failure were shown by default, so that an
+unauthenticated user could tell an unknown login name apart from a wrong password, and could
+additionally learn that an account is deleted, disabled or lacks the required role - all of which is
+user enumeration.
+
+The behaviour is controlled by the [[Configuration]] property `webapp.security.login.errordetails`
+(since v6.0.0), which now defaults to `false`. Set it to `true` for a development or a troubleshooting
+installation, if the details are needed.
+
+The detailed reason is not lost: every failed login is written to the audit log with the action `login`
+and the reason (`no-such-loginname`, `invalid-password`, `user-is-deleted`, `user-is-disabled`,
+`user-is-missing-required-roles`, ...), which is visible under *Administration / Audit* for logged in
+administrators only.
+
+The counterpart for the REST API is `smp.rest.auth.errordetails` (since v8.2.0), which still defaults
+to `true` for backwards compatibility. Set it to `false` as well, so that a failed REST API
+authentication does not reveal whether a specific user exists.
 
 ### Two-factor authentication (TOTP)
 

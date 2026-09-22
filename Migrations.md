@@ -2,6 +2,13 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
 
 # Upgrade from 8.3 to 8.4
 
+## General
+
+* Since v8.4.4 the configuration property `webapp.security.login.errordetails` defaults to `false` instead of `true`, so that a failed login in the management GUI no longer reveals whether a specific user exists.
+  If you rely on the details - e.g. on a development installation - set the property to `true` explicitly.
+  The detailed reason is still written to the audit log.
+  See the [Security](Security) page for details.
+
 ## SQL backend
 
 * The new database migration `V36` is applied automatically at startup. It changes the columns `creationuserid`, `lastmoduserid` and `deleteuserid` of the tables `smp_secrole`, `smp_secuser`, `smp_secusergroup` and `smp_secusertoken` as well as the column `userid` of the table `smp_audit` from `varchar(20)` to `varchar(45)`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
