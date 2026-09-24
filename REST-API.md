@@ -164,6 +164,50 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
     </smp:ServiceInformation>
   </smp:ServiceMetadata>
   ```
+* `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` (since v8.4.4)
+  <br>*Expected body*: A single `Endpoint` element, in the flavour of the configured REST Type (see the example bodies below).
+  <br>*Path parameters:*
+    * `{ProcessId}` the fully qualified Process Identifier (scheme and value) the Endpoint belongs to, encoded the same way as `{DocumentTypeId}`.
+
+  *Description*: Add a single Endpoint to the referenced Process. In contrast to `PUT /{ServiceGroupId}/services/{DocumentTypeId}` this does **not** overwrite the existing Processes and Endpoints - all of them are kept and the provided Endpoint is added to them. This avoids the need to read-modify-`PUT` the whole Service Metadata just to add one Endpoint. If the Service Metadata or the Process does not exist yet, they are created on the fly, so a Document Type can be built up Endpoint by Endpoint. Redirects are not touched by this call.
+  <br>*Note*: The Peppol SMP and the OASIS BDXR SMP v1 XSD declare no global `Endpoint` element, so for these two REST Types the body cannot be validated against a schema - the name of the root element is checked, but unexpected child elements are only logged and are otherwise ignored. The OASIS BDXR SMP v2 Aggregate Components XSD does declare a global `Endpoint` element, so there the body is validated against the schema as usual.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Error codes*:
+    * `400` if the Service Group ID, Document Type ID or Process ID is invalid, if the body is no parseable `Endpoint`, if the Transport Profile is missing, or if another Endpoint of the same Transport Profile has a validity period overlapping the one of the provided Endpoint
+    * `404` if the Service Group does not exist
+
+  *Example body (Peppol style)*:
+  ```xml
+  <smp:Endpoint xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:smp="http://busdox.org/serviceMetadata/publishing/1.0/" transportProfile="peppol-transport-as4-v2_0">
+    <wsa:EndpointReference>
+      <wsa:Address>http://test.smpserver/as4</wsa:Address>
+    </wsa:EndpointReference>
+    <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
+    <smp:Certificate>blacert</smp:Certificate>
+    <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
+    <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
+  </smp:Endpoint>
+  ```
+
+  *Example body (OASIS BDXR SMP v1 style)*:
+  ```xml
+  <smp:Endpoint xmlns:smp="http://docs.oasis-open.org/bdxr/ns/SMP/2016/05" transportProfile="bdxr-transport-ebms3-as4-v1p0">
+    <smp:EndpointURI>http://test.smpserver/as4</smp:EndpointURI>
+    <smp:RequireBusinessLevelSignature>false</smp:RequireBusinessLevelSignature>
+    <smp:Certificate>YmxhY2VydA==</smp:Certificate>
+    <smp:ServiceDescription>Unit test service</smp:ServiceDescription>
+    <smp:TechnicalContactUrl>https://github.com/phax/phoss-smp</smp:TechnicalContactUrl>
+  </smp:Endpoint>
+  ```
+
+  *Example body (OASIS BDXR SMP v2 style)*:
+  ```xml
+  <sma:Endpoint xmlns:sma="http://docs.oasis-open.org/bdxr/ns/SMP/2/AggregateComponents" xmlns:smb="http://docs.oasis-open.org/bdxr/ns/SMP/2/BasicComponents">
+    <smb:TransportProfileID>bdxr-transport-ebms3-as4-v1p0</smb:TransportProfileID>
+    <smb:Description>Unit test service</smb:Description>
+    <smb:AddressURI>http://test.smpserver/as4</smb:AddressURI>
+  </sma:Endpoint>
+  ```
 * `DELETE /{ServiceGroupId}/services/{DocumentTypeId}`
   <br>*Expected body*: none.
   <br>*Description*: Delete all participant information for the specified document type

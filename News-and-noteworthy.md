@@ -61,6 +61,11 @@ v8.4.4 - work in progress
   Affected were all IDs taken from the global ID factory - among them the business card entities, contacts and identifiers, the participant migrations and the SML information - which either ran into a primary key violation or overwrote an existing row.
   The new counter value is now written with a conditional `UPDATE` that only matches if the stored value is still the one that was read, and the whole reservation is retried in a new transaction if another instance was faster.
   Additionally a failed reservation now leads to an exception, instead of silently handing out the IDs of a block that was never persisted.
+* Added the new REST API `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` that adds a single Endpoint to the referenced Process, as the additive counterpart of `PUT /{ServiceGroupId}/services/{DocumentTypeId}`, which overwrites all existing Processes and Endpoints of a Document Type.
+  The expected body is a single `Endpoint` element, in the flavour of the configured `smp.rest.type`. The Service Information and the Process are created on the fly if they do not exist yet, so a Document Type can be built up Endpoint by Endpoint without ever reading and re-`PUT`ing the whole Service Metadata.
+  An Endpoint whose validity period overlaps that of an already existing Endpoint of the same Transport Profile is rejected with `400`, so the call can never silently replace an existing Endpoint. Redirects are not touched by this call.
+  The new method is `saveServiceRegistrationEndpoint (String, String, String, EndpointType, SMPAPICredentials)` of `SMPServerAPI`, `BDXR1ServerAPI` and `BDXR2ServerAPI`.
+  The body is read with the new marshallers `SmpEndpointMarshaller`, `Bdxr1EndpointMarshaller` and `Bdxr2EndpointMarshaller` of the new package `com.helger.phoss.smp.jaxb`. The Peppol SMP and the OASIS BDXR SMP v1 XSD declare no global `Endpoint` element, so for these two the body is read without XML Schema validation and the name of the root element is checked explicitly instead - the OASIS BDXR SMP v2 Aggregate Components XSD does declare one, so there the body is validated against the schema.
 
 v8.4.3 - 2026-09-10
 * Added support for two-factor authentication (TOTP, RFC 6238) of the management GUI, based on the new library [ph-totp](https://github.com/phax/ph-totp) 2.1.0.
