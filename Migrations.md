@@ -4,7 +4,7 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
 
 ## General
 
-* Since v8.4.4 the configuration property `webapp.security.login.errordetails` defaults to `false` instead of `true`, so that a failed login in the management GUI no longer reveals whether a specific user exists.
+* Since v8.5.0 the configuration property `webapp.security.login.errordetails` defaults to `false` instead of `true`, so that a failed login in the management GUI no longer reveals whether a specific user exists.
   If you rely on the details - e.g. on a development installation - set the property to `true` explicitly.
   The detailed reason is still written to the audit log.
   See the [Security](Security) page for details.
@@ -20,7 +20,7 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
   Only a new table is created - no existing table is touched - so nothing needs to be migrated and no reorganization is required.
   The table stays empty as long as the feature is not enabled via `smp.totp.enabled` and no user enrolled, and it is created independent of that property.
   If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V37` is applied before starting.
-* Since v8.4.4 the new database migration `V38` is applied automatically at startup. It creates the indexes that were missing on the hot paths, on the tables `smp_ownership`, `smp_bce`, `smp_service_metadata_red`, `smp_endpoint`, `smp_pmigration`, `smp_audit`, `smp_secuser` and `smp_secusertoken`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+* Since v8.5.0 the new database migration `V38` is applied automatically at startup. It creates the indexes that were missing on the hot paths, on the tables `smp_ownership`, `smp_bce`, `smp_service_metadata_red`, `smp_endpoint`, `smp_pmigration`, `smp_audit`, `smp_secuser` and `smp_secusertoken`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
   Only indexes are created - no table, column or constraint is touched - so existing data is preserved and no application change is required.
   Which indexes are created depends on the dialect, because some of them exist since `V1` respectively `V8` already.
   See the [[News and noteworthy]] page for the full list.

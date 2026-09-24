@@ -49,11 +49,11 @@ Frontend related:
 * `global.debug` - set to `false` for less logging
 * `global.debugjaxws` - set to `false` for less logging
 * `webapp.public.login.enabled` (until v7.2.6) - set this to `false` to disable the display of the "Login" button in the public part
-* `webapp.security.login.errordetails` (since v6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.). Since v8.4.4 this is the default, so that an unauthenticated user can no longer determine, whether a specific user exists or not
+* `webapp.security.login.errordetails` (since v6.0.0) - set this to `false` to disable the display of what exactly went wrong on login (no such user, wrong password, etc.). Since v8.5.0 this is the default, so that an unauthenticated user can no longer determine, whether a specific user exists or not
 * `webapp.page.admin.monitoring.sessions.disabled` (since v6.0.0) - set this to `true`
 * `webapp.systemmsg.usemarkdown` (since v6.0.1) - set this to `false` to disable the usage of Markdown (MD) in system messages
-* `webapp.session.cookie.secure` (since v8.4.4) - set this to `true` to enforce the `Secure` flag of the session cookie. By default (`auto`) the flag is set, if `smp.publicurl` is an `https` URL
-* `webapp.session.cookie.samesite` (since v8.4.4) - the value of the `SameSite` attribute of the session cookie. By default `Strict` is used, so that a browser does not send the session cookie on cross-site requests
+* `webapp.session.cookie.secure` (since v8.5.0) - set this to `true` to enforce the `Secure` flag of the session cookie. By default (`auto`) the flag is set, if `smp.publicurl` is an `https` URL
+* `webapp.session.cookie.samesite` (since v8.5.0) - the value of the `SameSite` attribute of the session cookie. By default `Strict` is used, so that a browser does not send the session cookie on cross-site requests
 * `http.method.options.disabled` - set this to `false` to disable the support for the HTTP OPTIONS verb
 * `csp.enabled` - set this to `true` to enable the Content Security Policy
 * `csp.enabled.reporting` - set this to `false` to avoid that the server gets eventually swamped with CSP reports
@@ -75,7 +75,7 @@ Directory related:
 
 ### Generic login error messages
 
-Since v8.4.4 a failed login in the management GUI shows the same generic error message, no matter why
+Since v8.5.0 a failed login in the management GUI shows the same generic error message, no matter why
 it failed. Up to and including v8.4.3 the details of the failure were shown by default, so that an
 unauthenticated user could tell an unknown login name apart from a wrong password, and could
 additionally learn that an account is deleted, disabled or lacks the required role - all of which is

@@ -164,7 +164,7 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
     </smp:ServiceInformation>
   </smp:ServiceMetadata>
   ```
-* `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` (since v8.4.4)
+* `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` (since v8.5.0)
   <br>*Expected body*: A single `Endpoint` element, in the flavour of the configured REST Type (see the example bodies below).
   <br>*Path parameters:*
     * `{ProcessId}` the fully qualified Process Identifier (scheme and value) the Endpoint belongs to, encoded the same way as `{DocumentTypeId}`.
