@@ -1,6 +1,11 @@
 # Releases
 
 v8.5.1 - work in progress
+* The *Tasks/Problems* page now verifies the registration of this SMP at the SML, using the `Read()` operation of chapter 3.1.3.2 of the SML specification.
+  It reports if this SMP is not registered at all, and if the logical address the SML resolves all participants to differs from the address this SMP is configured with - a mismatch that silently breaks every delivery and that was previously invisible from inside the SMP.
+  The check only runs if the SML connection is enabled, an SML is selected and `sml.smpid` is configured.
+  The SML is queried lazily and the result is cached for one hour, so that the page does not perform a remote call on every rendering.
+  The new class `SMLRegistrationCache` offers a `clearCache ()` method to drop the cached result.
 * Fixed the Directory not being notified when a Process is deleted in the *Endpoint Tree* page.
   The method `deleteSMPProcess` of `ISMPServiceInformationManager` did not invoke the registered `ISMPServiceInformationCallback` instances, so the automatic Directory update did not happen.
   It now invokes `onSMPServiceInformationUpdated`, because the Service Information itself still exists - it just contains one Process less.
