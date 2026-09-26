@@ -17,6 +17,11 @@ v8.5.1 - work in progress
   The MongoDB backend performs the replacement in a single `replaceOne` operation, so that a concurrent read can no longer observe the short moment in which the Service Information did not exist at all.
   It also throws an exception if the server does not acknowledge the replacement - in `mergeSMPServiceInformation` as well as in `deleteSMPProcess` - as it already did for an insertion.
   Based on [#545](https://github.com/phax/phoss-smp/pull/545) - thx @vinit-thummar
+* (XML) The lookup of a single Service Metadata is now a map lookup instead of a scan over all stored entries.
+  `getSMPRedirectOfServiceGroupAndDocumentType` and `getSMPServiceInformationOfServiceGroupAndDocumentType` derive the deterministic object ID from the participant ID and the document type ID and resolve it directly, so that a `GET` of a Service Metadata no longer walks all Redirects and all Service Informations of the installation.
+  The new methods `SMPRedirect.createSMPRedirectID (...)` and `SMPServiceInformation.createSMPServiceInformationID (...)` create these IDs and are used by the respective constructors as well.
+  As a side effect the participant ID of the lookup is now unified the same way as the participant ID of the owning Service Group, so that a lookup with a differently cased participant ID finds the entry - as the Service Group lookup already did.
+  Based on [#569](https://github.com/phax/phoss-smp/issues/569) - thx @vinit-thummar
 
 v8.5.0 - 2026-09-24
 * Updated to ph-commons 12.5.0, ph-schedule 6.2.0, ph-web 11.4.6, ph-oton-bootstrap5 0.9.5, peppol-commons 13.0.0, peppol-shared-ui 0.11.0, phoss-directory 0.19.0, Flyway 13.7.0, the MongoDB driver 5.12.0, protobuf 4.36.2 and Jackson 3.2.3
