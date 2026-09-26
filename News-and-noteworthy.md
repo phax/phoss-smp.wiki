@@ -10,6 +10,13 @@ v8.5.1 - work in progress
   The method `deleteSMPProcess` of `ISMPServiceInformationManager` did not invoke the registered `ISMPServiceInformationCallback` instances, so the automatic Directory update did not happen.
   It now invokes `onSMPServiceInformationUpdated`, because the Service Information itself still exists - it just contains one Process less.
   This affected the XML, the SQL and the MongoDB backend.
+* (XML, MongoDB) Fixed that the replacement of an existing Service Information via the REST API was handled as a deletion followed by a creation.
+  Both backends used Java object identity to detect an update, which can never match for a REST API call, because the request payload is converted into a newly created object.
+  They now replace the existing entry, so that a single `MODIFY` audit entry is written instead of a `DELETE` and a `CREATE` audit entry, and so that the behaviour matches the SQL backend.
+  Note that the audit log therefore no longer contains the replaced content of the Service Information - that was previously part of the `DELETE` audit entry.
+  The MongoDB backend performs the replacement in a single `replaceOne` operation, so that a concurrent read can no longer observe the short moment in which the Service Information did not exist at all.
+  It also throws an exception if the server does not acknowledge the replacement - in `mergeSMPServiceInformation` as well as in `deleteSMPProcess` - as it already did for an insertion.
+  Based on [#545](https://github.com/phax/phoss-smp/pull/545) - thx @vinit-thummar
 
 v8.5.0 - 2026-09-24
 * Updated to ph-commons 12.5.0, ph-schedule 6.2.0, ph-web 11.4.6, ph-oton-bootstrap5 0.9.5, peppol-commons 13.0.0, peppol-shared-ui 0.11.0, phoss-directory 0.19.0, Flyway 13.7.0, the MongoDB driver 5.12.0, protobuf 4.36.2 and Jackson 3.2.3
