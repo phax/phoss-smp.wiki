@@ -19,7 +19,7 @@ The phoss SMP server provides the following features:
     * Drop empty processes and document types from the UI
     * Bulk change a used certificate over many endpoints
     * Bulk change a URL over many endpoints
-    * Check the DNS state of existing endpoints
+    * Check the DNS state of existing endpoints, as a background job for larger SMPs
     * Register existing service groups to the SML 
 * Service redirect UI
     * Create, edit and delete redirects
@@ -29,6 +29,9 @@ The phoss SMP server provides the following features:
     * Make test read-only REST calls directly from the UI
 * View the details of the used SMP certificate
 * Register the SMP at the SML (register, change, delete)
+* Reconcile the local Service Groups with the participants the SML has registered for this SMP, as a background job
+* Repair the differences found by a reconciliation in bulk, in either direction
+* Verify a participant migration against the SML, on both the inbound and the outbound side
 * Manage SMP users and user groups via the GUI
 * Optional two-factor authentication (TOTP) for the management GUI, including recovery codes (since v8.4.3, opt-in)
 * Perform all kind of monitoring activities

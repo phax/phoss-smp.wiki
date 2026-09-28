@@ -1,6 +1,23 @@
 # Releases
 
 v8.5.1 - work in progress
+* Added the reconciliation of the local Service Groups with the SML, using the `List()` operation of chapter 3.1.2.7 of the SML specification, on the new page *Administration / SML / Reconcile participants*.
+  It reports the participants that exist locally but are not registered at the SML - those cannot be resolved via DNS - and the participants the SML has registered for this SMP that do not exist locally - those resolve to this SMP, which then answers HTTP 404.
+  Because the complete participant list has to be read from the SML, this runs as a long running job in the background and the result is stored on the server as a ZIP file containing `summary.xml`, `missing-in-sml.txt` and `orphans-in-sml.txt`.
+  The new configuration property `sml.sync.retention.days` defines how long the reports are kept - the default is 30 days - and `sml.sync.page.delay` optionally adds a delay between two page requests, so that reading a large SMP does not hammer the SML.
+  Note that the SML does not offer a way to read a single participant, so the report is verified against the local state only, by re-reading the local Service Groups after the SML list was read. That removes the false positives caused by Service Groups being created or deleted while the job was running.
+* Added the bulk repair of the SML differences on the new page *Administration / SML / Repair SML differences*, based on a reconciliation report.
+  It registers the missing participants via `CreateList()`, and resolves the orphaned ones either by removing them from the SML via `DeleteList()` or by creating them as local Service Groups - the latter is what is wanted when the participants are missing locally because local data was lost. The SML calls happen in chunks of `sml.repair.chunk.size` (default 100), as a long running job.
+  Creating them locally deliberately performs no SML call at all, because these participants are already registered there - that is exactly why they show up as orphans.
+  The SML rejects a `CreateList()` or `DeleteList()` as a whole with no per item result, so a failed chunk is retried one participant at a time - a single unusable participant therefore does not block the rest, and the log says which ones could not be handled.
+  The page shows what would be sent before anything is sent, and the execution needs a separate confirmation.
+* The *Migrate outbound* and *Migrate inbound* pages now show an *SML state* column, so that a participant migration can be verified at the SML.
+  Outbound, a participant that disappeared from this SMPs list is the evidence that the receiving SMP completed `Migrate()`, so the migration can be finalized. Inbound, a migrated participant must be registered for this SMP - if it is not, the takeover did not take effect.
+* The *Unregister from SML* page now shows how many participants would be deleted, read from the first page of the SML participant list.
+  Unregistering an SMP deletes all of its participants at the SML, and every deleted participant becomes free for another SMP to claim, so this cannot reliably be undone.
+* The *Check DNS state* action of the *Service Groups* page now runs as a long running job from `smp.dnscheck.async.threshold` Service Groups on - the default is 500, and 0 means always.
+  Previously it performed one DNS lookup per participant while the page was rendered, gave up after 30 seconds and still rendered a full looking table in which the remaining rows carried no information.
+  The lookups are now performed in parallel, with `smp.dnscheck.threads` (default 8) threads.
 * The *Tasks/Problems* page now verifies the registration of this SMP at the SML, using the `Read()` operation of chapter 3.1.3.2 of the SML specification.
   It reports if this SMP is not registered at all, and if the logical address the SML resolves all participants to differs from the address this SMP is configured with - a mismatch that silently breaks every delivery and that was previously invisible from inside the SMP.
   The check only runs if the SML connection is enabled, an SML is selected and `sml.smpid` is configured.
@@ -22,6 +39,11 @@ v8.5.1 - work in progress
   The new methods `SMPRedirect.createSMPRedirectID (...)` and `SMPServiceInformation.createSMPServiceInformationID (...)` create these IDs and are used by the respective constructors as well.
   As a side effect the participant ID of the lookup is now unified the same way as the participant ID of the owning Service Group, so that a lookup with a differently cased participant ID finds the entry - as the Service Group lookup already did.
   Based on [#569](https://github.com/phax/phoss-smp/issues/569) - thx @vinit-thummar
+* Fixed the QR code for the setup of the two-factor authentication not being displayed, if the SMP runs on a read-only file system.
+  The PNG image was encoded via `ImageIO`, which by default buffers the encoded data in a temporary file below `java.io.tmpdir`, and the creation of that file failed.
+  The encoding now happens entirely in memory, so that no temporary file is needed.
+  The fix is contained in ph-totp 2.1.1.
+  Based on [#567](https://github.com/phax/phoss-smp/issues/567) - thx @dv0gt
 
 v8.5.0 - 2026-09-24
 * Updated to ph-commons 12.5.0, ph-schedule 6.2.0, ph-web 11.4.6, ph-oton-bootstrap5 0.9.5, peppol-commons 13.0.0, peppol-shared-ui 0.11.0, phoss-directory 0.19.0, Flyway 13.7.0, the MongoDB driver 5.12.0, protobuf 4.36.2 and Jackson 3.2.3

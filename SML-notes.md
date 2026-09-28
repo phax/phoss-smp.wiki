@@ -57,6 +57,17 @@ The following errors may occur independent from the API - this list was collecte
 * HTTP 503: the used client certificate is expired
 * HTTP 503: the used client certificate is not the one stored in the SML
 
+## Unregistering an SMP deletes all of its participants
+
+When an SMP is unregistered from the SML, the SML **also deletes every participant registered for that SMP**.
+Chapter 3.1.3.4 of the SML specification does not mention this - it only states "Deletes the SMP record for the SMP" - so this is behaviour of the BDMSL implementation that the specification is silent about.
+
+Two consequences:
+* Restoring the situation means re-creating every participant, which is an O(n) operation, whereas unregistering was a single call.
+* Every deleted participant becomes free for another SMP to claim, so a later re-creation fails with "the identifier is already in use" for everything that was taken in the meantime. Participants can therefore be lost permanently.
+
+If a reconciliation report lists **all** local participants as missing at the SML, rather than just a few, this is the most likely cause - and not a broken SML connection.
+
 ## Known glitches
 
 ### 401
