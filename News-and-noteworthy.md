@@ -1,6 +1,6 @@
 # Releases
 
-v8.5.1 - work in progress
+v8.6.0 - 2026-09-29
 * Added the reconciliation of the local Service Groups with the SML, using the `List()` operation of chapter 3.1.2.7 of the SML specification, on the new page *Administration / SML / Reconcile participants*.
   It reports the participants that exist locally but are not registered at the SML - those cannot be resolved via DNS - and the participants the SML has registered for this SMP that do not exist locally - those resolve to this SMP, which then answers HTTP 404.
   Because the complete participant list has to be read from the SML, this runs as a long running job in the background and the result is stored on the server as a ZIP file containing `summary.xml`, `missing-in-sml.txt` and `orphans-in-sml.txt`.
@@ -44,9 +44,6 @@ v8.5.1 - work in progress
   The encoding now happens entirely in memory, so that no temporary file is needed.
   The fix is contained in ph-totp 2.1.1.
   Based on [#567](https://github.com/phax/phoss-smp/issues/567) - thx @dv0gt
-* Replaced the Jersey based JAX-RS client of the unit tests with Apache HttpClient 5, through the new class `MockHttpClient` in the package `com.helger.phoss.smp.mock`.
-  Jersey was only used for testing and pulled in twelve test scope JARs - `jersey-client`, `jersey-common`, `jersey-media-jaxb`, `jersey-hk2`, the three HK2 artifacts, `aopalliance-repackaged`, `osgi-resource-locator`, `jakarta.ws.rs-api`, `jakarta.inject-api` and Javassist - whereas Apache HttpClient 5 and `ph-httpclient` are already on the compile classpath.
-  The REST API tests therefore now use the same HTTP stack as the SMP client and the Directory client, instead of a second one that only existed in the tests.
 
 v8.5.0 - 2026-09-24
 * Updated to ph-commons 12.5.0, ph-schedule 6.2.0, ph-web 11.4.6, ph-oton-bootstrap5 0.9.5, peppol-commons 13.0.0, peppol-shared-ui 0.11.0, phoss-directory 0.19.0, Flyway 13.7.0, the MongoDB driver 5.12.0, protobuf 4.36.2 and Jackson 3.2.3
