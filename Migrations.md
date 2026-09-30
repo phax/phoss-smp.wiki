@@ -1,13 +1,136 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.5 to 8.6
+
+No configuration property was removed or renamed, the REST API paths and the data models are unchanged, and none of the three backends needs a data migration - the SQL schema version stays at `V38`.
+The items below are the ones that change existing behaviour.
+
+## General
+
+* **The audit trail of a Service Information replacement changed for the XML and the MongoDB backend**: replacing an existing Service Information - as done by `PUT /{ServiceGroupId}/services/{DocumentTypeId}` - now writes a single `MODIFY` audit entry, instead of a `DELETE` entry followed by a `CREATE` entry.
+  That makes the two backends behave like the SQL backend, but it also means that the audit log no longer contains the replaced content of the Service Information, because that content was part of the `DELETE` entry.
+  Adapt any tooling that evaluates the audit trail of Service Information changes.
+* Deleting a Process on the *Endpoint Tree* page now notifies the Peppol Directory, because `deleteSMPProcess` of `ISMPServiceInformationManager` never invoked the registered callbacks.
+  If `smp.directory.integration.autoupdate` is enabled, that action therefore now triggers a Directory update that it did not trigger before.
+  This applies to all three backends.
+* The *Migrate outbound* and the *Migrate inbound* pages now read the participant list of this SMP from the SML, to fill the new *SML state* column.
+  The list is read **once per page rendering** and is not cached, so opening one of these two pages now performs a remote SML call - as does the *Unregister from SML* page, which shows the number of participants that would be deleted.
+  It only happens if the SML connection is enabled, an SML is selected, `sml.smpid` is configured and at least one participant migration is in progress - otherwise the column shows "Not checked".
+  Only the first page of the SML participant list is read, so on an SMP with more participants than fit on a single page the state is reported as "Unknown - too many participants to tell", and a failing SML call is shown as "SML not reachable" instead of breaking the page.
+* The *Tasks/Problems* page now verifies the registration of this SMP at the SML, using the `Read()` operation of the SML specification.
+  The result is cached for one hour, so the page does not perform a remote call on every rendering, and the check is skipped entirely if the SML connection is disabled, no SML is selected or `sml.smpid` is not configured.
+  Expect a new entry on that page if the SMP cannot reach the SML management service - e.g. because of a restrictive egress firewall - or if the logical address the SML resolves all participants to differs from the address this SMP is configured with.
+* The *Check DNS state* action of the *Service Groups* page now runs as a long running job from `smp.dnscheck.async.threshold` Service Groups on, instead of rendering the result into the response of the action.
+  The result is picked up from the page once the job has finished, so a script that evaluated the response of that action needs to be adapted.
+  The lookups are performed by `smp.dnscheck.threads` threads in parallel - the default is 8 - which means noticeably more concurrent NAPTR queries against the configured resolver than before.
+  Lower the value if your resolver does not like that.
+* The SML reconciliation reports are written into the new directory `sml-sync` below the configured `webapp.datapath`, as ZIP files containing `summary.xml`, `all-in-sml.txt`, `missing-in-sml.txt` and `orphans-in-sml.txt`.
+  Make sure that this location is writable and has enough free disk space - the text files contain one line per participant.
+  Reports older than `sml.sync.retention.days` are deleted at the **start of every reconciliation run**; there is deliberately no scheduled job for it, because a reconciliation is always triggered manually.
+  The result of a reconciliation is stored as a long running job result, so on the SQL backend the column `job_type` of the table `smp_long_running_job` - added by migration `V35` in v8.3.0 - has to exist. That is the case for every installation that was started with v8.3.0 or higher.
+* The new pages *Administration / SML / Reconcile participants* and *Administration / SML / Repair SML differences* are only created if the SML connection is enabled, and they use the same SML credentials - i.e. the configured keystore - as the existing SML pages.
+  The repair page registers participants at the SML and deletes them from it, and every participant deleted at the SML becomes free for another SMP to claim, so treat the access to it like the access to the *Unregister from SML* page.
+* New optional configuration properties - all of them have a usable default, so nothing has to be set:
+    * `sml.sync.retention.days`: the number of days a created SML reconciliation report is kept on disk. The default is `30`; a value &le; 0 keeps the reports forever
+    * `sml.sync.page.delay`: the delay between two page requests of the SML `List()` operation, using the duration grammar (e.g. `500ms`), so that reading a large SMP does not hammer the SML. Unset or zero means no delay
+    * `sml.repair.chunk.size`: the number of participants sent to the SML in a single `CreateList()` or `DeleteList()` call. The default is `100`
+    * `smp.dnscheck.async.threshold`: the number of Service Groups from which on the DNS state check runs as a background job. The default is `500`; `0` means always
+    * `smp.dnscheck.threads`: the number of DNS lookups performed in parallel by the DNS state check. The default is `8`
+
+## SQL backend
+
+Nothing to do - the schema version stays at `V38`.
+
+## XML backend
+
+* The lookup of a single Service Metadata is now a map lookup using the deterministic object ID, instead of a scan over all stored Redirects respectively Service Informations.
+  The format of the stored IDs is unchanged and the IDs are recomputed while the data files are read, so the existing files are used as they are and nothing needs to be migrated.
+  As a side effect, a lookup with a differently cased participant ID now finds the entry - as the Service Group lookup already did - whereas it previously required the exact URI encoded form.
+
+## MongoDB backend
+
+Nothing to do.
+
+## Custom backends and forks
+
+* The Maven coordinates of the Peppol Directory client changed from `com.helger:phoss-directory-client` to `com.helger.peppol.directory:peppol-directory-client` (v1.0.0).
+  The Java packages are unchanged - `com.helger.pd.client` stays as it is - so only the dependency declaration of a custom build has to be adapted.
+* `mergeSMPServiceInformation` of `ISMPServiceInformationManager` is now contractually a **replacement**: the existing Service Information is searched by Service Group and Document Type ID and is completely replaced by the provided one, instead of being searched by Service Group, Document Type ID, Process ID and Transport Profile.
+  A custom backend should replace the entry in place and report it as a modification, instead of deleting it and creating a new one.
+
+# Upgrade from 8.4 to 8.5
+
+The REST API paths, the identifier handling and the data models are unchanged, and none of the backends needs a data migration.
+The SQL backend runs one automatic Flyway migration and the MongoDB backend creates additional indexes at startup, so the **first startup after the upgrade can take noticeably longer** - see the backend specific sections below.
+
+## General
+
+* The configuration property `webapp.security.login.errordetails` now defaults to `false` instead of `true`, so that a failed login in the management GUI no longer reveals whether a specific user exists.
+  If you rely on the details - e.g. on a development installation - set the property to `true` explicitly.
+  The detailed reason is still written to the audit log.
+  See the [[Security]] page for details.
+* The session cookie (`JSESSIONID`) now uses `SameSite=Strict`, so that a browser no longer sends it on cross-site requests.
+  Because of that, **following a link from an external page into the management GUI now leads to the login page**.
+  Set the new configuration property `webapp.session.cookie.samesite` to `Lax` if that is a problem, or to an empty value to not touch the attribute at all, so that only the `web.xml` or the application server determine it.
+  An invalid value falls back to `Strict` and logs a warning on startup.
+  Note that a browser rejects a cookie with `SameSite=None` that is not marked as `Secure` as well - a warning is logged on startup in that case.
+* The session cookie can now be marked with the `Secure` flag, using the new configuration property `webapp.session.cookie.secure`.
+  The default is `auto`, which enables the flag if `smp.publicurl` is an `https` URL and leaves it untouched otherwise, so that an installation that is only reachable via plain http - like a local development instance - keeps working unchanged.
+  **If `smp.publicurl` is an `https` URL but the management GUI is also opened via plain http, the login stops working**, because the browser no longer sends the session cookie - set the property to `false` in that case.
+  Only the explicit values `true` and `false` overrule an existing setting from the `web.xml` or from the application server.
+  See the [Configuration](Configuration#frontend) page for both cookie properties.
+* The Service Group select boxes of the pages *Endpoints*, *Redirects*, *Business Cards* and *Participant Migration (outbound)* now load their entries on demand via Ajax, in chunks of 25 entries, instead of rendering every Service Group into the HTML.
+  As a consequence the create forms of these pages open on "(please select)" instead of silently preselecting the first Service Group, so the Service Group has to be chosen explicitly now.
+* Added the new REST API `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` that adds a single Endpoint to the referenced Process, keeping the existing Processes and Endpoints of the Document Type.
+  This is purely additive - the existing `PUT /{ServiceGroupId}/services/{DocumentTypeId}`, which overwrites all Processes and Endpoints of a Document Type, is unchanged.
+  See the [[REST API]] page for details.
+
+## SQL backend
+
+* The new database migration `V38` is applied automatically at startup. It creates the indexes that were missing on the hot paths, on the tables `smp_ownership`, `smp_bce`, `smp_service_metadata_red`, `smp_endpoint`, `smp_pmigration`, `smp_audit`, `smp_secuser` and `smp_secusertoken`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
+  Only indexes are created - no table, column or constraint is touched - so existing data is preserved and no application change is required.
+  Which indexes are created depends on the dialect, because some of them exist since `V1` respectively `V8` already.
+  See the [[News and noteworthy]] page for the full list.
+  The indexes are created unconditionally, so if you created one of them manually on your installation, drop it before starting, because `V38` fails otherwise.
+  Creating an index locks the respective table for the duration of the creation, so plan the startup accordingly if the tables `smp_audit` or `smp_endpoint` are large.
+  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V38` is applied before starting.
+* If several SMP instances share a single database, upgrade **all** of them.
+  A new block of IDs from the global ID factory is now reserved with a conditional `UPDATE` of the `smp_settings` entry `latest-id`, so that two instances can no longer hand out the identical block of IDs.
+  An instance that still runs an older version keeps using the unguarded read-and-write and therefore keeps colliding.
+
+## XML backend
+
+Nothing to do.
+
+## MongoDB backend
+
+* Additional indexes are created on the existing collections at startup: `dt` on `smp-audit`, `sgid, doctypeid` on `smp-serviceinfo` and on `smp-redirect`, `ownerid` on `smp-servicegroup`, `sgid` on `smp-businesscard`, `pid` as well as `direction, state` on `smp-participant-migration`, `email` on `users` and `tokens.token` on `user-tokens`.
+  On a large installation the **first** startup after the upgrade therefore takes noticeably longer, while the indexes are built - most notably because of the audit collection, which grows unbounded. Subsequent startups are unaffected.
+  No stored data is touched, so nothing needs to be migrated, and the indexes are created independent of any configuration property.
+
+## Custom backends and forks
+
+* peppol-commons 13.0.0 moved the network neutral base types of the Peppol libraries into separate submodules, and the public API of phoss SMP moved along with it.
+  Nothing changes for a running installation, and no configuration property and no REST API is affected, but a custom backend has to be adapted, because the transport profile manager is one of the managers that a backend has to provide:
+    * `ISMPTransportProfile`, `SMPTransportProfile` and `ESMPTransportProfileState` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`, so `ISMPTransportProfileManager` and its implementations use the new types in their signatures
+    * `ESMPAPIType` moved from `com.helger.peppol.sml` to `com.helger.edelivery.smp`, so `ESMPRESTType.getAPIType ()` returns the new type
+    * `EPeppolCodeListItemState` was renamed to `ECodeListItemState` and moved from `com.helger.peppolid.peppol` to `com.helger.peppolid.codelist`
+    * The DNS based URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`, and `IPeppolURLProvider` is deprecated in favour of `IBDXLURLProvider`
+    * `SMPExtensionList.getAsPeppolExtension ()` was removed - use `PeppolSMPExtensionHelper.getAsPeppolExtension (...)` instead
+* `ISMPServiceGroupManager` has three new methods that a custom backend has to implement, because they carry the page specific filters of the Ajax based Service Group select boxes into the backend query: `getAllSMPServiceGroups (ESMPServiceGroupFilter, IPagingSpec, String)`, `getSMPServiceGroupCount (ESMPServiceGroupFilter, String)` and `containsAnySMPServiceGroup (ESMPServiceGroupFilter)`.
+* `HCServiceGroupSelect` is now a factory with the single method `createAjax (...)`; the previous method `create (...)` and the eager select box were removed.
+* `CSMP.isNewPeppolSml (...)` was removed, because the management GUI no longer shows a success badge for the new OpenPeppol SML - only the deprecation badge for the old European Commission based SML remains.
+
 # Upgrade from 8.3 to 8.4
 
 ## General
 
-* Since v8.5.0 the configuration property `webapp.security.login.errordetails` defaults to `false` instead of `true`, so that a failed login in the management GUI no longer reveals whether a specific user exists.
-  If you rely on the details - e.g. on a development installation - set the property to `true` explicitly.
-  The detailed reason is still written to the audit log.
-  See the [Security](Security) page for details.
+* **Incompatible change**: the public start page no longer lists the participants managed by this SMP, so that it is rendered without a single backend query, no matter how many participants the SMP manages.
+  It contains a static description of this SMP instead.
+  The configuration properties `webapp.startpage.dynamictable`, `webapp.startpage.participants.none` and `webapp.startpage.extensions.show` were removed accordingly.
+  They are silently ignored if they are still contained in your configuration file, so they can be removed whenever convenient.
+* **Incompatible change** for custom backends and forks: the manager methods `getAllSMPServiceGroups (int, int)`, `getAllSMPServiceGroups (String, int, int)` and their counterparts for Service Information, Redirects and Business Cards were replaced by a single `getAll... (IPagingSpec, String)`, because the paging, the sorting and the searching are now performed by the backend.
+  The static `isMatchingSearchText (...)` methods of the four manager interfaces and the classes `SMPPagingHelper` and `SMPJDBCPagingHelper` were removed.
 
 ## SQL backend
 
@@ -20,13 +143,6 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
   Only a new table is created - no existing table is touched - so nothing needs to be migrated and no reorganization is required.
   The table stays empty as long as the feature is not enabled via `smp.totp.enabled` and no user enrolled, and it is created independent of that property.
   If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V37` is applied before starting.
-* Since v8.5.0 the new database migration `V38` is applied automatically at startup. It creates the indexes that were missing on the hot paths, on the tables `smp_ownership`, `smp_bce`, `smp_service_metadata_red`, `smp_endpoint`, `smp_pmigration`, `smp_audit`, `smp_secuser` and `smp_secusertoken`, for MySQL, PostgreSQL, Oracle, DB2 and SQL Server.
-  Only indexes are created - no table, column or constraint is touched - so existing data is preserved and no application change is required.
-  Which indexes are created depends on the dialect, because some of them exist since `V1` respectively `V8` already.
-  See the [[News and noteworthy]] page for the full list.
-  The indexes are created unconditionally, so if you created one of them manually on your installation, drop it before starting, because `V38` fails otherwise.
-  Creating an index locks the respective table for the duration of the creation, so plan the startup accordingly if the tables `smp_audit` or `smp_endpoint` are large.
-  If you apply the migrations manually, or if the JDBC user has no DDL permissions, make sure that `V38` is applied before starting.
 
 # Upgrade from 8.2 to 8.3
 
