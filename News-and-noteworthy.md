@@ -7,6 +7,17 @@ v8.6.1 - work in progress
   Stored owners that cannot be resolved and are therefore replaced by the default owner are now reported in the import result as warnings instead of only in the log.
   The new method overload `ServiceGroupImport.importXMLVer10` takes the additional `bDryRun` parameter.
 * Updated the predefined document types to include Peppol eDEC Code Lists v9.7
+* Fixed a memory leak in the REST API statistics, that made the heap grow with every distinct requested path (via ph-oton 10.7.0).
+  The `$func` and `$timer` statistics of the REST API were keyed by the concrete requested path, and never evicted, so every distinct Participant ID and Document Type ID ever requested - including unauthenticated and unmatched requests - permanently added new entries.
+  They are now keyed by the route template (e.g. `/{ServiceGroupID}/services/{DocumentTypeID}`).
+  See [phax/ph-oton#57](https://github.com/phax/ph-oton/issues/57)
+* (XML) A data file that exists but cannot be parsed as XML now results in an error, instead of being ignored (via ph-commons 12.5.1).
+  Previously the SMP silently continued without the content of that file, and the next write replaced the file and therefore deleted the only copy of the data - for the user, user group and role files a single broken file locked everybody out.
+  See [phax/ph-oton#11](https://github.com/phax/ph-oton/issues/11)
+* The page *Administration / Monitoring / Audit Items* now has three tabs: the latest entries, all entries of a selected day, and a search over the last 1 to 30 days with a per-day summary (via ph-oton-bootstrap5 1.0.0).
+  Failed audit entries are highlighted in red.
+  The tabs *Entries by date* and *Search* are not supported by the MongoDB backend - an info message is shown instead.
+* Added the new page *Administration / App Information / CSS and JS* that lists all included CSS and JS resources (via ph-oton-bootstrap5 1.0.0)
 
 v8.6.0 - 2026-09-29
 * Added the reconciliation of the local Service Groups with the SML, using the `List()` operation of chapter 3.1.2.7 of the SML specification, on the new page *Administration / SML / Reconcile participants*.
