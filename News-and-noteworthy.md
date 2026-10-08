@@ -6,6 +6,7 @@ v8.6.1 - work in progress
   An import that overwrites existing Service Groups now explicitly reports that all existing Service Information and Redirects of those Service Groups will be deleted.
   Stored owners that cannot be resolved and are therefore replaced by the default owner are now reported in the import result as warnings instead of only in the log.
   The new method overload `ServiceGroupImport.importXMLVer10` takes the additional `bDryRun` parameter.
+* Updated the predefined document types to include Peppol eDEC Code Lists v9.7
 
 v8.6.0 - 2026-09-29
 * Added the reconciliation of the local Service Groups with the SML, using the `List()` operation of chapter 3.1.2.7 of the SML specification, on the new page *Administration / SML / Reconcile participants*.
