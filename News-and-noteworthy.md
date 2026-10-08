@@ -1,6 +1,11 @@
 # Releases
 
 v8.6.1 - work in progress
+* Added an opt-in cache for the responses of the read-only REST API endpoints `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`, enabled via `smp.rest.cache.enabled=true`.
+  Cached Service Metadata responses are stored already signed, so a cache hit neither queries the backend nor signs again.
+  All cached responses of a participant are invalidated as soon as anything of that participant is modified on the same SMP instance; other instances of a multi-instance setup see the modification at the latest after `smp.rest.cache.ttl` (default `60s`).
+  The storage can be replaced via the new SPI interface `ISMPRestResponseCacheSPI` - by default an in-memory cache with at most `smp.rest.cache.maxitems` (default `10000`) entries is used.
+  See [#555](https://github.com/phax/phoss-smp/issues/555)
 * Added a dry run mode to the Service Group import, both in the UI (*Dry run* checkbox) and in the REST API (URL parameter `dry-run`).
   In a dry run the uploaded file is only analyzed and the actions that would be performed are reported - nothing is changed, neither locally nor in the SML or the Directory.
   An import that overwrites existing Service Groups now explicitly reports that all existing Service Information and Redirects of those Service Groups will be deleted.
