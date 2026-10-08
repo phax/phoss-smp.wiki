@@ -452,6 +452,7 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
 
     *URL parameters:*
       * `overwrite-existing` (type: `boolean`, default: `false`) - if enabled, all Service Groups already existing in the SMP will be overwritten. Service Group overwriting means, deletion of the old Service Group and creation of a new one.
+      * `dry-run` (type: `boolean`, default: `false`) - if enabled, the provided data is only analyzed and the actions that would be performed are reported, without changing anything. Since v8.6.1.
 
     *Authentication*: this function requires Authentication
     <br>*Output*: the action log of the import in an XML format

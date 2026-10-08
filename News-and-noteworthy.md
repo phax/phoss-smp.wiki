@@ -1,5 +1,12 @@
 # Releases
 
+v8.6.1 - work in progress
+* Added a dry run mode to the Service Group import, both in the UI (*Dry run* checkbox) and in the REST API (URL parameter `dry-run`).
+  In a dry run the uploaded file is only analyzed and the actions that would be performed are reported - nothing is changed, neither locally nor in the SML or the Directory.
+  An import that overwrites existing Service Groups now explicitly reports that all existing Service Information and Redirects of those Service Groups will be deleted.
+  Stored owners that cannot be resolved and are therefore replaced by the default owner are now reported in the import result as warnings instead of only in the log.
+  The new method overload `ServiceGroupImport.importXMLVer10` takes the additional `bDryRun` parameter.
+
 v8.6.0 - 2026-09-29
 * Added the reconciliation of the local Service Groups with the SML, using the `List()` operation of chapter 3.1.2.7 of the SML specification, on the new page *Administration / SML / Reconcile participants*.
   It reports the participants that exist locally but are not registered at the SML - those cannot be resolved via DNS - and the participants the SML has registered for this SMP that do not exist locally - those resolve to this SMP, which then answers HTTP 404.
