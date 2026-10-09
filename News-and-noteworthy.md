@@ -17,7 +17,7 @@ v8.6.1 - 2026-10-09
 * Fixed a memory leak in the REST API statistics, that made the heap grow with every distinct requested path (via ph-oton 10.7.0).
   The `$func` and `$timer` statistics of the REST API were keyed by the concrete requested path, and never evicted, so every distinct Participant ID and Document Type ID ever requested - including unauthenticated and unmatched requests - permanently added new entries.
   They are now keyed by the route template (e.g. `/{ServiceGroupID}/services/{DocumentTypeID}`).
-  See [phax/ph-oton#57](https://github.com/phax/ph-oton/issues/57)
+  See [phax/ph-oton#57](https://github.com/phax/ph-oton/issues/57) - thx @ismailbennani
 * (XML) A data file that exists but cannot be parsed as XML now results in an error, instead of being ignored (via ph-commons 12.5.1).
   Previously the SMP silently continued without the content of that file, and the next write replaced the file and therefore deleted the only copy of the data - for the user, user group and role files a single broken file locked everybody out.
   See [phax/ph-oton#11](https://github.com/phax/ph-oton/issues/11)
