@@ -455,7 +455,7 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
       * `dry-run` (type: `boolean`, default: `false`) - if enabled, the provided data is only analyzed and the actions that would be performed are reported, without changing anything. Since v8.6.1.
 
     *Authentication*: this function requires Authentication
-    <br>*Output*: the action log of the import in an XML format
+    <br>*Output*: the action log of the import. The format follows the `Accept` header of the request: `application/json` results in JSON, everything else (including no `Accept` header, `*/*` and unsupported values) results in XML, which is the default and the fallback. If the `Accept` header lists both formats, the one with the higher quality value is used, and XML on a tie. An unsupported `Accept` header never results in an HTTP 406, because the import was already executed when the response is built. Since v8.6.1.
     <br>*Error codes*:
       * `400` if `{UserId}` refers to an unknown or deleted user
       * `400` if the provided data cannot be read as XML
