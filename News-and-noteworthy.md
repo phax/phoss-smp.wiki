@@ -1,6 +1,6 @@
 # Releases
 
-v8.6.1 - work in progress
+v8.6.1 - 2026-10-09
 * Added an opt-in cache for the responses of the read-only REST API endpoints `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`, enabled via `smp.rest.cache.enabled=true`.
   Cached Service Metadata responses are stored already signed, so a cache hit neither queries the backend nor signs again.
   All cached responses of a participant are invalidated as soon as anything of that participant is modified on the same SMP instance; other instances of a multi-instance setup see the modification at the latest after `smp.rest.cache.ttl` (default `60s`).
