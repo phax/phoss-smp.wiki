@@ -1,5 +1,11 @@
 # Releases
 
+v8.6.2 - work in progress
+* Added support for ECDSA (EC) keys in the SMP keystore.
+  The XMLDSig signature method used to sign the Service Metadata responses now follows the key algorithm - `ecdsa-sha256` for EC keys and `rsa-sha256` for RSA keys - for all three REST types.
+  Previously it was hard coded to RSA-SHA256, so an SMP with an EC key failed to sign every Service Metadata response.
+  Other key algorithms are rejected with an explicit error message.
+
 v8.6.1 - 2026-10-09
 * Added an opt-in cache for the responses of the read-only REST API endpoints `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`, enabled via `smp.rest.cache.enabled=true`.
   Cached Service Metadata responses are stored already signed, so a cache hit neither queries the backend nor signs again.
