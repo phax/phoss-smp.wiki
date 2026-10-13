@@ -5,6 +5,10 @@ v8.6.2 - work in progress
   The XMLDSig signature method used to sign the Service Metadata responses now follows the key algorithm - `ecdsa-sha256` for EC keys and `rsa-sha256` for RSA keys - for all three REST types.
   Previously it was hard coded to RSA-SHA256, so an SMP with an EC key failed to sign every Service Metadata response.
   Other key algorithms are rejected with an explicit error message.
+* Fixed the SML registration check on the *Tasks and Problems* page, which always reported "The registration of this SMP at the SML could not be determined".
+  The SML rejected the `Read` request with a BadRequestFault (code 106), because the mandatory `PublisherEndpoint` was missing in it.
+  The fix is in `peppol-sml-client` 13.2.1, which sends a `PublisherEndpoint` with dummy addresses - the SML ignores them for the `Read` operation.
+  See [#583](https://github.com/phax/phoss-smp/issues/583)
 
 v8.6.1 - 2026-10-09
 * Added an opt-in cache for the responses of the read-only REST API endpoints `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`, enabled via `smp.rest.cache.enabled=true`.
