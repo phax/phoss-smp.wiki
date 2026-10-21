@@ -1,6 +1,10 @@
 # Releases
 
 v8.6.2 - work in progress
+* Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
+  The optional URL parameter `state` (`inprogress`, `cancelled` or `migrated`) filters the result, so `GET /migration/outbound?state=inprogress` returns what the *Migrate to another SMP* page shows as "In progress".
+  The response contains the migration ID, state, participant ID, initiation date/time and migration key.
+  See the [[REST API]] page for details.
 * Added support for ECDSA (EC) keys in the SMP keystore.
   The XMLDSig signature method used to sign the Service Metadata responses now follows the key algorithm - `ecdsa-sha256` for EC keys and `rsa-sha256` for RSA keys - for all three REST types.
   Previously it was hard coded to RSA-SHA256, so an SMP with an EC key failed to sign every Service Metadata response.

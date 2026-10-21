@@ -351,6 +351,28 @@ Property values may be 0-256 characters long but must not contain newline charac
 
 This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
+* `GET /migration/outbound` and `GET /migration/inbound`
+  <br>*Description*: List the outbound (migrating from this SMP to another one) respectively inbound (migrating from another SMP to this one) participant migrations (since v8.6.2).
+  <br>*URL parameters:*
+    * `state` (type: `string`, optional) - only return migrations in this state. Allowed values are `inprogress`, `cancelled` and `migrated`. If omitted, all states are returned.
+
+  *Authentication*: this function requires Authentication
+  <br>*Output*: specific XML containing the list of migrations. Note: the migration key is part of the response.
+  <br>Example XML message:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<migrationList direction="outbound" state="inprogress" count="1">
+    <migration id="..." state="inprogress">
+        <participantID>iso6523-actorid-upis::0000:demo</participantID>
+        <initiationDateTime>2026-10-01T10:15:30</initiationDateTime>
+        <migrationKey>abcdef123456</migrationKey>
+    </migration>
+</migrationList>
+```
+  *Error codes*:
+    * `400` if the `state` parameter has an invalid value
+    * `403` if the authentication header is missing or ill-formed
+
 * `PUT /migration/outbound/start/{ServiceGroupId}`
   <br>*Description*: Start the outbound migration of the provided Service Group ID
   <br>*Authentication*: this function requires Authentication
