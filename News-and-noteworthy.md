@@ -1,6 +1,6 @@
 # Releases
 
-v8.6.2 - work in progress
+v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
   The optional URL parameter `state` (`inprogress`, `cancelled` or `migrated`) filters the result, so `GET /migration/outbound?state=inprogress` returns what the *Migrate to another SMP* page shows as "In progress".
   The response contains the migration ID, state, participant ID, initiation date/time and migration key.
