@@ -9,7 +9,7 @@ phoss SMP also supports the [Peppol Directory specification](https://docs.peppol
 ### Modifying calls
 
 Some of the APIs presented here require user credentials to work.
-All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements.
+All modifying REST APIs are either using HTTP `PUT` or HTTP `DELETE` for creating/updating or for deleting elements. The bulk change APIs use HTTP `POST`.
 
 These modifying methods require the use of HTTP **Bearer Token** or **Basic Auth** - see [below](#authorization).
 Note that the Peppol SMP specification 1.4.0 mandates TLS on port 443 (see [[Security]]), so these credentials are always transmitted over a secured transport.
@@ -509,6 +509,47 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
       * `400` if the provided XML format uses the wrong version
       * `403` if the authentication header is missing or ill-formed
       * `412` if the writable REST API is disabled
+
+## Endpoint Bulk Change API (since v8.6.3)
+
+This set of REST APIs offers the same functionality as the *Bulk change URL* and *Bulk change certificate* pages of the management UI.
+The `Content-Type` of the request must be `application/json`.
+
+Common behaviour:
+* The URL parameter `wait` (type: `boolean`, default: `false`) selects the execution mode.
+  If `true`, the call returns after all endpoints were changed (HTTP 200). If `false`, the change runs in the background and the call returns immediately (HTTP 202).
+* Only a single bulk change of each kind (URL, certificate) may run at a time. The lock is shared with the management UI.
+* The REST response cache is invalidated if at least one endpoint was changed.
+
+* `POST /endpoints/url/bulk-change`
+  <br>*Description*: Replace the endpoint URL `oldURL` with `newURL` in all matching endpoints.
+  <br>*Body*: JSON object with the fields
+    * `oldURL` (mandatory) - the URL to be replaced. Must be a valid URL.
+    * `newURL` (mandatory) - the new URL. Must be a valid URL and different from `oldURL`.
+    * `serviceGroupID` (optional) - if provided, only the endpoints of this Service Group are changed. Otherwise the endpoints of all Service Groups are changed.
+
+  *Authentication*: this function requires Authentication
+  <br>*Output*: with `wait=true`: `{"status":"completed","endpointsChanged":3}`; with `wait=false`: `{"status":"accepted"}`
+  <br>*Error codes*:
+    * `400` if the body is missing or no JSON object, a field is missing or invalid, both URLs are identical or `serviceGroupID` is not a valid identifier
+    * `403` if the authentication header is missing or ill-formed
+    * `404` if the provided `serviceGroupID` does not exist
+    * `412` if the writable REST API is disabled
+    * `503` if another bulk change of the endpoint URL is already running
+
+* `POST /endpoints/certificate/bulk-change`
+  <br>*Description*: Replace the endpoint certificate `oldCertificate` with `newCertificate` in all matching endpoints of all Service Groups.
+  <br>*Body*: JSON object with the fields
+    * `oldCertificate` (mandatory) - the PEM encoded certificate to be replaced. Whitespace and the PEM header and footer lines are ignored when comparing.
+    * `newCertificate` (mandatory) - the PEM encoded new certificate. Must be different from `oldCertificate`.
+
+  *Authentication*: this function requires Authentication
+  <br>*Output*: with `wait=true`: `{"status":"completed","endpointsChanged":3}`; with `wait=false`: `{"status":"accepted"}`
+  <br>*Error codes*:
+    * `400` if the body is missing or no JSON object, a certificate is missing or cannot be parsed, or both certificates are identical
+    * `403` if the authentication header is missing or ill-formed
+    * `412` if the writable REST API is disabled
+    * `503` if another bulk change of the endpoint certificate is already running
 
 ## Remote Query API
 

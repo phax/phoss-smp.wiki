@@ -18,6 +18,11 @@ v8.6.3 - work in progress
   The new configuration property `smp.rest.cache.http.etag` enables a strong `ETag` (SHA-256 of the response) and `304 Not Modified` responses for conditional requests.
   Both are disabled by default and independent of `smp.rest.cache.enabled`.
   See [#581](https://github.com/phax/phoss-smp/issues/581).
+* Added the new REST APIs `POST /endpoints/url/bulk-change` and `POST /endpoints/certificate/bulk-change` for the bulk change of endpoint URLs and endpoint certificates, like the *Bulk change URL* and *Bulk change certificate* pages already did.
+  The JSON body contains `oldURL`, `newURL` and optionally `serviceGroupID` for the URL change, and `oldCertificate` and `newCertificate` (PEM) for the certificate change.
+  The optional URL parameter `wait=true` makes the call return `200` with the number of changed endpoints after the change is done; otherwise the change runs in the background and `202` is returned.
+  Only one bulk change per kind may run at a time (UI and API share the lock); a second call returns `503`.
+  See [#314](https://github.com/phax/phoss-smp/issues/314) and [#315](https://github.com/phax/phoss-smp/issues/315) - thx @walles12 for the initial pull request #479.
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
