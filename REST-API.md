@@ -19,7 +19,7 @@ Note: all writing REST APIs can be disabled in the configuration file using the 
 Note: by default, HTTP DELETE on a non-existing entity returns HTTP 404 (Not Found).
 If you prefer idempotent DELETE behavior (returning HTTP 204 instead of 404), set the configuration property `smp.rest.delete.notfound.as.ok` to `true`. See [[Configuration]] for details. (since v8.1.0)
 
-### HTTP caching of the read-only calls (since v8.6.3)
+### HTTP caching of the read-only calls (since v8.7.0)
 
 By default all REST API responses are sent with "no caching" headers (`Cache-Control: no-cache, no-store, must-revalidate`), so that proxies and clients never reuse a response.
 For the following two APIs - and only these - HTTP caching can be enabled in the configuration file (see [[Configuration]] for details):
@@ -89,7 +89,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
 * `GET /{ServiceGroupId}` or `GET /bdxr-smp-2/{ServiceGroupId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s.
-  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v863) (since v8.6.3)
+  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
   <br>*Authentication*: none
 * `GET /complete/{ServiceGroupId}`
   <br>*Description*: Get a list of all document types and endpoints supported by this particular Service Group.
@@ -130,7 +130,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 * `GET /{ServiceGroupId}/services/{DocumentTypeId}` or `GET /bdxr-smp-2/{ServiceGroupId}/services/{DocumentTypeId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
 is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
-  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v863) (since v8.6.3)
+  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
   <br>*Authentication*: none
 * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
   <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.
@@ -421,14 +421,14 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
   
 * `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
-  <br>*Self-migration* (since v8.6.3): if the Service Group already exists on this SMP and an outbound migration for it is in progress, the existing Service Group (including its registrations and Business Card) is kept, the inbound migration is stored and the outbound migration is set to "migrated". This is the way to close an outbound migration at the SML without deleting the Service Group. In all other cases, an existing Service Group results in HTTP 400.
+  <br>*Self-migration* (since v8.7.0): if the Service Group already exists on this SMP and an outbound migration for it is in progress, the existing Service Group (including its registrations and Business Card) is kept, the inbound migration is stored and the outbound migration is set to "migrated". This is the way to close an outbound migration at the SML without deleting the Service Group. In all other cases, an existing Service Group results in HTTP 400.
   <br>*Authentication*: this function requires Authentication
   <br>*Output*: `migrationInboundResponse` XML with the boolean attributes `success`, `serviceGroupCreated` (`false` for a self-migration, because the Service Group is kept), `migrationCreated` and - for a self-migration only - `outboundMigrationFinalized`. If the SML call succeeded but a later local step failed, the HTTP status is still 200 and `success` is `false` - the attributes show which step failed and the logs contain the details.
   
 * `PUT /migration/inbound`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
   <br>This function is specifically designed to ease the migration from phoss SMP to phoss SMP.
-  <br>The self-migration case (since v8.6.3) works as described for `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`.
+  <br>The self-migration case (since v8.7.0) works as described for `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`.
   <br>*Body*: the XML layout as created from `/migration/outbound/start/` 
   <br>*Authentication*: this function requires Authentication
   <br>*Output*: same as for `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
@@ -510,7 +510,7 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
       * `403` if the authentication header is missing or ill-formed
       * `412` if the writable REST API is disabled
 
-## Endpoint Bulk Change API (since v8.6.3)
+## Endpoint Bulk Change API (since v8.7.0)
 
 This set of REST APIs offers the same functionality as the *Bulk change URL*, *Bulk change technical contact URL*, *Bulk change service validity* and *Bulk change certificate* pages of the management UI.
 The `Content-Type` of the request must be `application/json`.

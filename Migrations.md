@@ -1,5 +1,45 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.6 to 8.7
+
+No configuration property was removed or renamed, the existing REST API paths and the data models are unchanged, and none of the three backends needs a data migration - the SQL schema version stays at `V38`.
+The items below are the ones that change existing behaviour or that you may want to know about.
+
+## General
+
+* **New bulk change pages and REST APIs**: the *Endpoints* menu got the pages *Bulk change technical contact URL* and *Bulk change service validity*, and four new REST APIs were added: `POST /endpoints/url/bulk-change`, `POST /endpoints/technicalcontacturl/bulk-change`, `POST /endpoints/servicevalidity/bulk-change` and `POST /endpoints/certificate/bulk-change`.
+  Like all modifying REST APIs they require authentication, are rejected with HTTP 412 if the writable REST API is disabled, and **can change the endpoints of all Service Groups** - regardless of the owner of the Service Group. Treat the credentials of every SMP user accordingly.
+  Only one bulk change per kind may run at a time; the lock is shared between the management UI and the REST API.
+  See the [[REST API]] page for details.
+* **REST API behaviour change**: `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}` and `PUT /migration/inbound` now accept a participant that is migrated from this SMP to this SMP (self-migration), if an outbound migration for it is in progress.
+  Previously this was rejected with HTTP 400 "The Service Group '...' already exists.". In that case the response contains the additional attribute `outboundMigrationFinalized`; a client that validates the response strictly against a fixed set of attributes needs to be adapted.
+* Optional HTTP caching headers for `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`: the new configuration properties `smp.rest.cache.http.maxage` and `smp.rest.cache.http.etag` are **disabled by default**, so nothing changes unless you set them.
+  See the [Configuration](Configuration#backend) page for details.
+* The *Tasks and Problems* and the *Certificate information* pages now report a missing `pdclient.keystore.type` or `pdclient.truststore.type` instead of failing with a NullPointerException, if the Peppol Directory integration is enabled.
+  Since peppol-directory-client 1.0.0 these properties have no implicit default `JKS`, so set them explicitly if you have not done so already.
+
+## SQL backend
+
+* Nothing to do - the schema version stays at `V38`.
+* A failed SML registration or deregistration of a Service Group is now reported with the SML error message - as for the other backends - instead of a generic "Error creating ServiceGroup" / "Failed to delete ServiceGroup" error.
+  Clients that matched the old generic text need to be adapted.
+
+## XML backend
+
+Nothing to do.
+
+## MongoDB backend
+
+Nothing to do.
+
+## Custom backends and forks
+
+* `ISMPServiceInformationManager` got four new **abstract** methods, so a custom backend does not compile until they are implemented:
+    * `getEndpointTechnicalContactUrlUsageMap()` and `updateAllEndpointTechnicalContactUrls(IParticipantIdentifier, String, String)`
+    * `getEndpointDocumentTypeUsageMap()` and `updateAllEndpointServiceValidity(IDocumentTypeIdentifier, IParticipantIdentifier, boolean, XMLOffsetDateTime, boolean, XMLOffsetDateTime)`
+
+  Take `SMPServiceInformationManagerXML` as the reference. Like the existing `updateAllEndpointURLs`, the update methods must return the number of affected endpoints and do **not** invoke the registered callbacks - the callers invalidate the REST response cache themselves.
+
 # Upgrade from 8.5 to 8.6
 
 No configuration property was removed or renamed, the REST API paths and the data models are unchanged, and none of the three backends needs a data migration - the SQL schema version stays at `V38`.

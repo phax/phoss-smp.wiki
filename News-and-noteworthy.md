@@ -1,6 +1,6 @@
 # Releases
 
-v8.6.3 - work in progress
+v8.7.0 - work in progress
 * Fixed the NullPointerException "The value of 'KeyStoreType' may not be null!" on the *Tasks and Problems* and the *Certificate information* pages, if the Peppol Directory integration is enabled but `pdclient.keystore.type` or `pdclient.truststore.type` is not configured.
   Since peppol-directory-client 1.0.0 these two properties have no implicit default `JKS` anymore, so the pages now report the missing property instead of failing.
   See [#586](https://github.com/phax/phoss-smp/issues/586).
