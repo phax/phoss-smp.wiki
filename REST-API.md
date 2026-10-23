@@ -512,13 +512,13 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
 
 ## Endpoint Bulk Change API (since v8.6.3)
 
-This set of REST APIs offers the same functionality as the *Bulk change URL* and *Bulk change certificate* pages of the management UI.
+This set of REST APIs offers the same functionality as the *Bulk change URL*, *Bulk change technical contact URL* and *Bulk change certificate* pages of the management UI.
 The `Content-Type` of the request must be `application/json`.
 
 Common behaviour:
 * The URL parameter `wait` (type: `boolean`, default: `false`) selects the execution mode.
   If `true`, the call returns after all endpoints were changed (HTTP 200). If `false`, the change runs in the background and the call returns immediately (HTTP 202).
-* Only a single bulk change of each kind (URL, certificate) may run at a time. The lock is shared with the management UI.
+* Only a single bulk change of each kind (URL, technical contact URL, certificate) may run at a time. The lock is shared with the management UI.
 * The REST response cache is invalidated if at least one endpoint was changed.
 
 * `POST /endpoints/url/bulk-change`
@@ -536,6 +536,17 @@ Common behaviour:
     * `404` if the provided `serviceGroupID` does not exist
     * `412` if the writable REST API is disabled
     * `503` if another bulk change of the endpoint URL is already running
+
+* `POST /endpoints/technicalcontacturl/bulk-change`
+  <br>*Description*: Replace the endpoint technical contact URL `oldURL` with `newURL` in all matching endpoints.
+  <br>*Body*: JSON object with the fields
+    * `oldURL` (mandatory) - the technical contact value to be replaced. Compared as a plain string.
+    * `newURL` (mandatory) - the new technical contact value. Must be different from `oldURL`.
+    * `serviceGroupID` (optional) - if provided, only the endpoints of this Service Group are changed. Otherwise the endpoints of all Service Groups are changed.
+
+  *Authentication*: this function requires Authentication
+  <br>*Output*: with `wait=true`: `{"status":"completed","endpointsChanged":3}`; with `wait=false`: `{"status":"accepted"}`
+  <br>*Error codes*: same as for `POST /endpoints/url/bulk-change`, except that `503` is returned if another bulk change of the technical contact URL is already running
 
 * `POST /endpoints/certificate/bulk-change`
   <br>*Description*: Replace the endpoint certificate `oldCertificate` with `newCertificate` in all matching endpoints of all Service Groups.

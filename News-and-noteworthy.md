@@ -23,6 +23,9 @@ v8.6.3 - work in progress
   The optional URL parameter `wait=true` makes the call return `200` with the number of changed endpoints after the change is done; otherwise the change runs in the background and `202` is returned.
   Only one bulk change per kind may run at a time (UI and API share the lock); a second call returns `503`.
   See [#314](https://github.com/phax/phoss-smp/issues/314) and [#315](https://github.com/phax/phoss-smp/issues/315) - thx @walles12 for the initial pull request #479.
+* Added the new *Bulk change technical contact URL* page in the *Endpoints* menu and the REST API `POST /endpoints/technicalcontacturl/bulk-change` to change the technical contact URL of multiple endpoints at once.
+  The new methods `getEndpointTechnicalContactUrlUsageMap` and `updateAllEndpointTechnicalContactUrls` were added to `ISMPServiceInformationManager` and implemented for the XML, SQL and MongoDB backends.
+  See [#434](https://github.com/phax/phoss-smp/issues/434).
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
