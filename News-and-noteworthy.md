@@ -91,6 +91,28 @@ v8.6.0 - 2026-09-29
   The encoding now happens entirely in memory, so that no temporary file is needed.
   The fix is contained in ph-totp 2.1.1.
   Based on [#567](https://github.com/phax/phoss-smp/issues/567) - thx @dv0gt
+* Using the new project [peppol-directory-client](https://github.com/phax/peppol-directory-client) to make the connection to the Peppol Directory.
+  It contains the `phoss-directory-client`, `phoss-directory-searchapi` and `phoss-directory-searchclient` libraries that were previously released from the `phoss-directory` project (last common release v0.19.1) and is used in its v1.0.0.
+  Java package and class names are unchanged, but v1.0.0 contains the following backwards incompatible changes that are relevant for an SMP:
+    * The Maven group ID changed to `com.helger.peppol.directory` and the artifact IDs were renamed from `phoss-directory-*` to `peppol-directory-*`.
+      The BOM `com.helger:phoss-directory-parent-pom` is replaced by `com.helger.peppol.directory:peppol-directory-client-parent-pom`.
+      That is relevant if you maintain a custom backend, a custom webapp or a fork, which references the old coordinates
+    * The properties files `pd-client.properties` and `private-pd-client.properties` are no longer evaluated.
+      The PD Client configuration is only resolved via the default `ph-config` resolution - which is what phoss-SMP already feeds it with - so place all properties in `application.properties` or `private-application.properties`
+    * The old names of the `pdclient.*` configuration properties - `keystore.type`, `keystore.path`, `keystore.password`, `keystore.key.alias`, `keystore.key.password`, `truststore.type`, `truststore.path` and `truststore.password` - are no longer evaluated as a fallback.
+      Only the `pdclient.*` names are used.
+      The `application.properties` files shipped with phoss-SMP already use them (mapped to the `smp.keystore.*` and `smp.truststore.*` values), so only installations with a customized configuration are affected
+    * The implicit default `JKS` of `pdclient.keystore.type` and `pdclient.truststore.type` was removed, so these two properties are mandatory now.
+      A missing or unknown type is no longer silently interpreted as `JKS`, and loading a key store without a configured type fails with a `NullPointerException`.
+      Make sure that `smp.keystore.type` and `smp.truststore.type` are set, as the shipped configuration maps them to the `pdclient.*` properties
+    * The HTTP proxy for the Peppol Directory connection is configured via `HttpClientSettingsConfig.assignConfigValuesForProxy (...)` of `ph-httpclient` now, instead of custom code.
+      The PD Client therefore supports the same proxy properties as the other Peppol components - including the new properties `http.proxy.enabled` and `http.proxy.nonProxyHosts` and the alternative names `http.proxy.address`, `http.proxyUsername` and `http.proxyPassword`.
+      All proxy properties may additionally be prefixed with `pdclient.` - e.g. `pdclient.http.proxy.host` - to use a different proxy for the Peppol Directory than for the rest of the SMP.
+      The prefixed name is evaluated first, the unprefixed name second
+    * The proxy credential properties `proxy.username` and `proxy.password` are still evaluated, but are deprecated legacy now and log a warning.
+      Proxy credentials are only used if the username **and** the password are set - previously a username alone was sufficient
+    * API changes of `PDClientConfiguration` that matter for custom code:
+      `getKeyStoreType ()` and `getTrustStoreType ()` are `@Nullable` now, the constant `DEFAULT_TRUSTSTORE_TYPE` and the method `createPDClientValueProvider ()` were removed, and `getHttpProxyHost ()`, `getHttpProxyPort ()`, `getProxyUsername ()` and `getProxyPassword ()` are deprecated
 
 v8.5.0 - 2026-09-24
 * Updated to ph-commons 12.5.0, ph-schedule 6.2.0, ph-web 11.4.6, ph-oton-bootstrap5 0.9.5, peppol-commons 13.0.0, peppol-shared-ui 0.11.0, phoss-directory 0.19.0, Flyway 13.7.0, the MongoDB driver 5.12.0, protobuf 4.36.2 and Jackson 3.2.3
