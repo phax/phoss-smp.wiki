@@ -30,6 +30,12 @@ v8.7.0 - work in progress
   Each date can be kept, set or removed.
   The new methods `getEndpointDocumentTypeUsageMap` and `updateAllEndpointServiceValidity` were added to `ISMPServiceInformationManager` and implemented for the XML, SQL and MongoDB backends.
   See [#135](https://github.com/phax/phoss-smp/issues/135).
+* The *Repair SML differences* page now shows the participants of the selected report entry and repairs only the selected ones, instead of all-or-nothing.
+  Nothing is selected by default.
+  The number of shown participants can be limited to 100, 1000, 10000 or all, and an information is shown if the report contains more participants than are shown.
+  The selection needs a separate confirmation before anything is sent to the SML or created locally.
+  The constructor of `SMLRepairJob` got an additional optional parameter with the selected participants.
+  See [#579](https://github.com/phax/phoss-smp/issues/579) - thx @netsual
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
