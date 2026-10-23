@@ -13,6 +13,11 @@ v8.6.3 - work in progress
   Previously this case was rejected with HTTP 400 "The Service Group '...' already exists.", and the only workaround (finalizing the outbound migration) deleted the Service Group including all its registrations and the Business Card.
   The response contains the additional attribute `outboundMigrationFinalized` in this case.
   See [#584](https://github.com/phax/phoss-smp/issues/584).
+* Added optional HTTP caching headers for the REST API endpoints `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`.
+  The new configuration property `smp.rest.cache.http.maxage` enables `Cache-Control: public, max-age=N`.
+  The new configuration property `smp.rest.cache.http.etag` enables a strong `ETag` (SHA-256 of the response) and `304 Not Modified` responses for conditional requests.
+  Both are disabled by default and independent of `smp.rest.cache.enabled`.
+  See [#581](https://github.com/phax/phoss-smp/issues/581).
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
