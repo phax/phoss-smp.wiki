@@ -398,15 +398,17 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
   
 * `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
+  <br>*Self-migration* (since v8.6.3): if the Service Group already exists on this SMP and an outbound migration for it is in progress, the existing Service Group (including its registrations and Business Card) is kept, the inbound migration is stored and the outbound migration is set to "migrated". This is the way to close an outbound migration at the SML without deleting the Service Group. In all other cases, an existing Service Group results in HTTP 400.
   <br>*Authentication*: this function requires Authentication
-  <br>*Output*: some rudimentary XML details on success
+  <br>*Output*: `migrationInboundResponse` XML with the boolean attributes `success`, `serviceGroupCreated` (`false` for a self-migration, because the Service Group is kept), `migrationCreated` and - for a self-migration only - `outboundMigrationFinalized`. If the SML call succeeded but a later local step failed, the HTTP status is still 200 and `success` is `false` - the attributes show which step failed and the logs contain the details.
   
 * `PUT /migration/inbound`
   <br>*Description*: Perform the inbound migration of the provided Service Group ID using the provided Migration Key (mind the correct masking of the value). This will perform the migration in the SMK/SML, create the Service Group in the SMP and remember the migration details. This step takes over the responsibility for the Service Group and the DNS change has been done.
   <br>This function is specifically designed to ease the migration from phoss SMP to phoss SMP.
+  <br>The self-migration case (since v8.6.3) works as described for `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`.
   <br>*Body*: the XML layout as created from `/migration/outbound/start/` 
   <br>*Authentication*: this function requires Authentication
-  <br>*Output*: some rudimentary XML details on success
+  <br>*Output*: same as for `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}`
 
 ## Exchange API - import and export of data
 

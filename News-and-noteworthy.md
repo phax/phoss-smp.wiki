@@ -8,6 +8,11 @@ v8.6.3 - work in progress
   The `RegistrationHookException` was wrapped in an `SQLException` by the database transaction handling and therefore not recognized, so the SML fault details were lost.
   The REST API now returns the same SML error message as the other backends.
   See [#585](https://github.com/phax/phoss-smp/issues/585).
+* The REST APIs `PUT /migration/inbound/{ServiceGroupId}/{MigrationKey}` and `PUT /migration/inbound` now support a participant that is migrated from this SMP to this SMP, like the *Migrate to this SMP* page already did.
+  If the Service Group exists and an outbound migration for it is in progress, the Service Group is kept, `Migrate()` is called at the SML, the inbound migration is stored and the outbound migration is set to `MIGRATED`.
+  Previously this case was rejected with HTTP 400 "The Service Group '...' already exists.", and the only workaround (finalizing the outbound migration) deleted the Service Group including all its registrations and the Business Card.
+  The response contains the additional attribute `outboundMigrationFinalized` in this case.
+  See [#584](https://github.com/phax/phoss-smp/issues/584).
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
