@@ -4,6 +4,10 @@ v8.6.3 - work in progress
 * Fixed the NullPointerException "The value of 'KeyStoreType' may not be null!" on the *Tasks and Problems* and the *Certificate information* pages, if the Peppol Directory integration is enabled but `pdclient.keystore.type` or `pdclient.truststore.type` is not configured.
   Since peppol-directory-client 1.0.0 these two properties have no implicit default `JKS` anymore, so the pages now report the missing property instead of failing.
   See [#586](https://github.com/phax/phoss-smp/issues/586).
+* (SQL) Fixed the SQL backend reporting a failed SML registration or deregistration of a Service Group as a generic "Error creating ServiceGroup" / "Failed to delete ServiceGroup" internal error.
+  The `RegistrationHookException` was wrapped in an `SQLException` by the database transaction handling and therefore not recognized, so the SML fault details were lost.
+  The REST API now returns the same SML error message as the other backends.
+  See [#585](https://github.com/phax/phoss-smp/issues/585).
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.
