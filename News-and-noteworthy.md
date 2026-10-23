@@ -26,6 +26,10 @@ v8.6.3 - work in progress
 * Added the new *Bulk change technical contact URL* page in the *Endpoints* menu and the REST API `POST /endpoints/technicalcontacturl/bulk-change` to change the technical contact URL of multiple endpoints at once.
   The new methods `getEndpointTechnicalContactUrlUsageMap` and `updateAllEndpointTechnicalContactUrls` were added to `ISMPServiceInformationManager` and implemented for the XML, SQL and MongoDB backends.
   See [#434](https://github.com/phax/phoss-smp/issues/434).
+* Added the new *Bulk change service validity* page in the *Endpoints* menu and the REST API `POST /endpoints/servicevalidity/bulk-change` to change the service activation date and/or the service expiration date of all endpoints of a document type at once.
+  Each date can be kept, set or removed.
+  The new methods `getEndpointDocumentTypeUsageMap` and `updateAllEndpointServiceValidity` were added to `ISMPServiceInformationManager` and implemented for the XML, SQL and MongoDB backends.
+  See [#135](https://github.com/phax/phoss-smp/issues/135).
 
 v8.6.2 - 2026-10-22
 * Added the new REST APIs `GET /migration/outbound` and `GET /migration/inbound` to list the participant migrations of this SMP.

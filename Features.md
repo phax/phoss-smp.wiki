@@ -20,6 +20,7 @@ The phoss SMP server provides the following features:
     * Bulk change a used certificate over many endpoints
     * Bulk change a URL over many endpoints
     * Bulk change a technical contact URL over many endpoints
+    * Bulk change the service activation and expiration date over all endpoints of a document type
     * Check the DNS state of existing endpoints, as a background job for larger SMPs
     * Register existing service groups to the SML 
 * Service redirect UI

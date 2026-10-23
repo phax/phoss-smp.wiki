@@ -512,13 +512,13 @@ Note: since v8.3.0 only a single Service Group export may run at a time, because
 
 ## Endpoint Bulk Change API (since v8.6.3)
 
-This set of REST APIs offers the same functionality as the *Bulk change URL*, *Bulk change technical contact URL* and *Bulk change certificate* pages of the management UI.
+This set of REST APIs offers the same functionality as the *Bulk change URL*, *Bulk change technical contact URL*, *Bulk change service validity* and *Bulk change certificate* pages of the management UI.
 The `Content-Type` of the request must be `application/json`.
 
 Common behaviour:
 * The URL parameter `wait` (type: `boolean`, default: `false`) selects the execution mode.
   If `true`, the call returns after all endpoints were changed (HTTP 200). If `false`, the change runs in the background and the call returns immediately (HTTP 202).
-* Only a single bulk change of each kind (URL, technical contact URL, certificate) may run at a time. The lock is shared with the management UI.
+* Only a single bulk change of each kind (URL, technical contact URL, service validity, certificate) may run at a time. The lock is shared with the management UI.
 * The REST response cache is invalidated if at least one endpoint was changed.
 
 * `POST /endpoints/url/bulk-change`
@@ -547,6 +547,25 @@ Common behaviour:
   *Authentication*: this function requires Authentication
   <br>*Output*: with `wait=true`: `{"status":"completed","endpointsChanged":3}`; with `wait=false`: `{"status":"accepted"}`
   <br>*Error codes*: same as for `POST /endpoints/url/bulk-change`, except that `503` is returned if another bulk change of the technical contact URL is already running
+
+* `POST /endpoints/servicevalidity/bulk-change`
+  <br>*Description*: Change the service activation date ("Not before") and/or the service expiration date ("Not after") of all endpoints of a document type. The dates are handled like in the endpoint edit page of the management UI, so only the date (no time) is provided.
+  <br>*Body*: JSON object with the fields
+    * `documentTypeID` (mandatory) - the document type ID (e.g. `busdox-docid-qns::urn:...`) that selects the endpoints. All processes of all Service Groups are affected.
+    * `serviceGroupID` (optional) - if provided, only the endpoints of this Service Group are changed. Otherwise the endpoints of all Service Groups are changed.
+    * `serviceActivationDate` (optional) - date in the format `yyyy-MM-dd`. If the field is missing, the activation date is kept. If the field is `null` or empty, the activation date is removed.
+    * `serviceExpirationDate` (optional) - date in the format `yyyy-MM-dd`. If the field is missing, the expiration date is kept. If the field is `null` or empty, the expiration date is removed.
+
+  At least one of the two date fields must be present. If both dates are set, the activation date must not be after the expiration date.
+  <br>Note: in contrast to the endpoint edit page, the bulk change does not check that the validity periods of endpoints with the same Service Group, document type, process and transport profile stay free of overlaps.
+  <br>*Authentication*: this function requires Authentication
+  <br>*Output*: with `wait=true`: `{"status":"completed","endpointsChanged":3}`; with `wait=false`: `{"status":"accepted"}`. `endpointsChanged` is the number of selected endpoints, also if the new value equals the old one.
+  <br>*Error codes*:
+    * `400` if the body is missing or no JSON object, `documentTypeID` is missing or invalid, `serviceGroupID` is invalid, no date field is present, a date cannot be parsed or the activation date is after the expiration date
+    * `403` if the authentication header is missing or ill-formed
+    * `404` if the provided `serviceGroupID` does not exist
+    * `412` if the writable REST API is disabled
+    * `503` if another bulk change of the service validity is already running
 
 * `POST /endpoints/certificate/bulk-change`
   <br>*Description*: Replace the endpoint certificate `oldCertificate` with `newCertificate` in all matching endpoints of all Service Groups.
