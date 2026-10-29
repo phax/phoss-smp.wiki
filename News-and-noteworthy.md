@@ -4,6 +4,10 @@ v8.7.1 - work in progress
 * Fixed the nice name display of PINT exact match document types (e.g. `urn:peppol:pint:billing-1@om-1`).
   Only the PINT wildcard match variant (with `*`) was recognised, because the nice names read from the mapping XML file were stored in the wildcard form only.
 * Updated to peppol-shared-ui 0.11.3
+* (SQL) Added the configuration property `jdbc.pooling.min-connections` to configure the initial and the minimum idle number of pooled database connections. The default stays at `4`.
+  The value is also emitted as the new status item `smp.sql.pooling.min-connections`.
+  Thanks to @tborlee for the [contribution to ph-db](https://github.com/phax/ph-db/pull/4).
+* Updated to ph-db 8.5.1
 
 v8.7.0 - 2026-10-23
 * Fixed the NullPointerException "The value of 'KeyStoreType' may not be null!" on the *Tasks and Problems* and the *Certificate information* pages, if the Peppol Directory integration is enabled but `pdclient.keystore.type` or `pdclient.truststore.type` is not configured.

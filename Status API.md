@@ -67,6 +67,7 @@ Here's an example output of an SMP using the SQL backend (all values are illustr
     "csp.reporting.only": false,
     "csp.reporting.enabled": false,
     "smp.sql.target-database": "PostgreSQL",
+    "smp.sql.pooling.min-connections": 4,
     "smp.sql.pooling.max-connections": 8,
     "smp.sql.pooling.max-wait.duration": "PT10S",
     "smp.sql.pooling.between-evictions-runs.duration": "PT5M",
@@ -172,6 +173,7 @@ Durations are emitted in the ISO-8601 duration format (e.g. `PT10S`).
 | Key | Type | Since | Description |
 |-----|------|-------|-------------|
 | `smp.sql.target-database` | string | 5.3.0-RC5 | The configured database system (MySQL, PostgreSQL, ...) |
+| `smp.sql.pooling.min-connections` | number | 8.7.1 | The configured `jdbc.pooling.min-connections` - the effective value may differ, as it is capped at the maximum and never less than `1` |
 | `smp.sql.pooling.max-connections` | number | 8.0.11 | The configured `jdbc.pooling.max-connections` |
 | `smp.sql.pooling.max-wait.duration` | string | 8.0.11 | The configured `jdbc.pooling.max-wait.millis` as a duration |
 | `smp.sql.pooling.between-evictions-runs.duration` | string | 8.0.11 | The configured `jdbc.pooling.between-evictions-runs.millis` as a duration |
