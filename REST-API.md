@@ -280,6 +280,8 @@ is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` cl
   <br>*Expected body*: none.
   <br>*Description*: explicitly push a business card to the configured Directory 
   <br>*Authentication*: this function requires Authentication
+  <br>*Error codes*:
+    * `412` if the Directory integration is disabled or the Directory client cannot be created because of an incomplete or invalid configuration (since v8.7.1)
 
 ## Custom Properties API (since v8.1.0)
 
@@ -397,8 +399,10 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
     * `403` if the authentication header is missing or ill-formed
 
 * `PUT /migration/outbound/start/{ServiceGroupId}`
-  <br>*Description*: Start the outbound migration of the provided Service Group ID
+  <br>*Description*: Start the outbound migration of the provided Service Group ID. If an outbound migration is already in progress, the call is rejected with `400`, unless `renew=true` is provided (since v8.7.1).
   <br>*Authentication*: this function requires Authentication
+  <br>*Query parameters*:
+    * `renew` (type: `boolean`, optional, default `false`) - if `true` and an outbound migration of this Service Group is in progress, a new migration key is created at the SML and replaces the existing migration record. The previous migration key becomes invalid, also if it was already handed over to the target SMP.
   <br>*Output*: specific XML containing success and the created migration key. In case of error, an HTTP status error code is returned.
   <br>Example success XML message:
 ```xml

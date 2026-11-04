@@ -8,6 +8,18 @@ v8.7.1 - work in progress
   The value is also emitted as the new status item `smp.sql.pooling.min-connections`.
   Thanks to @tborlee for the [contribution to ph-db](https://github.com/phax/ph-db/pull/4).
 * Updated to ph-db 8.5.1
+* An outbound participant migration that is already in progress can now be restarted with a new migration key.
+  The REST API `PUT /migration/outbound/start/{ServiceGroupId}` accepts the new query parameter `renew=true`, and the *Migrate to another SMP* page has a new "generate new migration key" action.
+  The SML replaces the pending key, so the previous key becomes invalid and the local migration record is replaced.
+  See [#590](https://github.com/phax/phoss-smp/issues/590).
+* Fixed the internal error on the *Business Cards* page when using "Update participant in Directory" or "Update all participants in Directory" with an incomplete PD client configuration (e.g. missing `pdclient.keystore.type`).
+  The page now shows the "Failed to create the Directory client component" error including the technical details.
+  `PDClientProvider.getPDClient ()` now throws the new checked `PDClientCreationException` if the client cannot be created, and the new `getPDClientOrNull ()` logs the problem and returns `null`.
+  The automatic Directory update, the XML import and the REST API `POST /businesscard/{ServiceGroupId}/push` use the latter and no longer fail with a `NullPointerException`; the push API returns HTTP 412 instead.
+  See [#589](https://github.com/phax/phoss-smp/issues/589).
+* Fixed the internal error on the *Business Cards* page when using "Update participant in Directory" or "Update all participants in Directory" with an incomplete PD client configuration (e.g. missing `pdclient.keystore.type`).
+  The page now shows the "Failed to create the Directory client component" error including the technical details.
+  See [#589](https://github.com/phax/phoss-smp/issues/589).
 
 v8.7.0 - 2026-10-23
 * Fixed the NullPointerException "The value of 'KeyStoreType' may not be null!" on the *Tasks and Problems* and the *Certificate information* pages, if the Peppol Directory integration is enabled but `pdclient.keystore.type` or `pdclient.truststore.type` is not configured.
