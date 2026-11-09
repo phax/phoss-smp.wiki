@@ -1,6 +1,7 @@
 # Releases
 
 v8.7.1 - work in progress
+* The *Tasks/Problems* page no longer warns about a non-standard transport profile if the transport profile is configured in *Administration > Transport Profiles*.
 * Fixed the nice name display of PINT exact match document types (e.g. `urn:peppol:pint:billing-1@om-1`).
   Only the PINT wildcard match variant (with `*`) was recognised, because the nice names read from the mapping XML file were stored in the wildcard form only.
 * Updated to peppol-shared-ui 0.11.3
