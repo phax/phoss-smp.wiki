@@ -1,14 +1,13 @@
 # Releases
 
-v8.7.1 - work in progress
+v8.7.1 - 2026-11-11
 * The *Tasks/Problems* page no longer warns about a non-standard transport profile if the transport profile is configured in *Administration > Transport Profiles*.
 * Fixed the nice name display of PINT exact match document types (e.g. `urn:peppol:pint:billing-1@om-1`).
   Only the PINT wildcard match variant (with `*`) was recognised, because the nice names read from the mapping XML file were stored in the wildcard form only.
-* Updated to peppol-shared-ui 0.11.3
-* (SQL) Added the configuration property `jdbc.pooling.min-connections` to configure the initial and the minimum idle number of pooled database connections. The default stays at `4`.
+* (SQL) Added the configuration property `jdbc.pooling.min-connections` to configure the initial and the minimum idle number of pooled database connections.
+  The default stays at `4`.
   The value is also emitted as the new status item `smp.sql.pooling.min-connections`.
   Thanks to @tborlee for the [contribution to ph-db](https://github.com/phax/ph-db/pull/4).
-* Updated to ph-db 8.5.1
 * An outbound participant migration that is already in progress can now be restarted with a new migration key.
   The REST API `PUT /migration/outbound/start/{ServiceGroupId}` accepts the new query parameter `renew=true`, and the *Migrate to another SMP* page has a new "generate new migration key" action.
   The SML replaces the pending key, so the previous key becomes invalid and the local migration record is replaced.
@@ -21,6 +20,12 @@ v8.7.1 - work in progress
 * Fixed the internal error on the *Business Cards* page when using "Update participant in Directory" or "Update all participants in Directory" with an incomplete PD client configuration (e.g. missing `pdclient.keystore.type`).
   The page now shows the "Failed to create the Directory client component" error including the technical details.
   See [#589](https://github.com/phax/phoss-smp/issues/589).
+* The management GUI now uses Bootstrap 5.3.9
+* An existing but empty (0 byte) XML data file is now treated like a missing file and re-initialised, instead of preventing the startup
+* Hardened the file upload handling (e.g. the Service Group import): an endless loop with overlong multipart boundaries was fixed, temporary files are reliably deleted and the number of parts per request is limited to 1,000
+* `TRACE` requests are now answered with HTTP 405, errors in asynchronous request processing result in HTTP 500 without exception details, and the values of the `Authorization` and `Cookie` headers are no longer logged
+* The Remote Query API (`/smpquery/*`) no longer waits longer than 30 seconds if a queried SMP requests a retry via the HTTP `Retry-After` response header - in that case no retry happens
+* Updated to ph-commons 12.6.0, ph-db 8.5.1, ph-web 11.5.0, ph-oton 10.8.0, ph-oton-bootstrap5 1.0.2, peppol-commons 13.2.2, peppol-shared-ui 0.11.3, Flyway 13.12.1, the MongoDB driver 5.14.0, Jackson 3.3.0, the Oracle JDBC driver 23.26.4.0.0 and the MS SQL JDBC driver 13.6.2
 
 v8.7.0 - 2026-10-23
 * Fixed the NullPointerException "The value of 'KeyStoreType' may not be null!" on the *Tasks and Problems* and the *Certificate information* pages, if the Peppol Directory integration is enabled but `pdclient.keystore.type` or `pdclient.truststore.type` is not configured.
@@ -111,14 +116,17 @@ v8.6.0 - 2026-09-29
   It reports the participants that exist locally but are not registered at the SML - those cannot be resolved via DNS - and the participants the SML has registered for this SMP that do not exist locally - those resolve to this SMP, which then answers HTTP 404.
   Because the complete participant list has to be read from the SML, this runs as a long running job in the background and the result is stored on the server as a ZIP file containing `summary.xml`, `missing-in-sml.txt` and `orphans-in-sml.txt`.
   The new configuration property `sml.sync.retention.days` defines how long the reports are kept - the default is 30 days - and `sml.sync.page.delay` optionally adds a delay between two page requests, so that reading a large SMP does not hammer the SML.
-  Note that the SML does not offer a way to read a single participant, so the report is verified against the local state only, by re-reading the local Service Groups after the SML list was read. That removes the false positives caused by Service Groups being created or deleted while the job was running.
+  Note that the SML does not offer a way to read a single participant, so the report is verified against the local state only, by re-reading the local Service Groups after the SML list was read.
+  That removes the false positives caused by Service Groups being created or deleted while the job was running.
 * Added the bulk repair of the SML differences on the new page *Administration / SML / Repair SML differences*, based on a reconciliation report.
-  It registers the missing participants via `CreateList()`, and resolves the orphaned ones either by removing them from the SML via `DeleteList()` or by creating them as local Service Groups - the latter is what is wanted when the participants are missing locally because local data was lost. The SML calls happen in chunks of `sml.repair.chunk.size` (default 100), as a long running job.
+  It registers the missing participants via `CreateList()`, and resolves the orphaned ones either by removing them from the SML via `DeleteList()` or by creating them as local Service Groups - the latter is what is wanted when the participants are missing locally because local data was lost.
+  The SML calls happen in chunks of `sml.repair.chunk.size` (default 100), as a long running job.
   Creating them locally deliberately performs no SML call at all, because these participants are already registered there - that is exactly why they show up as orphans.
   The SML rejects a `CreateList()` or `DeleteList()` as a whole with no per item result, so a failed chunk is retried one participant at a time - a single unusable participant therefore does not block the rest, and the log says which ones could not be handled.
   The page shows what would be sent before anything is sent, and the execution needs a separate confirmation.
 * The *Migrate outbound* and *Migrate inbound* pages now show an *SML state* column, so that a participant migration can be verified at the SML.
-  Outbound, a participant that disappeared from this SMPs list is the evidence that the receiving SMP completed `Migrate()`, so the migration can be finalized. Inbound, a migrated participant must be registered for this SMP - if it is not, the takeover did not take effect.
+  Outbound, a participant that disappeared from this SMPs list is the evidence that the receiving SMP completed `Migrate()`, so the migration can be finalized.
+  Inbound, a migrated participant must be registered for this SMP - if it is not, the takeover did not take effect.
 * The *Unregister from SML* page now shows how many participants would be deleted, read from the first page of the SML participant list.
   Unregistering an SMP deletes all of its participants at the SML, and every deleted participant becomes free for another SMP to claim, so this cannot reliably be undone.
 * The *Check DNS state* action of the *Service Groups* page now runs as a long running job from `smp.dnscheck.async.threshold` Service Groups on - the default is 500, and 0 means always.
@@ -181,12 +189,16 @@ v8.5.0 - 2026-09-24
     * `ISMPTransportProfile`, `SMPTransportProfile` and `ESMPTransportProfileState` moved from `com.helger.peppol.smp` to `com.helger.edelivery.smp`, so `ISMPTransportProfileManager`, `SMPTransportProfileManagerXML`, `SMPTransportProfileManagerJDBC`, `SMPTransportProfileManagerMongoDB`, `SMPTransportProfileCache` and `HCSMPTransportProfileSelect` now use the new types in their signatures
     * `ESMPAPIType` moved from `com.helger.peppol.sml` to `com.helger.edelivery.smp`, so `ESMPRESTType.getAPIType ()` returns the new type
     * `EPeppolCodeListItemState` was renamed to `ECodeListItemState` and moved from `com.helger.peppolid.peppol` to `com.helger.peppolid.codelist` - it is used by `SMPNiceNameUI` to render the state of a transport profile
-    * The DNS based URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`, and `IPeppolURLProvider` is deprecated in favour of `IBDXLURLProvider`, so the *Check DNS state* action of the *Service Groups* page only distinguishes `IBDXLURLProvider` now. Both providers that can be active - `PeppolNaptrURLProvider` for `smp.rest.type = peppol` and `BDXLURLProvider` for the OASIS BDXR types - implement it, so the behaviour is unchanged
-    * `SMPExtensionList.getAsPeppolExtension ()` was removed, so the conversion of an SMP extension into the Peppol SMP v1 data model now goes through `PeppolSMPExtensionHelper.getAsPeppolExtension (...)`. The OASIS BDXR SMP v1 and v2 conversions are unchanged
+    * The DNS based URL providers moved from `com.helger.smpclient.url` to `com.helger.smpclient.url.dns`, and `IPeppolURLProvider` is deprecated in favour of `IBDXLURLProvider`, so the *Check DNS state* action of the *Service Groups* page only distinguishes `IBDXLURLProvider` now.
+      Both providers that can be active - `PeppolNaptrURLProvider` for `smp.rest.type = peppol` and `BDXLURLProvider` for the OASIS BDXR types - implement it, so the behaviour is unchanged
+    * `SMPExtensionList.getAsPeppolExtension ()` was removed, so the conversion of an SMP extension into the Peppol SMP v1 data model now goes through `PeppolSMPExtensionHelper.getAsPeppolExtension (...)`.
+      The OASIS BDXR SMP v1 and v2 conversions are unchanged
 * The NAPTR lookups of the *Check DNS state* action of the *Service Groups* page and of the [Remote Query API](REST-API#remote-query-api) are faster for participants that are not registered in the SML:
-    * peppol-commons 13.0.0 performs the lookup with an absolute DNS name, so that the `search` domains of the operating system resolver configuration are no longer appended to it. Previously an unresolvable participant caused one additional DNS query per `search` entry, each of which could run into the full DNS timeout
+    * peppol-commons 13.0.0 performs the lookup with an absolute DNS name, so that the `search` domains of the operating system resolver configuration are no longer appended to it.
+      Previously an unresolvable participant caused one additional DNS query per `search` entry, each of which could run into the full DNS timeout
     * ph-web 11.4.6 only retries a lookup via TCP if the UDP lookup ended in a transient failure, instead of also retrying the definitive answers `HOST_NOT_FOUND` and `TYPE_NOT_FOUND` - that previously doubled the runtime of every unresolvable lookup
-    * ph-web 11.4.6 additionally applies the configured DNS timeout to the single resolvers inside the `ExtendedResolver`, and gives each of them a smaller timeout than the overall lookup, so that a second configured DNS server is actually tried. Previously the overall timeout was already used up when the first server timed out
+    * ph-web 11.4.6 additionally applies the configured DNS timeout to the single resolvers inside the `ExtendedResolver`, and gives each of them a smaller timeout than the overall lookup, so that a second configured DNS server is actually tried.
+      Previously the overall timeout was already used up when the first server timed out
 * The WAR files are roughly 2.6 MB smaller than in v8.4.3, mostly because BouncyCastle 1.86 - that comes with ph-commons 12.5.0 - is about 3 MB smaller than 1.85.2.
   The module split of peppol-commons 13.0.0 itself is size neutral for phoss-SMP: the Mozilla NSS root certificates that left `peppol-commons` save 160 KB, but the OASIS BDXR identifiers that phoss-SMP needs now arrive in the separate `bdxr-id` and `edelivery-id` JARs
 * The configuration property `webapp.security.login.errordetails` now defaults to `false`, so that a failed login in the management GUI shows the same generic error message, no matter whether the login name is unknown, the password is wrong, or the user is deleted, disabled or lacks the required role.
@@ -235,10 +247,13 @@ v8.5.0 - 2026-09-24
   The new counter value is now written with a conditional `UPDATE` that only matches if the stored value is still the one that was read, and the whole reservation is retried in a new transaction if another instance was faster.
   Additionally a failed reservation now leads to an exception, instead of silently handing out the IDs of a block that was never persisted.
 * Added the new REST API `PUT /{ServiceGroupId}/services/{DocumentTypeId}/{ProcessId}` that adds a single Endpoint to the referenced Process, as the additive counterpart of `PUT /{ServiceGroupId}/services/{DocumentTypeId}`, which overwrites all existing Processes and Endpoints of a Document Type.
-  The expected body is a single `Endpoint` element, in the flavour of the configured `smp.rest.type`. The Service Information and the Process are created on the fly if they do not exist yet, so a Document Type can be built up Endpoint by Endpoint without ever reading and re-`PUT`ing the whole Service Metadata.
-  An Endpoint whose validity period overlaps that of an already existing Endpoint of the same Transport Profile is rejected with `400`, so the call can never silently replace an existing Endpoint. Redirects are not touched by this call.
+  The expected body is a single `Endpoint` element, in the flavour of the configured `smp.rest.type`.
+  The Service Information and the Process are created on the fly if they do not exist yet, so a Document Type can be built up Endpoint by Endpoint without ever reading and re-`PUT`ing the whole Service Metadata.
+  An Endpoint whose validity period overlaps that of an already existing Endpoint of the same Transport Profile is rejected with `400`, so the call can never silently replace an existing Endpoint.
+  Redirects are not touched by this call.
   The new method is `saveServiceRegistrationEndpoint (String, String, String, EndpointType, SMPAPICredentials)` of `SMPServerAPI`, `BDXR1ServerAPI` and `BDXR2ServerAPI`.
-  The body is read with the new marshallers `SmpEndpointMarshaller`, `Bdxr1EndpointMarshaller` and `Bdxr2EndpointMarshaller` of the new package `com.helger.phoss.smp.jaxb`. The Peppol SMP and the OASIS BDXR SMP v1 XSD declare no global `Endpoint` element, so for these two the body is read without XML Schema validation and the name of the root element is checked explicitly instead - the OASIS BDXR SMP v2 Aggregate Components XSD does declare one, so there the body is validated against the schema.
+  The body is read with the new marshallers `SmpEndpointMarshaller`, `Bdxr1EndpointMarshaller` and `Bdxr2EndpointMarshaller` of the new package `com.helger.phoss.smp.jaxb`.
+  The Peppol SMP and the OASIS BDXR SMP v1 XSD declare no global `Endpoint` element, so for these two the body is read without XML Schema validation and the name of the root element is checked explicitly instead - the OASIS BDXR SMP v2 Aggregate Components XSD does declare one, so there the body is validated against the schema.
 
 v8.4.3 - 2026-09-10
 * Added support for two-factor authentication (TOTP, RFC 6238) of the management GUI, based on the new library [ph-totp](https://github.com/phax/ph-totp) 2.1.0.
@@ -311,7 +326,7 @@ v8.4.0 - 2026-09-04
   The paged manager methods take a single `IPagingSpec` parameter (start index, maximum count and the fields to sort by; new in ph-commons 12.4.0) plus the search text, instead of positional index and count parameters, so that the API does not need to be extended for every additional paging or sorting aspect.
 * Added the new interface `ISMPTableColumn` and one implementing enum per domain object - `ESMPServiceGroupColumn`, `ESMPServiceInformationColumn`, `ESMPRedirectColumn`, `ESMPBusinessCardColumn` and `ESMPParticipantMigrationColumn`.
   Such a column ties the column shown in the UI to the SQL columns, to the MongoDB fields and to an in-memory `Comparator`, so that the four cannot drift apart, and it declares whether the column may be sorted and whether the global search covers it.
-  The column ID is the field name used in a sort field, and it is the only field name a client may refer to: unknown or non-sortable field names are ignored instead of being passed on, so that a forged sort field can never reach the SQL statement. 
+  The column ID is the field name used in a sort field, and it is the only field name a client may refer to: unknown or non-sortable field names are ignored instead of being passed on, so that a forged sort field can never reach the SQL statement.
   If no sort field remains, the first column of the enum is used, so that consecutive page requests return disjunct results.
   `SMPTableColumnHelper` contains the backend independent resolution and the in-memory implementation, which is the reference behaviour all native backend implementations comply to.
 * The four paged list pages - the secure Service Groups, Endpoints, Redirects and Business Cards lists - now use the DataTables server side mode `ON_DEMAND` of ph-oton 10.4.0, so that the paging, the sorting and the search field of DataTables itself drive the server side query.
@@ -418,7 +433,8 @@ v8.3.0 - 2026-08-30
   The `X-Forwarded-Port` header still takes precedence; if it is absent, the port contained in `X-Forwarded-Host` is used instead of the default port of the scheme.
   See [#528](https://github.com/phax/phoss-smp/pull/528) - thx @vinit-thummar
 * The relaxed SML hostname verification (accepting all TLS hostnames) is now only applied, if the host of the SML management service URL is exactly `localhost` or `127.0.0.1`.
-  Previously a substring check on the whole URL was performed, so that e.g. `https://localhost.example.org/...`, `https://localhost@example.org/...` or `https://example.org//localhost` also disabled the TLS hostname verification.
+  Previously a substring check on the whole URL was performed, so that e.g.
+  `https://localhost.example.org/...`, `https://localhost@example.org/...` or `https://example.org//localhost` also disabled the TLS hostname verification.
   See [#522](https://github.com/phax/phoss-smp/pull/522) - thx @vinit-thummar
 * The `Bearer` scheme of the REST API `Authorization` HTTP header is now matched case-insensitively (e.g. `bearer` or `BEARER`), because HTTP authentication schemes are case-insensitive according to RFC 9110 section 11.1.
   The token value itself is used unchanged.
@@ -559,7 +575,7 @@ v8.1.7 - 2026-06-25
 * Updated to ph-commons 12.3.0
 * Updated to Flyway 12.9.0
 * Updated to Jackson 3.2.0
-* Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2). 
+* Added support for the new `dbnalliance` value of the configuration property `smp.identifiertype`, which activates the `DBNAllianceIdentifierFactory` available via the new `ESMPIdentifierType.DBNALLIANCE` enum constant (via peppol-commons 12.5.2).
   It behaves like `bdxr2` but treats Document Type and Process Identifiers as case insensitive regardless of the scheme.
 * (SQL) Replaced the third-party `net.jodah:expiringmap` dependency with the `ManualCache` from ph-commons for the internal Service Group cache
 * Switched the internal UI caches (Owner Name and Transport Profile) to the new ph-commons `ProviderCache` API
