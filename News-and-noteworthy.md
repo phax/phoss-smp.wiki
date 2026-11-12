@@ -17,9 +17,6 @@ v8.7.1 - 2026-11-11
   `PDClientProvider.getPDClient ()` now throws the new checked `PDClientCreationException` if the client cannot be created, and the new `getPDClientOrNull ()` logs the problem and returns `null`.
   The automatic Directory update, the XML import and the REST API `POST /businesscard/{ServiceGroupId}/push` use the latter and no longer fail with a `NullPointerException`; the push API returns HTTP 412 instead.
   See [#589](https://github.com/phax/phoss-smp/issues/589).
-* Fixed the internal error on the *Business Cards* page when using "Update participant in Directory" or "Update all participants in Directory" with an incomplete PD client configuration (e.g. missing `pdclient.keystore.type`).
-  The page now shows the "Failed to create the Directory client component" error including the technical details.
-  See [#589](https://github.com/phax/phoss-smp/issues/589).
 * The management GUI now uses Bootstrap 5.3.9
 * An existing but empty (0 byte) XML data file is now treated like a missing file and re-initialised, instead of preventing the startup
 * Hardened the file upload handling (e.g. the Service Group import): an endless loop with overlong multipart boundaries was fixed, temporary files are reliably deleted and the number of parts per request is limited to 1,000
