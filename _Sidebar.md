@@ -18,6 +18,7 @@
   * [[Peppol initialization]]
   * [[SMP Extensions]]
   * [[Security]]
+  * [[Read-only mode]]
   * [[Apache httpd]]
   * [[nginx]]
   * [[IIS]]

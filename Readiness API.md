@@ -37,6 +37,7 @@ Every backend provides exactly one implementation of the SPI interface `com.helg
 * **XML** - always ready. The backend has no external dependency that could be unavailable.
 * **SQL** - a connection is taken from the connection pool **and validated**. The validation is required, because the pool hands out pooled connections without checking them, as long as `jdbc.pooling.test-on-borrow` is disabled (which is the default). Without the validation, a database that died after the connection was pooled would still be reported as usable.
 * **MongoDB** - the live writable state that the MongoDB driver maintains through its cluster listener. This is a cached flag, so the check performs no I/O at all.
+  In [[Read-only mode]] (since v8.8.0) the readable state is used instead, based on the `readPreference` of the connection string.
 
 If no implementation is found, the SMP reports itself as **not ready** and logs an error on startup.
 That way a backend that does not declare its readiness cannot be mistaken for a healthy one.

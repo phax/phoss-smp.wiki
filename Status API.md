@@ -39,6 +39,7 @@ Here's an example output of an SMP using the SQL backend (all values are illustr
     "smp.resttype": "peppol",
     "smp.identifiertype": "peppol",
     "smp.id": "TEST-SMP-ID1",
+    "smp.read-only": false,
     "smp.writable-rest-api.enabled": true,
     "smp.rest-remote-query-api.enabled": false,
     "smp.publicurl": "https://smp.example.org",
@@ -105,7 +106,8 @@ These items are emitted independent of the backend, in the order listed.
 | `smp.resttype` | string | 5.0.6 | The configured REST API type (`peppol` or `bdxr`) |
 | `smp.identifiertype` | string | 5.0.6 | The configured identifier type (e.g. `peppol`, `simple`, `bdxr1`) |
 | `smp.id` | string | 5.0.6 | The SMP ID used for SML registration |
-| `smp.writable-rest-api.enabled` | boolean | 5.0.6 | `true` if the writable REST API (PUT, DELETE, ...) is enabled |
+| `smp.read-only` | boolean | 8.8.0 | `true` if the SMP runs in [[Read-only mode]] (property `smp.readonly`) |
+| `smp.writable-rest-api.enabled` | boolean | 5.0.6 | `true` if the writable REST API (PUT, DELETE, ...) is enabled. Always `false` in [[Read-only mode]] |
 | `smp.rest-remote-query-api.enabled` | boolean | 8.0.6 | `true` if the Remote Query API (`/smpquery/*`) is enabled |
 | `smp.publicurl` | string | 5.1.0 | The configured public URL of the SMP |
 | `smp.forceroot` | boolean | 5.1.0 | Value of the [[Configuration]] property `smp.forceroot` |

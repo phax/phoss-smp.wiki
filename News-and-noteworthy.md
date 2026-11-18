@@ -1,5 +1,13 @@
 # Releases
 
+v8.8.0 - work in progress
+* Added the read-only mode for additional SMP instances that answer public queries on the backend of a writable SMP instance.
+  It is enabled with the new configuration property `smp.readonly` and is supported for the SQL and the MongoDB backend.
+  In read-only mode the management GUI, all writing and all authenticated REST APIs (except the custom property GETs) are disabled, and the backend is never modified.
+  The SMP fails to start if the database schema is not up to date.
+  The status API contains the new item `smp.read-only`.
+  See [[Read-only mode]] and [#592](https://github.com/phax/phoss-smp/issues/592).
+
 v8.7.1 - 2026-11-11
 * The *Tasks/Problems* page no longer warns about a non-standard transport profile if the transport profile is configured in *Administration > Transport Profiles*.
 * Fixed the nice name display of PINT exact match document types (e.g. `urn:peppol:pint:billing-1@om-1`).
