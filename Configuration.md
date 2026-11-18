@@ -141,6 +141,11 @@ The following list describes all the possible configuration items related to the
     <br>In read-only mode the management GUI, all writing and all authenticated REST APIs (except the custom property GETs) are disabled, and the backend is never modified.
     <br>Changing this property requires a restart. It is not supported for the XML backend.
     <br>See [[Read-only mode]] for all details.
+* **`smp.security.predefined.create`** (since v8.8.0): this property defines whether the predefined users, user groups and roles are created on startup, if they are not present.
+    <br>By default it is **enabled**.
+    <br>Set it to `false`, if users, user groups and roles are managed externally only - in that case the default administrator user `admin@helger.com` is not created.
+    <br>**Note:** the SMP relies on the IDs of the predefined user groups and roles for the authorisation of the management GUI and of the writing REST APIs, so they must be created externally with the same IDs.
+    <br>Changing this property requires a restart.
 * **`smp.timezone`**: this property can be used to set the default time zone in which the SMP operates. By default it is `UTC` (aka Greenwich Mean Time / GMT) but any other time zone name like `Europe/Vienna` is also possible. The exact list of available time zones depends on the Java version that is used. If the provided value is incorrect, the SMP wont start up.
 * **`smp.bdxr2.certificate.mimecode`**: this property defines the value of the Endpoint Certificate `mimeCode` attribute. The default value is `application/base64`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.
 * **`smp.bdxr2.certificate.typecode`**: this property defines the value of the Endpoint Certificate `TypeCode` element. The default value is `bdxr-as4-signing-encryption`. This property is only evaluated if the `smp.rest.type` is `bdxr2`.

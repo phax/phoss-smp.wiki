@@ -5,6 +5,7 @@ After starting up the SMP and navigating to the respective address in your brows
 ## Default login
 
 To login to the management area use the username `admin@helger.com` and the password `password` for the initial login. Afterwards modify this in the user management!
+This user is not created, if the configuration property `smp.security.predefined.create` is set to `false` (since v8.8.0).
 
 # General requirements
 

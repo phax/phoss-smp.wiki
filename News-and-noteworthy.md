@@ -7,6 +7,10 @@ v8.8.0 - work in progress
   The SMP fails to start if the database schema is not up to date.
   The status API contains the new item `smp.read-only`.
   See [[Read-only mode]] and [#592](https://github.com/phax/phoss-smp/issues/592).
+* Added the new configuration property `smp.security.predefined.create` to disable the creation of the predefined users, user groups and roles on startup.
+  This allows managing them externally only.
+  The default stays at `true`.
+  See [#593](https://github.com/phax/phoss-smp/issues/593).
 
 v8.7.1 - 2026-11-11
 * The *Tasks/Problems* page no longer warns about a non-standard transport profile if the transport profile is configured in *Administration > Transport Profiles*.
