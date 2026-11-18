@@ -1,6 +1,10 @@
 # Releases
 
-v8.8.0 - work in progress
+v8.8.0 - 2026-11-18
+* Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
+  The affected Service Groups can be selected individually.
+  The page is only shown if at least two active users are present.
+  See [#133](https://github.com/phax/phoss-smp/issues/133).
 * Added the read-only mode for additional SMP instances that answer public queries on the backend of a writable SMP instance.
   It is enabled with the new configuration property `smp.readonly` and is supported for the SQL and the MongoDB backend.
   In read-only mode the management GUI, all writing and all authenticated REST APIs (except the custom property GETs) are disabled, and the backend is never modified.
@@ -11,6 +15,12 @@ v8.8.0 - work in progress
   This allows managing them externally only.
   The default stays at `true`.
   See [#593](https://github.com/phax/phoss-smp/issues/593).
+* Cancelling an outbound participant migration now also removes the prepared migration from the SML, so that the migration key can no longer be used by the target SMP.
+  So far only the local migration record was marked as cancelled.
+  This applies to the *Migrate to another SMP* page and to the REST API `PUT /migration/outbound/cancel/{ServiceGroupId}`.
+  Cancelling now requires an enabled SML connection, and if the SML call fails the migration stays in progress.
+  This requires DomiSML 5.1 or later - older versions reject the request, which is reported with a dedicated error message.
+* Updated to peppol-commons 13.3.0
 * (SQL) Updated to ph-db 8.5.3, which reads a SQL `NULL` CLOB value as `null` instead of an empty string.
   See [#591](https://github.com/phax/phoss-smp/issues/591).
 * (SQL) Fixed storing empty values on Oracle, which stores an empty string as `NULL`.
@@ -20,6 +30,7 @@ v8.8.0 - work in progress
 * (SQL) Empty optional Endpoint values (minimum authentication level and technical information URL) are now stored as `NULL` on all databases, so that the element is omitted from the response like on Oracle.
 * (SQL) Fixed "Update all Endpoint certificates" and sorting the Redirects by target URL on Oracle and DB2, which cannot use a CLOB column in `DISTINCT` or `ORDER BY`.
 * (SQL) Fixed storing an OASIS BDXR SMP v2 Endpoint without description, contact, address URI or certificate, which wrote `NULL` into `NOT NULL` columns.
+* (SQL) Updated to ph-oton 10.8.3, which fixes reading the audit items (e.g. on the *Audit* monitoring page) on Oracle and SQL Server.
 * (SQL) A Business Entity whose names cannot be parsed is now really skipped when reading a Business Card, as the log message already said.
 * Fixed OASIS BDXR SMP v2 Redirects, which have no certificate UID.
   Creating one failed with the XML and MongoDB backend, and with the SQL backend it stored a Redirect that later failed to load.

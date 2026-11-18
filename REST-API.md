@@ -415,6 +415,7 @@ This set of REST APIs was introduced in v5.6.0 to ease migrations.
 
 * `PUT /migration/outbound/cancel/{ServiceGroupId}`
   <br>*Description*: Cancel the outbound migration of the provided Migration ID - one of the results of the "start" call. Cancel aborts the migration. See ".../finalize/..." for the successful finish.
+  Since v8.8.0 the prepared migration is also removed from the SML, so that the migration key becomes invalid. This requires an enabled SML connection (HTTP 412 otherwise). If the SML call fails, the migration stays in progress and an error is returned. Cancelling in the SML requires DomiSML 5.1 or later.
   <br>*Authentication*: this function requires Authentication
   <br>*Output*: none
   

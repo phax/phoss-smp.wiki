@@ -12,6 +12,7 @@ The phoss SMP server provides the following features:
   	* Import/export all service groups and endpoints
   	* Migrate Service groups to another SMP
   	* Migrate Service groups from another SMP
+  	* Bulk change the owner of many service groups
 * Service endpoint UI
     * Create, edit and delete endpoints
     * View endpoints in a flat list or as a tree
