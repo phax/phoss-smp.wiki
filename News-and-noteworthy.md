@@ -11,6 +11,20 @@ v8.8.0 - work in progress
   This allows managing them externally only.
   The default stays at `true`.
   See [#593](https://github.com/phax/phoss-smp/issues/593).
+* (SQL) Updated to ph-db 8.5.3, which reads a SQL `NULL` CLOB value as `null` instead of an empty string.
+  See [#591](https://github.com/phax/phoss-smp/issues/591).
+* (SQL) Fixed storing empty values on Oracle, which stores an empty string as `NULL`.
+  Creating an SML configuration with an empty URL suffix, and storing an Endpoint with an empty endpoint reference, service description, technical contact URL or certificate, failed with ORA-01400.
+  The new Flyway migration V39 makes these columns nullable on Oracle, and they are read back as empty strings on all databases.
+  On Oracle it also restores the `NOT NULL` constraint of `smp_service_metadata_red.redirectionUrl` that V19 dropped.
+* (SQL) Empty optional Endpoint values (minimum authentication level and technical information URL) are now stored as `NULL` on all databases, so that the element is omitted from the response like on Oracle.
+* (SQL) Fixed "Update all Endpoint certificates" and sorting the Redirects by target URL on Oracle and DB2, which cannot use a CLOB column in `DISTINCT` or `ORDER BY`.
+* (SQL) Fixed storing an OASIS BDXR SMP v2 Endpoint without description, contact, address URI or certificate, which wrote `NULL` into `NOT NULL` columns.
+* (SQL) A Business Entity whose names cannot be parsed is now really skipped when reading a Business Card, as the log message already said.
+* Fixed OASIS BDXR SMP v2 Redirects, which have no certificate UID.
+  Creating one failed with the XML and MongoDB backend, and with the SQL backend it stored a Redirect that later failed to load.
+  `ISMPRedirect.getSubjectUniqueIdentifier ()` and the respective parameter of `ISMPRedirectManager.createOrUpdateSMPRedirect` are now nullable.
+  The Redirect certificate is now taken from the request instead of being ignored, and an invalid certificate is answered with HTTP 400.
 
 v8.7.1 - 2026-11-11
 * The *Tasks/Problems* page no longer warns about a non-standard transport profile if the transport profile is configured in *Administration > Transport Profiles*.
