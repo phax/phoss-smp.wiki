@@ -1,5 +1,8 @@
 # Releases
 
+v8.8.1 - work in progress
+* **Security: all Docker images disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").**
+
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
   The affected Service Groups can be selected individually.
