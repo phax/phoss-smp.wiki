@@ -62,7 +62,7 @@ All instances can use the same `application.properties`, as long as the followin
 * `webapp.datapath` should be different per instance (see above).
 * `smp.readonly = true` is only set on the read-only instances.
 * `smp.totp.issuer` should be identical, so that users see the same entry in their authenticator app, independent of the instance they enrolled on.
-* Optionally set `smp.security.predefined.create = false` on all but one instance (see "Starting" below).
+* Optionally set `smp.security.predefined.create = false` on all but one writable instance (see "Predefined users, roles and user groups" below).
 
 # Background jobs, callbacks and locks
 
@@ -112,6 +112,22 @@ Security related remarks:
 **First start on an empty database:** start one instance first and wait until it is ready, then start the other instances.
 The first instance creates the database schema (SQL) or the indexes (MongoDB), performs the data migrations and creates the predefined users, roles and user groups.
 These steps are not protected against two instances starting at the very same moment.
+
+**Predefined users, roles and user groups:** on every start, each writable instance with `smp.security.predefined.create = true` (the default) checks the predefined administrator user, the predefined roles and the predefined user groups:
+
+* Each of them is only created if no object with its ID exists in the database.
+  Deleting a user, role or user group in the GUI only marks it as deleted, so a deleted predefined object is not created again.
+* The predefined roles are always (re-)assigned to the predefined user groups (Administrators, Config, Writable REST API).
+  If such a role assignment was removed in the GUI, it is restored by the next start of any instance with this setting.
+* Read-only instances never create anything, independent of this setting.
+
+Keeping `true` on all writable instances is therefore harmless in normal operation - the instances that start after the first one find everything in place and change nothing.
+Setting it to `false` on all but one writable instance has two benefits:
+
+* Two instances starting at the very same moment on an empty database cannot race to create the same objects - the losing instance would fail to start and would need to be restarted.
+* Role assignments removed on purpose are only restored when that one instance restarts.
+
+If the users, roles and user groups are managed externally, set it to `false` on all instances.
 
 **Upgrades:**
 
