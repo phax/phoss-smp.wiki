@@ -19,6 +19,7 @@
   * [[SMP Extensions]]
   * [[Security]]
   * [[Read-only mode]]
+  * [[Multi-instance deployment]]
   * [[Apache httpd]]
   * [[nginx]]
   * [[IIS]]

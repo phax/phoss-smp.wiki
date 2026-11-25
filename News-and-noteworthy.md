@@ -2,6 +2,8 @@
 
 v8.8.1 - work in progress
 * **Security: all Docker images disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").**
+* (SQL) Fixed the Service Group cache (`jdbc.cache.sg.enabled`) not being updated when a Service Group is modified.
+  Changes of the owner, the extensions or the custom properties were only visible after up to 60 seconds, even on the SMP instance that made the change.
 
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.

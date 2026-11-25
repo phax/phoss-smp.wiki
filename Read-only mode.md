@@ -2,6 +2,7 @@ The read-only mode was introduced in v8.8.0 upon [request #592](https://github.c
 
 It is meant for additional SMP instances that answer public queries and share the backend (database) of a separately operated, writable SMP instance.
 All data is maintained on the writable instance - the read-only instances only read it.
+See [[Multi-instance deployment]] for the general aspects of running several SMP instances on one backend.
 
 The read-only mode is enabled with the [[Configuration]] property `smp.readonly = true`.
 It is only evaluated on startup - changing it requires a restart.
