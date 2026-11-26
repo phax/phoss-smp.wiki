@@ -1,5 +1,61 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.7 to 8.8
+
+No configuration property was removed or renamed and the existing REST API paths are unchanged.
+The XML and the MongoDB backend need no data migration; the SQL backend gets the new Flyway migration `V39`, which is applied automatically on startup.
+The items below are the ones that change existing behaviour or that you may want to know about.
+
+## General
+
+* **Cancelling an outbound participant migration now calls the SML**: the *Migrate to another SMP* page and the REST API `PUT /migration/outbound/cancel/{ServiceGroupId}` now also remove the prepared migration from the SML, so that the migration key can no longer be used by the target SMP.
+  Cancelling therefore **requires an enabled SML connection** and a selected SML - otherwise the REST API answers with HTTP 412.
+  If the SML call fails, the migration stays in progress.
+  This requires DomiSML 5.1 or later; older versions reject the request, which is reported with a dedicated error message.
+* New optional configuration properties - both have a default that keeps the previous behaviour, so nothing has to be set:
+    * `smp.readonly` (default `false`): runs the SMP in read-only mode, for additional public query instances on the backend of a writable SMP. Only supported for the SQL and the MongoDB backend - the XML backend refuses to start with it. See [[Read-only mode]] for details
+    * `smp.security.predefined.create` (default `true`): set it to `false` if the predefined users, user groups and roles are managed externally and should not be created on startup. The SMP still relies on the predefined role and user group IDs for the authorisation of the management GUI and of the writing REST APIs
+* The status API contains the new item `smp.read-only`.
+  In read-only mode `smp.writable-rest-api.enabled` is always `false`.
+* The new page *Service Groups > Bulk change owner* changes the owner of multiple Service Groups at once.
+  It is only shown if at least two active users are present.
+* **OASIS BDXR SMP v2 Redirects**: the Redirect certificate contained in a `PUT /{ServiceGroupId}/services/{DocumentTypeId}` request is now stored instead of being ignored, and an invalid certificate is answered with HTTP 400.
+  Previously creating such a Redirect failed with the XML and the MongoDB backend.
+
+## SQL backend
+
+* The new Flyway migration `V39` is executed automatically on startup.
+  It only changes Oracle databases - for all other databases it is empty:
+    * The columns `managesmp` and `manageparticipant` of `smp_sml_info` and `endpointReference`, `serviceDescription`, `technicalContactUrl` and `certificate` of `smp_endpoint` become nullable, because Oracle stores an empty string as `NULL`.
+    * The `NOT NULL` constraint of `smp_service_metadata_red.redirectionUrl`, that `V19` dropped on Oracle, is restored.
+      Make sure that no row in that table has a `NULL` redirection URL, otherwise the migration fails.
+* The Oracle script `V24__SMLInfo-Oracle.sql` was changed (the two URL suffix columns are now created nullable), so its checksum differs from the one stored in the Flyway history table.
+  This is irrelevant with the default configuration, because Flyway does not validate on migrate.
+  If you explicitly set `smp.flyway.validate-on-migrate=true` on Oracle, run once with `smp.flyway.repair-mode=true` to update the stored checksum.
+* Empty optional Endpoint values (minimum authentication level and technical information URL) are now stored as `NULL` on all databases and existing empty values are read as absent, so the respective element is omitted from the REST responses - as it already was on Oracle.
+  Clients that expected an empty element need to be adapted.
+* Before switching an additional instance to read-only mode, update the shared database with a writable instance of the same version: a read-only instance never runs a Flyway migration and fails to start if a migration is pending (if Flyway is enabled).
+
+## XML backend
+
+* Nothing to do.
+* The read-only mode (`smp.readonly=true`) is not supported and prevents the startup.
+
+## MongoDB backend
+
+Nothing to do.
+
+## Custom backends and forks
+
+* `ISMPRedirect.getSubjectUniqueIdentifier()` is now `@Nullable`, because OASIS BDXR SMP v2 has no such element.
+  Use the new default method `hasSubjectUniqueIdentifier()` before using the value.
+  Accordingly the parameter `sSubjectUniqueIdentifier` of `ISMPRedirectManager.createOrUpdateSMPRedirect` is now `@Nullable`, and a custom implementation must accept `null`.
+* A custom backend must respect `SMPMetaManager.isReadOnly()` and not write anything to the backend on startup if it is `true`.
+  Take the SQL and the MongoDB backends as the reference - e.g. `SMPReadOnlyPhotonSecurityManagerFactory`, which wraps a security manager factory and uses `SMPReadOnlyAuditManager`.
+  A backend that does not support the read-only mode should reject it on startup, as `SMPManagerProviderXML.beforeInitManagers` does.
+* ph-db 8.5.3 reads a SQL `NULL` CLOB value as `null` instead of an empty string - relevant for forks with own SQL code.
+* If you come from 8.7.0: since 8.7.1 `PDClientProvider.getPDClient()` throws the new checked `PDClientCreationException` if the Directory client cannot be created, and the new `getPDClientOrNull()` returns `null` instead.
+
 # Upgrade from 8.6 to 8.7
 
 No configuration property was removed or renamed, the existing REST API paths and the data models are unchanged, and none of the three backends needs a data migration - the SQL schema version stays at `V38`.
