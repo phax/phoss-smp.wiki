@@ -25,6 +25,10 @@ Note: this Wiki always refers to the latest SMP server only.
 
 If you have specific questions or need commercial support, don't hesitate to contact me by email (philip[at]helger.com).
 
+---
+
+This project is neither sponsored nor endorsed by OpenPeppol AISBL.
+
 # Kudos
 
 * Thanks to [Jerry / @jerouris](https://github.com/jerouris) for providing the initial Vagrant configuration

@@ -31,13 +31,21 @@ For the following two APIs - and only these - HTTP caching can be enabled in the
 |----------|--------|
 | `smp.rest.cache.http.maxage` | A duration greater than zero (e.g. `60s`) adds `Cache-Control: public, max-age=N`, so that reverse proxies, CDNs and clients may reuse the response for N seconds. The default is `0s` (disabled). |
 | `smp.rest.cache.http.etag` | `true` adds a strong `ETag` header (SHA-256 of the response body). A request with a matching `If-None-Match` header is answered with `304 Not Modified` and no body. If `smp.rest.cache.http.maxage` is not set, `Cache-Control: no-cache` is sent, so that clients must revalidate each time. The default is `false`. |
+| `smp.rest.cache.http.lastmodified` (since v8.9.0) | `true` adds a `Last-Modified` header with the last modification of the participant (Service Group, Service Information, Endpoints and Redirects). A request with an `If-Modified-Since` header that is equal to or later than it is answered with `304 Not Modified` and no body. This is the caching defined in OASIS SMP 2.0, section 5.2.2. If `smp.rest.cache.http.maxage` is not set, `Cache-Control: no-cache` is sent, so that clients must revalidate each time. The default is `false`. |
 
 Notes:
 
-* Both properties are independent of the in-memory response cache (`smp.rest.cache.enabled`).
+* All properties are independent of the in-memory response cache (`smp.rest.cache.enabled`).
+* For strict compliance with OASIS SMP 2.0, which only uses `Last-Modified` and `If-Modified-Since`, only enable `smp.rest.cache.http.lastmodified`.
 * A proxy keeps serving a response for up to `max-age` after the data changed, because the SMP cannot invalidate a proxy.
 * All other APIs (e.g. `GET /complete/{ServiceGroupId}`, the Business Card API, the Remote Query API and all `PUT` and `DELETE` calls) as well as all error responses keep the "no caching" headers.
-* There is no `Last-Modified` header and `HEAD` requests are not covered.
+* `HEAD` requests (since v8.9.0) are only answered if at least one of the properties above is enabled - otherwise they are answered with HTTP 404 as before.
+  They return the same status code and caching headers as the `GET` request, but no `ETag` and no `Content-Length`, because these depend on the response body (RFC 9110 section 9.3.2).
+  The response body is never created and the Service Metadata is never signed - only the existence and the last modification are read from the backend, so `HEAD` is much cheaper than `GET`.
+  `If-Modified-Since` is evaluated, `If-None-Match` is not.
+* HTTP dates have a resolution of one second. To make sure that a second change within the same second is not missed, `Last-Modified` is only sent once the last modification lies in a past second - a request directly after a change gets a response without it.
+* `Last-Modified` is never earlier than the start of the SMP instance or the last reload of the SMP key store, because these may change all responses.
+* `If-Modified-Since` is ignored if the request also contains an `If-None-Match` header.
 * The Service Group response contains absolute URLs. If `smp.publicurl.mode` is `x-forwarded-header` or `forwarded-header`, a matching `Vary` header is added to it.
 
 ### Authorization
@@ -89,7 +97,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 
 * `GET /{ServiceGroupId}` or `GET /bdxr-smp-2/{ServiceGroupId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all document types supported by this particular Service Group. This is one of the **mandatory API**s.
-  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
+  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`, `Last-Modified`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
   <br>*Authentication*: none
 * `GET /complete/{ServiceGroupId}`
   <br>*Description*: Get a list of all document types and endpoints supported by this particular Service Group.
@@ -130,7 +138,7 @@ Please see the page on [[Security]] how to handle BasicAuth in a proper and secu
 * `GET /{ServiceGroupId}/services/{DocumentTypeId}` or `GET /bdxr-smp-2/{ServiceGroupId}/services/{DocumentTypeId}` (only when using the REST Type `bdxr2`)
   <br>*Description*: Get a list of all endpoints supported by this particular Service Group for the provided document type ID. This is one of the **mandatory API**s.
 is implemented in the `com.helger.phoss.smp.rest.APIExecutorServiceMetadata*` classes. The signature is added directly inside the respective methods.
-  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
+  <br>*Caching*: optional HTTP caching headers (`Cache-Control`, `ETag`, `Last-Modified`), see [above](#http-caching-of-the-read-only-calls-since-v870) (since v8.7.0)
   <br>*Authentication*: none
 * `PUT /{ServiceGroupId}/services/{DocumentTypeId}`
   <br>*Expected body*: A `ServiceMetadataType` object as specified by the SMP XSD.

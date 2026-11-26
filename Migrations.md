@@ -1,5 +1,54 @@
 Note: all upgrades from one micro version to another micro version (as in `5.7.1` &rarr; `5.7.2`), using the same major and minor version (`5.7` in the previous example), should be "drop-in replacements", except noted otherwise.
 
+# Upgrade from 8.8 to 8.9
+
+No configuration property was removed or renamed and the existing REST API paths are unchanged.
+The SQL backend gets the new Flyway migration `V40`, which is applied automatically on startup.
+The XML and the MongoDB backend need no data migration.
+The Java API of the backend changed, which only affects custom backends and forks.
+
+## General
+
+* New optional configuration property `smp.rest.cache.http.lastmodified` (default `false`): sends the HTTP header `Last-Modified` and answers `If-Modified-Since` with `304 Not Modified` for `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`, as defined in OASIS SMP 2.0, section 5.2.2.
+  Nothing changes unless you set it.
+  See the [Configuration](Configuration#backend) page for details.
+* If at least one of `smp.rest.cache.http.maxage`, `smp.rest.cache.http.etag` and `smp.rest.cache.http.lastmodified` is enabled, `HEAD` requests for the same two APIs are now answered instead of HTTP 404.
+* The last modification of each participant is maintained from now on.
+  Participants that were not modified since the upgrade use the start of the SMP instance as their last modification.
+* In a multi-instance setup, update all writable instances before enabling `smp.rest.cache.http.lastmodified`, because older versions don't maintain the last modification.
+  The clocks of all instances must be synchronised and all instances must use the same time zone.
+  See [[Multi-instance deployment]] for details.
+
+## SQL backend
+
+* The new Flyway migration `V40` is executed automatically on startup.
+  It adds the nullable column `lastmoddt` to the table `smp_service_group`; existing rows keep `NULL`.
+* Before switching an additional instance to read-only mode, update the shared database with a writable instance of the same version: a read-only instance never runs a Flyway migration and fails to start if a migration is pending (if Flyway is enabled).
+* The bulk changes of endpoint URLs, technical contact URLs, certificates and service validity are now executed in a single transaction each.
+
+## XML backend
+
+Nothing to do - the new attribute `lastmoddt` is added to the Service Group XML file with the next modification.
+
+## MongoDB backend
+
+Nothing to do - the new field `lastmoddt` is added to the Service Group documents with the next modification.
+
+## Custom backends and forks
+
+* `ISMPServiceGroup` now extends the new interface `ISMPHasLastModificationDateTime`, whose `getLastModificationDateTime()` returns an `OffsetDateTime` (always in UTC), so that it is unambiguous across time zones and daylight saving time changes.
+  The last modification covers the Service Group and all of its Service Information, Endpoints and Redirects.
+* `ISMPServiceGroupManager` has the new abstract method `updateSMPServiceGroupLastModification`.
+  A custom backend must implement it, and it must set the last modification of the Service Group for every change of the Service Group, its Service Information, Endpoints and Redirects - including the bulk changes.
+* The new default methods `ISMPServiceGroupManager.getSMPServiceGroupLastModification`, `ISMPServiceInformationManager.containsSMPServiceInformationWithEndpoint` and `ISMPRedirectManager.containsSMPRedirect` are used for `Last-Modified` and for `HEAD` requests.
+  Override them, if the backend can answer them more efficiently than by reading the whole object.
+  `getSMPServiceGroupLastModification` must not use a cache that may be outdated.
+* The new interface `ISMPTimestampManager` is the single source of the current date and time (with millisecond precision) and is accessible via `SMPMetaManager.getTimestampMgr()`.
+  A custom backend may provide its own implementation by overriding the new default method `ISMPManagerProvider.createTimestampMgr()`.
+  All production code of the SMP uses it, so all created date and time values have millisecond precision - use it in custom code as well.
+* If `smp.rest.cache.http.lastmodified` is enabled, `SMPRestResponseCacheKey` contains the last modification of the participant.
+  A custom implementation of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
+
 # Upgrade from 8.7 to 8.8
 
 No configuration property was removed or renamed and the existing REST API paths are unchanged.

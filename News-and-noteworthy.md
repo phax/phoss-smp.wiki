@@ -1,9 +1,27 @@
 # Releases
 
-v8.8.1 - work in progress
+v8.9.0 - work in progress
 * **Security: all Docker images disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").**
 * (SQL) Fixed the Service Group cache (`jdbc.cache.sg.enabled`) not being updated when a Service Group is modified.
   Changes of the owner, the extensions or the custom properties were only visible after up to 60 seconds, even on the SMP instance that made the change.
+* Added the HTTP caching with `Last-Modified` and `If-Modified-Since` as defined in OASIS SMP 2.0, section 5.2.2, for `GET /{ServiceGroupId}` and `GET /{ServiceGroupId}/services/{DocumentTypeId}`.
+  It is enabled with the new configuration property `smp.rest.cache.http.lastmodified` (default `false`) and applies to all REST types.
+  The value is the last modification of the participant, so of its Service Group, Service Information, Endpoints and Redirects.
+  It is stored with its offset in UTC, so it is correct independent of the configured `smp.timezone` and across daylight saving time changes.
+  See [#597](https://github.com/phax/phoss-smp/issues/597).
+* If at least one of the HTTP caching properties (`smp.rest.cache.http.maxage`, `smp.rest.cache.http.etag`, `smp.rest.cache.http.lastmodified`) is enabled, `HEAD /{ServiceGroupId}` and `HEAD /{ServiceGroupId}/services/{DocumentTypeId}` are answered.
+  They only read the existence and the last modification from the backend, so neither the response is created nor the Service Metadata is signed.
+  No `ETag` is sent for `HEAD`, because it depends on the response body.
+* The last modification of each participant is now stored in all backends.
+  The SQL backend gets the new Flyway migration `V40`, which adds the column `lastmoddt` to `smp_service_group`.
+  The interface `ISMPServiceGroupManager` got the new method `updateSMPServiceGroupLastModification`, which custom backends must implement and call for every change of a participant.
+  The new default methods `ISMPServiceGroupManager.getSMPServiceGroupLastModification`, `ISMPServiceInformationManager.containsSMPServiceInformationWithEndpoint` and `ISMPRedirectManager.containsSMPRedirect` only read what is needed - the SQL backend overrides them with single queries.
+* Added the new interface `ISMPTimestampManager` as the single source of the current date and time, similar to `IAS4TimestampManager` of phase4.
+  It is created via the new default method `ISMPManagerProvider.createTimestampMgr` and accessible via `SMPMetaManager.getTimestampMgr`.
+  All date and time values created by the SMP now use it, so they have millisecond precision.
+* If `smp.rest.cache.http.lastmodified` is enabled, the REST response cache key contains the last modification of the participant, so a modification on another SMP instance is visible immediately.
+  Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
+* Updated to ph-commons 12.8.1 and ph-web 11.5.2
 
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
