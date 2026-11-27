@@ -100,7 +100,7 @@ A change made on one instance becomes visible on the others with the following m
 | Nice names | Names of document types and processes | Until restart or a reload in the GUI on the same instance | `webapp.nicename.*` |
 
 If the HTTP header `Last-Modified` is enabled (`smp.rest.cache.http.lastmodified`, since v8.9.0), the last modification of each participant is stored in the backend, so all instances send a consistent value and a cached REST response is only reused for the same last modification.
-The clocks of all instances must be synchronised (e.g. via NTP) and all instances must use the same time zone.
+The last modification is stored in UTC, so it is independent of the configured `smp.timezone`. The clocks of all instances must be synchronised (e.g. via NTP).
 All writable instances must run v8.9.0 or later, because older versions don't update the last modification.
 
 The SMP settings of the SQL backend, users, roles, user groups, user tokens, Service Information, Redirects, Business Cards, transport profiles and participant migrations are read from the database on every access and are therefore never stale.

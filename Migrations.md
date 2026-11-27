@@ -16,13 +16,14 @@ The Java API of the backend changed, which only affects custom backends and fork
 * The last modification of each participant is maintained from now on.
   Participants that were not modified since the upgrade use the start of the SMP instance as their last modification.
 * In a multi-instance setup, update all writable instances before enabling `smp.rest.cache.http.lastmodified`, because older versions don't maintain the last modification.
-  The clocks of all instances must be synchronised and all instances must use the same time zone.
+  The clocks of all instances must be synchronised.
   See [[Multi-instance deployment]] for details.
 
 ## SQL backend
 
 * The new Flyway migration `V40` is executed automatically on startup.
   It adds the nullable column `lastmoddt` to the table `smp_service_group`; existing rows keep `NULL`.
+  The value is always stored in UTC, independent of `smp.timezone`.
 * Before switching an additional instance to read-only mode, update the shared database with a writable instance of the same version: a read-only instance never runs a Flyway migration and fails to start if a migration is pending (if Flyway is enabled).
 * The bulk changes of endpoint URLs, technical contact URLs, certificates and service validity are now executed in a single transaction each.
 
@@ -36,7 +37,7 @@ Nothing to do - the new field `lastmoddt` is added to the Service Group document
 
 ## Custom backends and forks
 
-* `ISMPServiceGroup` now extends the new interface `ISMPHasLastModificationDateTime`, whose `getLastModificationDateTime()` returns an `OffsetDateTime` (always in UTC), so that it is unambiguous across time zones and daylight saving time changes.
+* `ISMPServiceGroup` now extends the new ph-commons interface `IHasLastModificationOffsetDateTime` (ph-commons 12.9.0), whose `getLastModificationDateTime()` returns an `OffsetDateTime` (always in UTC), so that it is unambiguous across time zones and daylight saving time changes.
   The last modification covers the Service Group and all of its Service Information, Endpoints and Redirects.
 * `ISMPServiceGroupManager` has the new abstract method `updateSMPServiceGroupLastModification`.
   A custom backend must implement it, and it must set the last modification of the Service Group for every change of the Service Group, its Service Information, Endpoints and Redirects - including the bulk changes.

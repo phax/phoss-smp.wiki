@@ -21,7 +21,7 @@ v8.9.0 - work in progress
   All date and time values created by the SMP now use it, so they have millisecond precision.
 * If `smp.rest.cache.http.lastmodified` is enabled, the REST response cache key contains the last modification of the participant, so a modification on another SMP instance is visible immediately.
   Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
-* Updated to ph-commons 12.8.1 and ph-web 11.5.2
+* Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
 
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
