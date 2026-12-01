@@ -16,3 +16,5 @@ When running phoss SMP in Kubernetes or a comparable orchestrator, use the two d
 * `/smp-ready` as the **readiness** probe - it additionally checks that the configured backend can currently serve requests
 
 See the [[Readiness API]] page for a complete probe example and for the reasoning behind the split.
+
+The Docker images declare a `HEALTHCHECK` on `/ping` (start period 120 seconds), so `docker ps` shows them as `healthy` as soon as the web application responds. Kubernetes ignores it - configure the probes there as described above.

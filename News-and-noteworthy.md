@@ -1,6 +1,8 @@
 # Releases
 
 v8.9.0 - work in progress
+* All Docker images declare a `HEALTHCHECK` on `/ping`
+* All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`
 * **Security: all Docker images disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").**
 * (SQL) Fixed the Service Group cache (`jdbc.cache.sg.enabled`) not being updated when a Service Group is modified.
   Changes of the owner, the extensions or the custom properties were only visible after up to 60 seconds, even on the SMP instance that made the change.
