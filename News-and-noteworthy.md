@@ -24,6 +24,8 @@ v8.9.0 - work in progress
 * If `smp.rest.cache.http.lastmodified` is enabled, the REST response cache key contains the last modification of the participant, so a modification on another SMP instance is visible immediately.
   Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
 * Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
+* The default Docker images `phelger/phoss-smp-xml` (also `phelger/smp`), `phelger/phoss-smp-sql` and `phelger/phoss-smp-mongodb` are now built for linux/amd64 and linux/arm64. The images with the suffix `-arm64` are still built for backwards compatibility only - use the images without the suffix instead
+* The Docker build argument `SMP_VERSION` was renamed to `VERSION`, as in the other phax Docker images. The environment variable `SMP_VERSION` inside the container is unchanged
 
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
