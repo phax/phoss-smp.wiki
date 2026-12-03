@@ -1,6 +1,7 @@
 # Releases
 
 v8.9.0 - work in progress
+* (MongoDB) Added `MongoClientProvider.getMongoClient ()` and `getDatabase ()`, so that e.g. a `ClientSession` can be started without a second `MongoClient`
 * All Docker images declare a `HEALTHCHECK` on `/ping`
 * All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`
 * **Security: all Docker images disables the HotSpot Base64 intrinsic (`-XX:-UseBASE64Intrinsics`) as mitigation for CVE-2026-114938 ("Java2Shell").**
@@ -21,6 +22,9 @@ v8.9.0 - work in progress
 * Added the new interface `ISMPTimestampManager` as the single source of the current date and time, similar to `IAS4TimestampManager` of phase4.
   It is created via the new default method `ISMPManagerProvider.createTimestampMgr` and accessible via `SMPMetaManager.getTimestampMgr`.
   All date and time values created by the SMP now use it, so they have millisecond precision.
+* (SQL) Fixed deadlocks on MySQL and MariaDB when Business Cards or Service Information are created in parallel, e.g. by the Service Group import.
+  Existing rows are now read first and deleted by their primary key, so that no `DELETE` without a match locks an index gap.
+  See [#600](https://github.com/phax/phoss-smp/issues/600).
 * If `smp.rest.cache.http.lastmodified` is enabled, the REST response cache key contains the last modification of the participant, so a modification on another SMP instance is visible immediately.
   Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
 * Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
