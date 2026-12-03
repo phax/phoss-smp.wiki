@@ -78,6 +78,15 @@ Especially when a Service Group was just created, it may take some time until ev
 
 Also if migration started on a participant, it cannot be deleted. You need to contact SML support.
 
+### Cancelling a participant migration
+
+Since v8.8.0 cancelling an outbound participant migration also removes the prepared migration from the SML (operation `cancelMigration`), so that the migration key becomes invalid.
+This requires DomiSML 5.1 or later - older versions reject the request with `[ERR-106] The migration code can not be null or empty`.
+As of December 2026 the Peppol production SML still runs BDMSL 5.0.4, so cancelling a participant migration is not possible there and the migration stays in progress.
+As a workaround, generate a new migration key (button *Generate a new migration key* on the page *Migrate to another SMP*, or REST API `PUT /migration/outbound/start/{ServiceGroupId}?renew=true`).
+This invalidates the migration key handed over to the target SMP, but the migration stays in progress.
+See [#599](https://github.com/phax/phoss-smp/issues/599).
+
 ### Special "soapAction" with blanks
 
 Due to historical reasons, the WSDL for the "manage businesses" interface contains a "soapAction" that contains 9 spaces.

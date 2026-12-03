@@ -62,6 +62,7 @@ The items below are the ones that change existing behaviour or that you may want
   Cancelling therefore **requires an enabled SML connection** and a selected SML - otherwise the REST API answers with HTTP 412.
   If the SML call fails, the migration stays in progress.
   This requires DomiSML 5.1 or later; older versions reject the request, which is reported with a dedicated error message.
+  **As of December 2026 the Peppol production SML does not support this yet**, so cancelling fails there - see [SML notes](SML-notes#cancelling-a-participant-migration) for the workaround.
 * New optional configuration properties - both have a default that keeps the previous behaviour, so nothing has to be set:
     * `smp.readonly` (default `false`): runs the SMP in read-only mode, for additional public query instances on the backend of a writable SMP. Only supported for the SQL and the MongoDB backend - the XML backend refuses to start with it. See [[Read-only mode]] for details
     * `smp.security.predefined.create` (default `true`): set it to `false` if the predefined users, user groups and roles are managed externally and should not be created on startup. The SMP still relies on the predefined role and user group IDs for the authorisation of the management GUI and of the writing REST APIs

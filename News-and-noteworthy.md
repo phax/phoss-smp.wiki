@@ -27,6 +27,8 @@ v8.9.0 - work in progress
   See [#600](https://github.com/phax/phoss-smp/issues/600).
 * If `smp.rest.cache.http.lastmodified` is enabled, the REST response cache key contains the last modification of the participant, so a modification on another SMP instance is visible immediately.
   Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
+* The page *Migrate to another SMP* and the error message of `PUT /migration/outbound/cancel/{ServiceGroupId}` now state that cancelling a participant migration is not supported by the Peppol production SML yet (DomiSML 5.1 is required), and point to generating a new migration key instead.
+  See [#599](https://github.com/phax/phoss-smp/issues/599).
 * Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
 * The default Docker images `phelger/phoss-smp-xml` (also `phelger/smp`), `phelger/phoss-smp-sql` and `phelger/phoss-smp-mongodb` are now built for linux/amd64 and linux/arm64. The images with the suffix `-arm64` are still built for backwards compatibility only - use the images without the suffix instead
 * The Docker build argument `SMP_VERSION` was renamed to `VERSION`, as in the other phax Docker images. The environment variable `SMP_VERSION` inside the container is unchanged
