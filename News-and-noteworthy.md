@@ -1,6 +1,13 @@
 # Releases
 
 v8.9.0 - work in progress
+* The page *Update SML Registration* now reports an error if no valid SML is selected, instead of failing with a `NullPointerException`.
+* The page *Unregister from SML* now states that the shown number of affected participants refers to the SML selected in the *SMP Settings*.
+* The page *SML certificate update* now states that it works with DomiSML implementations, and marks the contact `EC-EDELIVERY-SUPPORT@ec.europa.eu` as being only for the SML of the European Commission.
+* Added extended help texts to the management GUI, that explain a page and its background process.
+  They are Markdown files in the class path at `smp/help/{language}/{pageID}.md`, rendered with `ph-oton-markdown`; help texts exist for the SMP settings, the SML administration pages, the participant migration pages and the import and export pages.
+  The new GUI setting `smp.ui.extendedhelp.enabled` (default `true`) defines whether they are shown expanded by default, and each user may toggle this for the current session with the new *Extended help* button.
+  The interface `ISMPSettingsManager.updateSettings` got the new parameter `bExtendedHelpEnabled`, which custom backends must implement.
 * (MongoDB) Added `MongoClientProvider.getMongoClient ()` and `getDatabase ()`, so that e.g. a `ClientSession` can be started without a second `MongoClient`
 * All Docker images declare a `HEALTHCHECK` on `/ping`
 * All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`

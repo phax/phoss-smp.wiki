@@ -187,6 +187,7 @@ Afterwards changes to the configuration properties have no impact on the setting
 * **`smp.directory.integration.enabled`** (since 6.0.0; previously `smp.peppol.directory.integration.enabled`): set this property to `true` to activate the Directory Business Card Features
 * **`smp.directory.integration.autoupdate`** (since 6.0.0; previously `smp.peppol.directory.integration.autoupdate`): automatically update the Directory server, if something changes in the business card. This feature can be changed on the UI of the SMP.
 * **`smp.directory.hostname`** (since 6.0.0; previously `smp.peppol.directory.hostname`): the fully qualified host name of the Directory server. Defaults to `https://directory.peppol.eu`.
+* **`smp.ui.extendedhelp.enabled`** (since 8.9.0): show the extended help texts (explanations of the page and its background process) expanded on all pages of the management GUI by default. If `false`, they are only shown on demand. Each user may change this for the current session with the *Extended help* button at the top of the management GUI. Defaults to `true`.
 
 # <a name="directory"></a> Directory Client Configuration
 
