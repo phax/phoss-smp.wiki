@@ -38,6 +38,7 @@ v8.9.0 - work in progress
   It is enabled with the new configuration property `smp.rest.cache.http.lastmodified` (default `false`) and applies to all REST types.
   The value is the last modification of the participant, so of its Service Group, Service Information, Endpoints and Redirects.
   It is stored with its offset in UTC, so it is correct independent of the configured `smp.timezone` and across daylight saving time changes.
+  Reloading the key store changes the value for all participants, even if the reload fails.
   See [#597](https://github.com/phax/phoss-smp/issues/597).
 * If at least one of the HTTP caching properties (`smp.rest.cache.http.maxage`, `smp.rest.cache.http.etag`, `smp.rest.cache.http.lastmodified`) is enabled, `HEAD /{ServiceGroupId}` and `HEAD /{ServiceGroupId}/services/{DocumentTypeId}` are answered.
   They only read the existence and the last modification from the backend, so neither the response is created nor the Service Metadata is signed.
