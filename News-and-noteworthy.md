@@ -1,13 +1,33 @@
 # Releases
 
 v8.9.0 - work in progress
+* Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
 * The page *Update SML Registration* now reports an error if no valid SML is selected, instead of failing with a `NullPointerException`.
 * The page *Unregister from SML* now states that the shown number of affected participants refers to the SML selected in the *SMP Settings*.
 * The page *SML certificate update* now states that it works with DomiSML implementations, and marks the contact `EC-EDELIVERY-SUPPORT@ec.europa.eu` as being only for the SML of the European Commission.
 * Added extended help texts to the management GUI, that explain a page and its background process.
-  They are Markdown files in the class path at `smp/help/{language}/{pageID}.md`, rendered with `ph-oton-markdown`; help texts exist for the SMP settings, the SML administration pages, the participant migration pages and the import and export pages.
-  The new GUI setting `smp.ui.extendedhelp.enabled` (default `true`) defines whether they are shown expanded by default, and each user may toggle this for the current session with the new *Extended help* button.
+  They are Markdown files in the class path at `smp/help/{language}/{pageID}.md`; help texts exist for all pages of the management GUI except the home page and the pages provided by ph-oton (e.g. user and role management).
+  They are shown with the new generic page help of ph-oton 10.10.0 (`MarkdownClassPathWebPageHelpProvider`) and ph-oton-bootstrap5 1.0.5 (`BootstrapWebPageHelpRenderer`), so help texts for the pages provided by ph-oton can be added the same way.
+  The new GUI setting `smp.ui.extendedhelp.enabled` (default `true`) defines whether they are shown expanded by default, and each user may override this with the new *Extended help* button.
+  This choice is stored as the per-user setting `smp.ui.extendedhelp.enabled`, so it is kept across logins.
   The interface `ISMPSettingsManager.updateSettings` got the new parameter `bExtendedHelpEnabled`, which custom backends must implement.
+* Updated to ph-oton 10.10.0, which adds generic per-user settings ([ph-oton#62](https://github.com/phax/ph-oton/issues/62)).
+  They are stored in the new table `smp_secusersetting` (Flyway migration `V41`) in the SQL backend, and in the new collection `user-settings` (`UserSettingsManagerMongoDB`) in the MongoDB backend.
+  The value range of `smp_secusersetting` is the same as for the other SQL tables, e.g. characters of up to 3 bytes in UTF-8 on MySQL, see [Value range of stored texts](Configuration#valuerange).
+* The static explanations at the top of several management GUI pages (e.g. the participant migration steps, *Tasks/Problems*, the bulk change pages) were merged into the help texts and removed from the pages.
+  Boxes with current data, e.g. the number of registered endpoints or the configured retention period, are kept.
+* The *Endpoint Tree* now builds the *Perform SMP query* links like the *Endpoint List*, so they respect `smp.publicurl` and the BDXR SMP 2.0 query path.
+* The bulk change page for endpoint certificates now rejects an empty or invalid old certificate.
+* (XML) The bulk change page for the service validity now counts endpoints instead of service information entries, like the other backends.
+* (XML) If deleting a Service Group fails locally, the participant is only registered at the SML again if it was deleted there before.
+* The page *Identifier Mappings* now shows the reloaded lists directly after *Reload*.
+* Fixed some texts and labels in the management GUI, e.g. the label of the *Directory integration required* setting.
+* The *Redirects* page now supports the optional certificate of the destination SMP, which is part of the OASIS BDXR SMP v2 response.
+  Before, editing a Redirect in the GUI removed a certificate that was set via the REST API.
+* The date when a user confirmed the two-factor authentication is now stored and shown, instead of the date the setup was started.
+  The SQL backend gets the new Flyway migration `V41`, which adds the column `confdt` to `smp_sectotp` (and creates the table `smp_secusersetting` for the per-user settings).
+  Setups confirmed before this version have no confirmation date.
+* Resetting the two-factor authentication of a user on the administration page now asks for a confirmation.
 * (MongoDB) Added `MongoClientProvider.getMongoClient ()` and `getDatabase ()`, so that e.g. a `ClientSession` can be started without a second `MongoClient`
 * All Docker images declare a `HEALTHCHECK` on `/ping`
 * All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`
@@ -36,7 +56,6 @@ v8.9.0 - work in progress
   Custom implementations of `ISMPRestResponseCacheSPI` must compare the keys with `equals` and `hashCode`.
 * The page *Migrate to another SMP* and the error message of `PUT /migration/outbound/cancel/{ServiceGroupId}` now state that cancelling a participant migration is not supported by the Peppol production SML yet (DomiSML 5.1 is required), and point to generating a new migration key instead.
   See [#599](https://github.com/phax/phoss-smp/issues/599).
-* Updated to ph-commons 12.9.0, ph-db 8.5.4 and ph-web 11.5.2
 * The default Docker images `phelger/phoss-smp-xml` (also `phelger/smp`), `phelger/phoss-smp-sql` and `phelger/phoss-smp-mongodb` are now built for linux/amd64 and linux/arm64. The images with the suffix `-arm64` are still built for backwards compatibility only - use the images without the suffix instead
 * The Docker build argument `SMP_VERSION` was renamed to `VERSION`, as in the other phax Docker images. The environment variable `SMP_VERSION` inside the container is unchanged
 

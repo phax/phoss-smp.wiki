@@ -12,6 +12,7 @@ property value are automatically skipped. **Trailing whitespaces of a property v
 **Table of Contents**
 
 * [Database Configuration (SQL)](#db)
+    * [Value range of stored texts](#valuerange)
 * [General Configuration](#general)
 * [SMP Frontend Configuration](#frontend)
 * [SMP Backend Configuration](#backend)
@@ -32,7 +33,21 @@ This project was tested with MySQL 5.x, 8.x and PostgreSQL 13, 14 as a backend a
 The database is automatically created via a built-in [Flyway](https://flywaydb.org/) database versioning engine.
 Since v6.0.0 the latest Flyway version (9.x at the time of writing) is used which e.g. does NOT support MySQL 5.7 anymore.
 
-Note: Some tables of the MySQL database are setup using `latin` collation, because the keys used internally would (when using `utf8`) exceed the maximum length of 767 characters. This is a legacy problem because the data structures from the original CIPA SMP are re-used.
+## <a name="valuerange"></a>Value range of stored texts
+
+The characters that can be stored are limited on purpose, and depend on the table:
+
+* The MySQL tables of the participant data (`smp_service_group`, `smp_service_metadata`, `smp_process`, `smp_endpoint`, `smp_service_metadata_redirection`, `smp_ownership`) and `smp_user` use the character set `latin1`, which MySQL implements as Windows-1252.
+  The values stored there are restricted to that range.
+  This also keeps the keys below the maximum length of 767 bytes.
+  These tables come from the data structures of the original CIPA SMP.
+* All other MySQL tables use the character set `utf8`, which is an alias of `utf8mb3`.
+  It stores characters of up to 3 bytes in UTF-8 (up to U+FFFF), so characters outside the Basic Multilingual Plane, e.g. emoji, cannot be stored.
+* SQL Server uses `varchar` columns, so the range is defined by the collation of the database.
+* For PostgreSQL, Oracle and DB2 the range is defined by the encoding of the database.
+
+Values outside of the range are not checked by phoss SMP.
+Depending on the database and its configuration they are rejected with an error or replaced, e.g. with `?`.
 
 # <a name="general"></a> General Configuration
 
