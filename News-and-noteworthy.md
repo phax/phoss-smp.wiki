@@ -9,7 +9,7 @@ v8.9.0 - work in progress
 * Added extended help texts to the management GUI, that explain a page and its background process.
   They are Markdown files in the class path at `smp/help/{language}/{pageID}.md`; help texts exist for all pages of the management GUI except the home page and the pages provided by ph-oton (e.g. user and role management).
   They are shown with the new generic page help of ph-oton 10.10.0 (`MarkdownClassPathWebPageHelpProvider`) and ph-oton-bootstrap5 1.0.5 (`BootstrapWebPageHelpRenderer`), so help texts for the pages provided by ph-oton can be added the same way.
-  The new GUI setting `smp.ui.extendedhelp.enabled` (default `true`) defines whether they are shown expanded by default, and each user may override this with the new *Extended help* button.
+  The new GUI setting `smp.ui.extendedhelp.enabled` (default `false`) defines whether they are shown expanded by default, and each user may override this with the new *Extended help* button.
   This choice is stored as the per-user setting `smp.ui.extendedhelp.enabled`, so it is kept across logins.
   The interface `ISMPSettingsManager.updateSettings` got the new parameter `bExtendedHelpEnabled`, which custom backends must implement.
 * Updated to ph-oton 10.10.0, which adds generic per-user settings ([ph-oton#62](https://github.com/phax/ph-oton/issues/62)).
