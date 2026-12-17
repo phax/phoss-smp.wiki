@@ -62,6 +62,16 @@ v8.9.0 - work in progress
 * The Docker build argument `SMP_VERSION` was renamed to `VERSION`, as in the other phax Docker images. The environment variable `SMP_VERSION` inside the container is unchanged
 * Added the public constants `CSMPServer.BUILD_VERSION` and `CSMPServer.BUILD_TIMESTAMP`. The methods `CSMPServer.getVersionNumber ()` and `CSMPServer.getBuildTimestamp ()` are deprecated for removal
 
+v8.8.1 - 2026-12-17
+* **Security: the REST API to create or update a Service Group (`PUT /{ServiceGroupId}`) now checks that an existing Service Group is owned by the authenticated user, for all REST types (Peppol, OASIS BDXR SMP 1.0 and 2.0).**
+  Before, any authenticated user could update a Service Group of another user and so became its owner.
+  Such a request is now rejected with HTTP 403, like all other modifying REST APIs.
+* Updated to ph-commons 12.9.3, ph-db 8.5.4, ph-web 11.5.2, ph-masterdata 8.3.0, peppol-commons 13.4.1, Flyway 13.14.0, the MongoDB driver 5.17.0, protobuf 4.37.0, JAXB 4.0.10, Jackson 3.3.1, the PostgreSQL JDBC driver 42.7.15 and the MS SQL JDBC driver 13.6.3
+* Updated to the Peppol eDEC Code Lists v9.8 (via peppol-commons 13.4.1)
+* XML Schemas are no longer allowed to load external DTDs (via ph-commons 12.9.1)
+* Configuration keys that are invalid or not lower case now cause a warning in the log, once per key (via ph-commons 12.9.2).
+  This also applies to the SMP's own proxy configuration keys `http.proxyHost`, `http.proxyPort`, `https.proxyHost` and `https.proxyPort`; the warning is harmless and the keys still work.
+
 v8.8.0 - 2026-11-18
 * Added the new management GUI page *Service Groups > Bulk change owner* to change the owner of multiple Service Groups at once.
   The affected Service Groups can be selected individually.
