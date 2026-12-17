@@ -10,8 +10,10 @@ v8.9.0 - work in progress
 * The page *Unregister from SML* now states that the shown number of affected participants refers to the SML selected in the *SMP Settings*.
 * The page *SML certificate update* now states that it works with DomiSML implementations, and marks the contact `EC-EDELIVERY-SUPPORT@ec.europa.eu` as being only for the SML of the European Commission.
 * Added extended help texts to the management GUI, that explain a page and its background process.
-  They are Markdown files in the class path at `smp/help/{language}/{pageID}.md`; help texts exist for all pages of the management GUI except the home page and the pages provided by ph-oton (e.g. user and role management).
-  They are shown with the new generic page help of ph-oton 10.10.0 (`MarkdownClassPathWebPageHelpProvider`) and ph-oton-bootstrap5 1.0.5 (`BootstrapWebPageHelpRenderer`), so help texts for the pages provided by ph-oton can be added the same way.
+  They are Markdown files in the class path at `smp/help/{language}/{helpID}.md`, where the help ID is the page ID by default.
+  The administration pages provided by ph-oton-bootstrap5 (e.g. user and role management, monitoring, system information) show the help texts shipped with ph-oton-bootstrap5 1.0.6 (`BootstrapPagesHelp`), unless an SMP help text with the same help ID exists.
+  Help texts exist for all pages of the management GUI except the home page, the *Change password* page and the pages that only list their sub pages.
+  They are shown with the new generic page help of ph-oton 10.10.0 (`MarkdownClassPathWebPageHelpProvider`, combined with `WebPageHelpProviderList` from ph-oton 10.10.1) and ph-oton-bootstrap5 1.0.5 (`BootstrapWebPageHelpRenderer`).
   The new GUI setting `smp.ui.extendedhelp.enabled` (default `false`) defines whether they are shown expanded by default, and each user may override this with the new *Extended help* button.
   This choice is stored as the per-user setting `smp.ui.extendedhelp.enabled`, so it is kept across logins.
   The interface `ISMPSettingsManager.updateSettings` got the new parameter `bExtendedHelpEnabled`, which custom backends must implement.
