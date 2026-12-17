@@ -2,7 +2,6 @@
 
 v8.9.0 - work in progress
 * Requires at least ph-commons 12.9.2
-* Updated to ph-commons 12.9.2, ph-db 8.5.4 and ph-web 11.5.2
 * The page *Update SML Registration* now reports an error if no valid SML is selected, instead of failing with a `NullPointerException`.
 * The page *Unregister from SML* now states that the shown number of affected participants refers to the SML selected in the *SMP Settings*.
 * The page *SML certificate update* now states that it works with DomiSML implementations, and marks the contact `EC-EDELIVERY-SUPPORT@ec.europa.eu` as being only for the SML of the European Commission.
