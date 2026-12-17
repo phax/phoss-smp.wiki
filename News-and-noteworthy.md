@@ -1,7 +1,11 @@
 # Releases
 
 v8.9.0 - work in progress
-* Requires at least ph-commons 12.9.2
+* Requires at least ph-commons 12.9.3
+* **Security: values that are not under the control of the SMP are now escaped before they are logged (`\r`, `\n`, `\t` and `\uXXXX` for other control characters), using `LogEscapeHelper` from ph-commons 12.9.3.**
+  This prevents forged log entries (log injection, CWE-117), e.g. via a line break in a percent-encoded REST API path.
+  It applies e.g. to Service Group, document type and process identifiers, the user name of HTTP Basic Auth, migration keys, the contents of Service Group imports, error messages of the SML and responses of other SMPs.
+  The values in REST API responses, in the backend and in the requests to the SML are not changed.
 * The page *Update SML Registration* now reports an error if no valid SML is selected, instead of failing with a `NullPointerException`.
 * The page *Unregister from SML* now states that the shown number of affected participants refers to the SML selected in the *SMP Settings*.
 * The page *SML certificate update* now states that it works with DomiSML implementations, and marks the contact `EC-EDELIVERY-SUPPORT@ec.europa.eu` as being only for the SML of the European Commission.
