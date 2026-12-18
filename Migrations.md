@@ -3,7 +3,7 @@ Note: all upgrades from one micro version to another micro version (as in `5.7.1
 # Upgrade from 8.8 to 8.9
 
 No configuration property was removed or renamed and the existing REST API paths are unchanged.
-The SQL backend gets the new Flyway migration `V40`, which is applied automatically on startup.
+The SQL backend gets the new Flyway migrations `V40` to `V42`, which are applied automatically on startup.
 The XML and the MongoDB backend need no data migration.
 The Java API of the backend changed, which only affects custom backends and forks.
 
@@ -24,6 +24,27 @@ The Java API of the backend changed, which only affects custom backends and fork
 * The new Flyway migration `V40` is executed automatically on startup.
   It adds the nullable column `lastmoddt` to the table `smp_service_group`; existing rows keep `NULL`.
   The value is always stored in UTC, independent of `smp.timezone`.
+* The new Flyway migration `V41` adds the nullable column `confdt` to the table `smp_sectotp` and creates the new table `smp_secusersetting` for the per-user settings.
+* The new Flyway migration `V42` adds the primary key column `id` to the tables `smp_sys_migration` and `smp_sys_message`, which had no primary key so far.
+  Existing rows are numbered automatically.
+  Now every SMP table has a primary key, as required e.g. by MySQL InnoDB Cluster / Group Replication.
+* **Before the upgrade, check that `smp_sys_migration` and `smp_sys_message` have no primary key yet - otherwise `V42` fails and the SMP does not start.**
+  The SMP never created one, but it may have been added outside of the SMP:
+  * On MySQL 8.0.30 or later, if the server setting `sql_generate_invisible_primary_key` was enabled when the tables were created, MySQL silently added the invisible primary key column `my_row_id`.
+    `V42` then fails with `ERROR 1075: Incorrect table definition; there can be only one auto column and it must be defined as a key`.
+  * An administrator may have added an own primary key column, e.g. because MySQL InnoDB Cluster rejected the inserts into these tables.
+    On MySQL `V42` then fails with `ERROR 1068: Multiple primary key defined`.
+
+  Use `SHOW CREATE TABLE smp_sys_migration;` and `SHOW CREATE TABLE smp_sys_message;` (MySQL) to check for a `PRIMARY KEY`.
+  An invisible `my_row_id` is only shown if `show_gipk_in_create_table_and_information_schema` is enabled (the default).
+  If a primary key exists, remove it with a database user that has the `SYSTEM_VARIABLES_ADMIN` or `SESSION_VARIABLES_ADMIN` privilege before starting the new version - MySQL refuses to drop it while `sql_generate_invisible_primary_key` is enabled:
+  ```sql
+  SET SESSION sql_generate_invisible_primary_key = OFF;
+  ALTER TABLE smp_sys_migration DROP PRIMARY KEY, DROP COLUMN my_row_id;
+  ALTER TABLE smp_sys_message DROP PRIMARY KEY, DROP COLUMN my_row_id;
+  ```
+  Use the name of your own key column instead of `my_row_id` if it was added manually.
+  The rows themselves are kept.
 * Before switching an additional instance to read-only mode, update the shared database with a writable instance of the same version: a read-only instance never runs a Flyway migration and fails to start if a migration is pending (if Flyway is enabled).
 * The bulk changes of endpoint URLs, technical contact URLs, certificates and service validity are now executed in a single transaction each.
 

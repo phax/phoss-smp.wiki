@@ -34,6 +34,8 @@ v8.9.0 - work in progress
   The SQL backend gets the new Flyway migration `V41`, which adds the column `confdt` to `smp_sectotp` (and creates the table `smp_secusersetting` for the per-user settings).
   Setups confirmed before this version have no confirmation date.
 * Resetting the two-factor authentication of a user on the administration page now asks for a confirmation.
+* (SQL) The tables `smp_sys_migration` and `smp_sys_message` got the primary key column `id` (Flyway migration `V42`), so that every table has a primary key, as required e.g. by MySQL InnoDB Cluster / Group Replication.
+  An installation that already added an own primary key to these tables (e.g. the invisible `my_row_id` of MySQL) must remove it before the upgrade, see [[Migrations]].
 * (MongoDB) Added `MongoClientProvider.getMongoClient ()` and `getDatabase ()`, so that e.g. a `ClientSession` can be started without a second `MongoClient`
 * All Docker images declare a `HEALTHCHECK` on `/ping`
 * All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`
