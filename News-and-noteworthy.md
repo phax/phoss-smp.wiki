@@ -36,6 +36,7 @@ v8.9.0 - work in progress
 * Resetting the two-factor authentication of a user on the administration page now asks for a confirmation.
 * (SQL) The tables `smp_sys_migration` and `smp_sys_message` got the primary key column `id` (Flyway migration `V42`), so that every table has a primary key, as required e.g. by MySQL InnoDB Cluster / Group Replication.
   An installation that already added an own primary key to these tables (e.g. the invisible `my_row_id` of MySQL) must remove it before the upgrade, see [[Migrations]].
+  See [#604](https://github.com/phax/phoss-smp/issues/604)
 * (MongoDB) Added `MongoClientProvider.getMongoClient ()` and `getDatabase ()`, so that e.g. a `ClientSession` can be started without a second `MongoClient`
 * All Docker images declare a `HEALTHCHECK` on `/ping`
 * All Docker images carry the OCI labels (`org.opencontainers.image.*`) in addition to `vendor` and `version`
