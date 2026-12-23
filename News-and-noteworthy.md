@@ -1,7 +1,7 @@
 # Releases
 
 v8.9.0 - work in progress
-* Requires at least ph-commons 12.9.3
+* Requires at least ph-commons 12.9.5, ph-db 8.5.6 and ph-oton 10.11.1
 * **Security: values that are not under the control of the SMP are now escaped before they are logged (`\r`, `\n`, `\t` and `\uXXXX` for other control characters), using `LogEscapeHelper` from ph-commons 12.9.3.**
   This prevents forged log entries (log injection, CWE-117), e.g. via a line break in a percent-encoded REST API path.
   It applies e.g. to Service Group, document type and process identifiers, the user name of HTTP Basic Auth, migration keys, the contents of Service Group imports, error messages of the SML and responses of other SMPs.
@@ -69,6 +69,9 @@ v8.9.0 - work in progress
 * The default Docker images `phelger/phoss-smp-xml` (also `phelger/smp`), `phelger/phoss-smp-sql` and `phelger/phoss-smp-mongodb` are now built for linux/amd64 and linux/arm64. The images with the suffix `-arm64` are still built for backwards compatibility only - use the images without the suffix instead
 * The Docker build argument `SMP_VERSION` was renamed to `VERSION`, as in the other phax Docker images. The environment variable `SMP_VERSION` inside the container is unchanged
 * Added the public constants `CSMPServer.BUILD_VERSION` and `CSMPServer.BUILD_TIMESTAMP`. The methods `CSMPServer.getVersionNumber ()` and `CSMPServer.getBuildTimestamp ()` are deprecated for removal
+* The column abstraction for paging, sorting and searching is now shared with other projects: `ISMPTableColumn` extends `IDBTableColumn` of ph-db, which extends `ITableColumn` of ph-commons (moved there from ph-oton).
+  The database independent parts of `SMPJDBCQueryHelper` moved to `DBTableColumnHelper` of ph-db: `createColumnNameResolver`, `getLobSortExpression`, `getLikePattern`, `createSearchCondition` (now returning `DBSearchCondition` instead of `SMPJDBCQueryHelper.SearchCondition`) and the `getOrderByAndPagingClause` variants with an explicit database type.
+  Custom backends using them must switch to the new classes
 
 v8.8.1 - 2026-12-17
 * **Security: the REST API to create or update a Service Group (`PUT /{ServiceGroupId}`) now checks that an existing Service Group is owned by the authenticated user, for all REST types (Peppol, OASIS BDXR SMP 1.0 and 2.0).**
